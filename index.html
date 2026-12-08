@@ -8,16 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>C-TECH Computer Lab & Education Institute</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    
     <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
     <style>
-
-/* =========================================================
-   C-TECH FUTURISTIC UI SYSTEM
-   Purpose: Modern, child-friendly, premium technology look.
-   Everything is kept inside this single HTML file.
-   ========================================================= */
-
 /* ---------- 01. Design Tokens / Global Variables ---------- */
 :root{
     --bg:#050816;
@@ -38,7 +30,6 @@
     --radius:24px;
 }
 
-/* ---------- 02. Reset / Base ---------- */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -53,7 +44,6 @@ body{
         linear-gradient(135deg,var(--bg),var(--bg-2) 55%,#04050d);
 }
 
-/* ---------- 03. Animated Cyber Grid Background ---------- */
 body::before{
     content:"";
     position:fixed;
@@ -68,19 +58,13 @@ body::before{
     mask-image:linear-gradient(to bottom,black,transparent 90%);
     animation:gridMove 22s linear infinite;
 }
-@keyframes gridMove{
-    from{transform:translateY(0)}
-    to{transform:translateY(48px)}
-}
+@keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(48px)}}
 
-/* ---------- 04. Ambient Light Orbs ---------- */
 body::after{
     content:"";
     position:fixed;
-    width:520px;
-    height:520px;
-    left:-220px;
-    top:25%;
+    width:520px;height:520px;
+    left:-220px;top:25%;
     border-radius:50%;
     pointer-events:none;
     z-index:-2;
@@ -88,12 +72,8 @@ body::after{
     filter:blur(20px);
     animation:orbFloat 10s ease-in-out infinite alternate;
 }
-@keyframes orbFloat{
-    from{transform:translate3d(0,-20px,0) scale(1)}
-    to{transform:translate3d(180px,80px,0) scale(1.15)}
-}
+@keyframes orbFloat{from{transform:translate3d(0,-20px,0) scale(1)}to{transform:translate3d(180px,80px,0) scale(1.15)}}
 
-/* ---------- 05. Main Application Shell ---------- */
 .web-container{
     position:relative;
     width:min(1400px,calc(100% - 28px));
@@ -104,19 +84,8 @@ body::after{
     background:linear-gradient(145deg,rgba(8,15,34,.9),rgba(8,12,27,.74));
     box-shadow:var(--shadow),0 0 90px rgba(66,232,255,.08);
     backdrop-filter:blur(22px);
-    -webkit-backdrop-filter:blur(22px);
-}
-.web-container::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    border-radius:32px;
-    background:linear-gradient(120deg,rgba(66,232,255,.12),transparent 25%,transparent 72%,rgba(155,92,255,.12));
-    opacity:.8;
 }
 
-/* ---------- 06. Header / Hero Area ---------- */
 header{
     position:relative;
     min-height:700px;
@@ -132,187 +101,89 @@ header{
         radial-gradient(circle at 50% 0%,rgba(66,232,255,.13),transparent 38%),
         linear-gradient(180deg,rgba(9,20,45,.82),rgba(5,9,23,.45));
 }
-header::before{
-    content:"";
-    position:absolute;
-    width:760px;
-    height:760px;
-    border:1px solid rgba(66,232,255,.08);
-    border-radius:50%;
-    top:-440px;
-    left:50%;
-    transform:translateX(-50%);
-    box-shadow:0 0 0 70px rgba(66,232,255,.015),0 0 0 140px rgba(155,92,255,.012);
-}
 header::after{
     content:"C-TECH // SMART LEARNING // 2026";
     position:absolute;
-    top:20px;
-    left:28px;
+    top:20px;left:28px;
     font:700 10px/1 "Courier New",monospace;
     letter-spacing:3px;
     color:rgba(66,232,255,.5);
 }
 
-/* ---------- 07. Main Logo ---------- */
+/* Top Right Quick Student Login Trigger in Header */
+.top-login-trigger {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    z-index: 10;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(66,232,255,.45);
+    background: rgba(66,232,255,.12);
+    color: var(--cyan);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 20px rgba(66,232,255,.18);
+    transition: 0.3s ease;
+}
+.top-login-trigger:hover {
+    background: var(--cyan);
+    color: #03101a;
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(66,232,255,.45);
+}
+
 .logo-container{
     position:relative;
-    width:158px;
-    height:158px;
+    width:158px;height:158px;
     padding:5px;
     border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display:flex;align-items:center;justify-content:center;
     background:linear-gradient(145deg,#fff,#eafcff);
     border:2px solid var(--cyan);
     box-shadow:0 0 0 8px rgba(66,232,255,.035),0 0 45px rgba(66,232,255,.45);
     z-index:2;
     animation:logoPulse 4s ease-in-out infinite;
 }
-.logo-container::before,
-.logo-container::after{
-    content:"";
-    position:absolute;
-    inset:-15px;
-    border:1px solid rgba(66,232,255,.25);
-    border-radius:50%;
+.logo-container::before,.logo-container::after{
+    content:"";position:absolute;inset:-15px;
+    border:1px solid rgba(66,232,255,.25);border-radius:50%;
     animation:spinRing 12s linear infinite;
 }
-.logo-container::after{
-    inset:-28px;
-    border-color:rgba(155,92,255,.16);
-    animation-direction:reverse;
-    animation-duration:18s;
-}
-.logo-container img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:50%;
-}
-@keyframes logoPulse{
-    0%,100%{transform:translateY(0);box-shadow:0 0 0 8px rgba(66,232,255,.035),0 0 40px rgba(66,232,255,.35)}
-    50%{transform:translateY(-8px);box-shadow:0 0 0 14px rgba(66,232,255,.025),0 0 65px rgba(155,92,255,.45)}
-}
+.logo-container::after{inset:-28px;border-color:rgba(155,92,255,.16);animation-direction:reverse;animation-duration:18s}
+.logo-container img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes logoPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes spinRing{to{transform:rotate(360deg)}}
 
-/* ---------- 08. Hero Typography ---------- */
 header h1{
-    position:relative;
-    z-index:2;
-    max-width:900px;
-    margin-top:12px;
-    font-size:clamp(2rem,5vw,4.2rem);
-    line-height:1.05;
-    font-weight:900;
-    letter-spacing:-1.5px;
+    position:relative;z-index:2;max-width:900px;margin-top:12px;
+    font-size:clamp(2rem,5vw,4.2rem);line-height:1.05;font-weight:900;letter-spacing:-1.5px;
     background:linear-gradient(90deg,#fff 10%,var(--cyan) 48%,#fff 85%);
-    background-size:220% auto;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
     animation:textShimmer 5s linear infinite;
 }
-header h3{
-    position:relative;
-    z-index:2;
-    color:var(--muted);
-    font-size:clamp(.95rem,2vw,1.25rem);
-    font-weight:600;
-}
+header h3{position:relative;z-index:2;color:var(--muted);font-size:clamp(.95rem,2vw,1.25rem);font-weight:600}
 @keyframes textShimmer{to{background-position:-220% center}}
 
-/* ---------- 09. Smart ICT Brand Block ---------- */
-.brand-identity-container-v2{
-    position:relative;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-    margin:10px auto 2px;
-}
-.logo-circle-wrapper{
-    width:88px;
-    height:88px;
-    padding:5px;
-    background:#fff;
-    border:2px solid var(--orange);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 0 30px rgba(255,138,61,.28);
-    transition:.35s ease;
-}
-.logo-circle-wrapper:hover{transform:rotate(8deg) scale(1.08);box-shadow:0 0 45px rgba(255,138,61,.5)}
+.brand-identity-container-v2{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px auto 2px}
+.logo-circle-wrapper{width:88px;height:88px;padding:5px;background:#fff;border:2px solid var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,138,61,.28);transition:.35s ease}
+.logo-circle-wrapper:hover{transform:rotate(8deg) scale(1.08)}
 .brand-logo-v2{width:100%;height:100%;object-fit:contain;border-radius:50%}
-.brand-text-v2{
-    font-size:1.1rem;
-    font-weight:900;
-    letter-spacing:2px;
-    text-transform:uppercase;
-}
+.brand-text-v2{font-size:1.1rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}
 .cyan-text{color:var(--cyan);text-shadow:0 0 16px rgba(66,232,255,.5)}
 .orange-text{color:var(--orange);text-shadow:0 0 16px rgba(255,138,61,.35)}
 .dash{color:#64708a;margin:0 7px}
 
-/* ---------- 10. Results / Achievement Panel ---------- */
-.results-container{
-    position:relative;
-    z-index:2;
-    width:min(900px,100%);
-    margin:22px auto;
-    padding:24px;
-    border:1px solid rgba(66,232,255,.16);
-    border-radius:var(--radius);
-    background:linear-gradient(135deg,rgba(15,27,58,.7),rgba(8,14,30,.78));
-    box-shadow:0 20px 50px rgba(0,0,0,.24);
-}
-.results-container::before{
-    content:"RESULTS // PERFORMANCE";
-    position:absolute;
-    top:12px;
-    right:18px;
-    font:700 8px "Courier New",monospace;
-    letter-spacing:2px;
-    color:rgba(66,232,255,.35);
-}
-.results-heading{
-    margin-bottom:18px;
-    color:#fff;
-    font-size:1.15rem;
-    font-weight:800;
-}
-.students-count-badge{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:9px 18px;
-    margin-bottom:18px;
-    border:1px solid rgba(255,138,61,.22);
-    border-radius:999px;
-    background:rgba(255,138,61,.06);
-    color:#dce7fa;
-}
+.results-container{position:relative;z-index:2;width:min(900px,100%);margin:22px auto;padding:24px;border:1px solid rgba(66,232,255,.16);border-radius:var(--radius);background:linear-gradient(135deg,rgba(15,27,58,.7),rgba(8,14,30,.78))}
+.results-heading{margin-bottom:18px;color:#fff;font-size:1.15rem;font-weight:800}
+.students-count-badge{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;margin-bottom:18px;border:1px solid rgba(255,138,61,.22);border-radius:999px;background:rgba(255,138,61,.06);color:#dce7fa}
 .highlight-count{color:var(--orange);font-size:1.45rem;font-weight:900;margin-left:6px}
-.results-stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-}
-.stat-box{
-    position:relative;
-    min-width:0;
-    max-width:none;
-    padding:18px 12px;
-    border:1px solid rgba(255,255,255,.07);
-    border-radius:18px;
-    background:rgba(4,9,22,.72);
-    box-shadow:inset 0 1px rgba(255,255,255,.04);
-    transition:.35s ease;
-}
+.results-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-box{padding:18px 12px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:rgba(4,9,22,.72);transition:.35s ease}
 .stat-box:hover{transform:translateY(-7px);border-color:rgba(66,232,255,.3)}
 .stat-number{display:block;font-size:2rem;font-weight:950;line-height:1}
 .stat-label,.stat-label-large{display:block;margin-top:8px;font-size:.78rem;color:var(--muted)}
@@ -322,78 +193,22 @@ header h3{
 .grade-b{border-bottom:2px solid var(--cyan)} .grade-b .stat-number,.grade-b .stat-label-large{color:var(--cyan)}
 .grade-c{border-bottom:2px solid #dbe6ff} .grade-c .stat-number,.grade-c .stat-label-large{color:#dbe6ff}
 
-/* ---------- 11. O/L Countdown ---------- */
-.countdown-card{
-    position:relative;
-    z-index:2;
-    width:min(900px,100%);
-    padding:28px;
-    margin-top:8px;
-    border:1px solid rgba(66,232,255,.2);
-    border-radius:var(--radius);
-    background:linear-gradient(145deg,rgba(6,17,37,.84),rgba(15,9,38,.72));
-    box-shadow:0 0 60px rgba(66,232,255,.08);
-    overflow:hidden;
-}
-.countdown-card::before{
-    content:"";
-    position:absolute;
-    width:240px;height:240px;
-    right:-120px;top:-120px;
-    border-radius:50%;
-    background:radial-gradient(circle,rgba(155,92,255,.25),transparent 70%);
-}
-.badge{
-    display:inline-flex;
-    padding:7px 14px;
-    border:1px solid rgba(66,232,255,.25);
-    border-radius:999px;
-    color:var(--cyan);
-    background:rgba(66,232,255,.06);
-    font:800 .72rem "Courier New",monospace;
-    letter-spacing:2px;
-}
+.countdown-card{position:relative;z-index:2;width:min(900px,100%);padding:28px;margin-top:8px;border:1px solid rgba(66,232,255,.2);border-radius:var(--radius);background:linear-gradient(145deg,rgba(6,17,37,.84),rgba(15,9,38,.72));overflow:hidden}
+.badge{display:inline-flex;padding:7px 14px;border:1px solid rgba(66,232,255,.25);border-radius:999px;color:var(--cyan);background:rgba(66,232,255,.06);font:800 .72rem "Courier New",monospace;letter-spacing:2px}
 .countdown-title{margin:13px 0 6px;color:#fff;font-size:clamp(1.3rem,3vw,2rem);font-weight:900}
 .countdown-subtitle{color:var(--muted);font-size:.92rem}
-.timer-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    margin-top:22px;
-}
-.time-box{
-    position:relative;
-    padding:18px 10px;
-    border:1px solid rgba(66,232,255,.18);
-    border-radius:18px;
-    background:rgba(1,7,19,.78);
-    overflow:hidden;
-    transition:.35s ease;
-}
-.time-box::after{
-    content:"";
-    position:absolute;
-    left:-30%;right:-30%;bottom:-55%;
-    height:100%;
-    background:radial-gradient(ellipse,rgba(66,232,255,.13),transparent 68%);
-}
-.time-box:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 30px rgba(66,232,255,.12)}
-.number{
-    position:relative;
-    z-index:1;
-    font:900 clamp(2rem,5vw,3.4rem)/1 "Courier New",monospace;
-    color:var(--cyan);
-    text-shadow:0 0 22px rgba(66,232,255,.55);
-}
-.label{position:relative;z-index:1;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.5px}
+.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.time-box{padding:18px 10px;border:1px solid rgba(66,232,255,.18);border-radius:18px;background:rgba(1,7,19,.78);transition:.35s ease}
+.number{font:900 clamp(2rem,5vw,3.4rem)/1 "Courier New",monospace;color:var(--cyan);text-shadow:0 0 22px rgba(66,232,255,.55)}
+.label{color:var(--muted);font-size:.72rem;font-weight:700}
 .footer-note{margin-top:18px;color:var(--cyan);font-size:.84rem}
 
-/* ---------- 12. Navigation ---------- */
+/* ---------- Navigation ---------- */
 .main-tab-bar{
     position:sticky;
     top:12px;
     z-index:100;
-    width:min(1050px,calc(100% - 30px));
+    width:min(1150px,calc(100% - 30px));
     margin:18px auto;
     padding:7px;
     display:flex;
@@ -407,11 +222,9 @@ header h3{
     backdrop-filter:blur(18px);
     box-shadow:0 14px 40px rgba(0,0,0,.25);
 }
-
 .main-tab-bar .tab-btn{
-    flex: 1;
-    min-width: 120px;
-    position:relative;
+    flex:1;
+    min-width:115px;
     padding:13px 10px;
     border:1px solid transparent;
     border-radius:13px;
@@ -420,6 +233,8 @@ header h3{
     text-align:center;
     text-decoration:none;
     font-weight:800;
+    font-size:0.92rem;
+    cursor:pointer;
     transition:.3s ease;
 }
 .main-tab-bar .tab-btn:hover{
@@ -433,353 +248,202 @@ header h3{
     background:linear-gradient(135deg,var(--cyan),#7af2ff);
     box-shadow:0 0 25px rgba(66,232,255,.28);
 }
-
-/* ---------- 13. Main Content ---------- */
-.main-content{
-    display:grid;
-    grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);
-    gap:0;
-}
-.grades-section{
-    padding:30px;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
-}
-.grades-section>a{display:block;perspective:1000px}
-.grade-card{
-    position:relative;
-    min-height:135px;
-    padding:28px 18px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:flex-start;
-    text-align:left;
-    overflow:hidden;
-    border:1px solid rgba(66,232,255,.13);
-    border-radius:22px;
+.main-tab-bar .tab-btn.login-nav-btn{
+    background:linear-gradient(135deg,rgba(155,92,255,.25),rgba(66,232,255,.22));
+    border-color:rgba(66,232,255,.35);
     color:#fff;
-    font-size:1.3rem;
-    font-weight:900;
-    letter-spacing:.2px;
-    background:
-        linear-gradient(145deg,rgba(16,31,67,.94),rgba(8,15,35,.94));
-    box-shadow:0 15px 35px rgba(0,0,0,.22);
+}
+.main-tab-bar .tab-btn.login-nav-btn:hover{
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    color:#03101a;
+}
+
+/* ---------- Main Content ---------- */
+.main-content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr)}
+.grades-section{padding:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grade-card{
+    position:relative;min-height:135px;padding:28px 18px;
+    display:flex;align-items:flex-end;justify-content:flex-start;
+    overflow:hidden;border:1px solid rgba(66,232,255,.13);border-radius:22px;
+    color:#fff;font-size:1.3rem;font-weight:900;
+    background:linear-gradient(145deg,rgba(16,31,67,.94),rgba(8,15,35,.94));
     transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;
 }
-.grade-card::before{
-    content:"";
-    position:absolute;
-    width:130px;height:130px;
-    right:-35px;top:-45px;
-    border-radius:50%;
-    background:radial-gradient(circle,rgba(66,232,255,.2),transparent 68%);
-    transition:.5s ease;
-}
-.grade-card::after{
-    content:"↗";
-    position:absolute;
-    top:17px;right:20px;
-    color:rgba(66,232,255,.5);
-    font-size:1.4rem;
-}
-.grade-card:hover{
-    transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);
-    border-color:rgba(66,232,255,.55);
-    box-shadow:0 24px 55px rgba(0,0,0,.38),0 0 30px rgba(66,232,255,.12);
-}
-.grade-card:hover::before{transform:scale(1.6);background:radial-gradient(circle,rgba(155,92,255,.25),transparent 68%)}
-.grades-section>a:nth-child(3n) .grade-card{border-color:rgba(155,92,255,.15)}
-.grades-section>a:nth-child(3n) .grade-card:hover{border-color:rgba(155,92,255,.55)}
-.grades-section>a:nth-child(4n) .grade-card{border-color:rgba(255,138,61,.13)}
-.grades-section>a:nth-child(4n) .grade-card:hover{border-color:rgba(255,138,61,.5)}
+.grade-card::after{content:"↗";position:absolute;top:17px;right:20px;color:rgba(66,232,255,.5);font-size:1.4rem}
+.grade-card:hover{transform:translateY(-8px);border-color:rgba(66,232,255,.55);box-shadow:0 24px 55px rgba(0,0,0,.38),0 0 30px rgba(66,232,255,.12)}
 
-/* ---------- 14. Sidebar / News / Birthday ---------- */
-.sidebar{
-    border-left:1px solid var(--line);
-    background:rgba(3,8,20,.35);
-}
-.sidebar-box{
-    padding:28px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-}
+.sidebar{border-left:1px solid var(--line);background:rgba(3,8,20,.35)}
+.sidebar-box{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .sidebar-box.top{border-bottom:1px solid var(--line)}
 .sidebar-box h3{margin-bottom:10px;color:#fff;font-size:1.08rem}
 .sidebar-box p{color:var(--muted);line-height:1.7;font-size:.9rem}
-.sidebar-split-container{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-    width:100%;
-}
+.sidebar-split-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
 .news-section,.birthday-section{display:flex;flex-direction:column;align-items:center;width:100%}
-.news-banner{
-    width:100%;
-    max-width:220px;
-    margin-top:12px;
-    border-radius:15px;
-    border:1px solid rgba(66,232,255,.2);
-    box-shadow:0 15px 35px rgba(0,0,0,.25);
-}
-.birthday-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:12px;
-    width:100%;
-    margin-top:10px;
-}
-.bday-card{
-    position:relative;
-    padding:16px;
-    border:1px solid rgba(255,78,205,.22);
-    border-radius:20px;
-    background:linear-gradient(145deg,rgba(48,18,55,.62),rgba(11,20,45,.72));
-    box-shadow:0 15px 35px rgba(0,0,0,.25);
-    animation:bdayFloat 4s ease-in-out infinite alternate;
-}
-@keyframes bdayFloat{to{transform:translateY(-4px)}}
-.bday-photo-frame{
-    width:74px;height:74px;
-    margin:0 auto 10px;
-    padding:3px;
-    border-radius:50%;
-    background:linear-gradient(135deg,var(--pink),var(--orange),var(--cyan));
-    box-shadow:0 0 24px rgba(255,78,205,.25);
-}
+.news-banner{width:100%;max-width:220px;margin-top:12px;border-radius:15px;border:1px solid rgba(66,232,255,.2)}
+.birthday-grid{display:grid;grid-template-columns:1fr;gap:12px;width:100%;margin-top:10px}
+.bday-card{padding:16px;border:1px solid rgba(255,78,205,.22);border-radius:20px;background:linear-gradient(145deg,rgba(48,18,55,.62),rgba(11,20,45,.72))}
+.bday-photo-frame{width:74px;height:74px;margin:0 auto 10px;padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange),var(--cyan))}
 .bday-photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .bday-name{font-size:1rem;font-weight:900}
 .bday-wish-quote{margin:7px 0 12px;color:#c6d1e7;font-size:.78rem;line-height:1.5;font-style:italic}
-.wish-btn{
-    border:0;
-    padding:9px 15px;
-    border-radius:999px;
-    color:#fff;
-    font-weight:800;
-    cursor:pointer;
-    background:linear-gradient(135deg,#ff3c9d,#ff7a45);
-    box-shadow:0 8px 25px rgba(255,78,205,.2);
-    transition:.25s ease;
-}
-.wish-btn:hover{transform:translateY(-2px) scale(1.03)}
+.wish-btn{border:0;padding:9px 15px;border-radius:999px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ff3c9d,#ff7a45)}
 .wish-count-tag{margin-top:8px;color:var(--cyan);font-size:.72rem;font-weight:700}
 
-/* ---------- 15. Birthday Modal ---------- */
-.bday-modal-overlay{
+/* ---------- Modal Overlays (Birthday & Student Login) ---------- */
+.bday-modal-overlay, .login-modal-overlay{
     position:fixed;
     inset:0;
     z-index:9999;
-    display:flex;
+    display:none;
     align-items:center;
     justify-content:center;
     padding:20px;
-    background:rgba(1,4,14,.78);
-    backdrop-filter:blur(14px);
-    animation:fadeIn .3s ease;
+    background:rgba(1,4,14,.82);
+    backdrop-filter:blur(16px);
+    animation:fadeIn .28s ease;
 }
-.bday-modal-content{
+.bday-modal-content, .login-modal-content{
     position:relative;
-    width:min(500px,100%);
-    padding:25px;
-    border:1px solid rgba(66,232,255,.25);
+    width:min(440px,100%);
+    padding:32px 28px;
+    border:1px solid rgba(66,232,255,.32);
     border-radius:28px;
-    background:linear-gradient(145deg,rgba(15,28,59,.96),rgba(21,10,40,.94));
-    box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 50px rgba(66,232,255,.1);
-    animation:popIn .45s cubic-bezier(.175,.885,.32,1.275);
+    background:linear-gradient(145deg,rgba(13,25,54,.97),rgba(16,10,36,.96));
+    box-shadow:0 30px 100px rgba(0,0,0,.75),0 0 55px rgba(66,232,255,.15);
+    animation:popIn .35s cubic-bezier(.175,.885,.32,1.275);
 }
 .bday-modal-close{
-    position:absolute;
-    top:12px;right:12px;
-    width:36px;height:36px;
-    border:1px solid rgba(255,255,255,.1);
-    border-radius:50%;
-    color:#fff;
-    background:rgba(255,255,255,.07);
-    font-size:24px;
-    cursor:pointer;
-    z-index:2;
+    position:absolute;top:14px;right:14px;
+    width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:50%;
+    color:#fff;background:rgba(255,255,255,.07);font-size:22px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:.25s;
 }
 .bday-modal-close:hover{background:#ff456e;transform:rotate(90deg)}
-@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Login Form Styling */
+.login-header{text-align:center;margin-bottom:22px}
+.login-icon-badge{
+    width:64px;height:64px;margin:0 auto 12px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(66,232,255,.18),rgba(155,92,255,.22));
+    border:1px solid rgba(66,232,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;box-shadow:0 0 25px rgba(66,232,255,.2);
+}
+.login-header h2{font-size:1.45rem;font-weight:900;color:#fff;margin-bottom:4px}
+.login-header p{font-size:0.85rem;color:var(--muted)}
+
+.form-group{margin-bottom:16px;text-align:left}
+.form-group label{display:block;font-size:0.82rem;font-weight:700;color:#cbe0ff;margin-bottom:7px}
+.input-wrapper{position:relative;display:flex;align-items:center}
+.form-input{
+    width:100%;padding:13px 16px;
+    border-radius:14px;border:1px solid rgba(66,232,255,.22);
+    background:rgba(4,9,22,.85);color:#fff;
+    font-family:inherit;font-size:0.95rem;outline:none;transition:.25s;
+}
+.form-input:focus{border-color:var(--cyan);box-shadow:0 0 18px rgba(66,232,255,.22)}
+.toggle-pass-btn{
+    position:absolute;right:12px;background:none;border:none;
+    color:var(--muted);cursor:pointer;font-size:1rem;padding:4px;
+}
+.toggle-pass-btn:hover{color:var(--cyan)}
+
+.login-error-msg{
+    display:none;
+    padding:10px 14px;margin-bottom:14px;border-radius:12px;
+    background:rgba(255,69,110,.15);border:1px solid rgba(255,69,110,.45);
+    color:#ff8da6;font-size:0.83rem;font-weight:600;text-align:center;
+}
+.login-submit-btn{
+    width:100%;padding:14px;border:none;border-radius:14px;
+    background:linear-gradient(135deg,var(--cyan),#38bdf8);
+    color:#03101a;font-family:inherit;font-size:1rem;font-weight:900;
+    cursor:pointer;box-shadow:0 10px 25px rgba(66,232,255,.28);transition:.25s;
+}
+.login-submit-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(66,232,255,.45)}
+.login-submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+.login-help-note{
+    margin-top:16px;text-align:center;font-size:0.78rem;color:var(--muted);line-height:1.5;
+}
+
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .firecracker-particle{position:fixed;pointer-events:none;width:7px;height:7px;border-radius:50%;z-index:10001;animation:explode .8s ease-out forwards}
 @keyframes explode{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 
-/* ---------- 16. Visitor Counter ---------- */
-.counter-box{
-    position:relative;
-    margin:22px 30px !important;
-    padding:20px !important;
-    border:1px solid rgba(66,232,255,.14) !important;
-    border-radius:20px !important;
-    background:linear-gradient(145deg,rgba(12,24,50,.7),rgba(5,11,27,.75)) !important;
-    box-shadow:0 15px 35px rgba(0,0,0,.2);
-}
-.counter-box h4{color:var(--muted) !important;font-size:.82rem}
-#total-visitors{color:var(--cyan) !important;text-shadow:0 0 20px rgba(66,232,255,.55) !important}
+.counter-box{margin:22px 30px !important;padding:20px !important;border:1px solid rgba(66,232,255,.14) !important;border-radius:20px !important;background:linear-gradient(145deg,rgba(12,24,50,.7),rgba(5,11,27,.75)) !important}
+footer{margin-top:15px;padding:24px !important;border-top:1px solid rgba(66,232,255,.08);color:#64718c}
+.mouse-glow{position:fixed;width:260px;height:260px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9990;background:radial-gradient(circle,rgba(66,232,255,.10),transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
 
-/* ---------- 17. Footer ---------- */
-footer{
-    position:relative;
-    margin-top:15px;
-    padding:24px !important;
-    border-top:1px solid rgba(66,232,255,.08);
-    color:#64718c;
-}
-footer p{font-size:.8rem}
-footer a{color:#536079 !important;transition:.25s}
-footer a:hover{color:var(--cyan) !important}
-
-/* ---------- 18. Scroll Reveal Animation ---------- */
-.reveal{
-    opacity:0;
-    transform:translateY(25px);
-    transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.revealed{opacity:1;transform:none}
-
-/* ---------- 19. Mouse Spotlight ---------- */
-.mouse-glow{
-    position:fixed;
-    width:260px;height:260px;
-    left:0;top:0;
-    border-radius:50%;
-    pointer-events:none;
-    z-index:9990;
-    background:radial-gradient(circle,rgba(66,232,255,.10),transparent 68%);
-    transform:translate(-50%,-50%);
-    mix-blend-mode:screen;
-}
-
-/* ---------- 20. Responsive Design ---------- */
 @media(max-width:900px){
     header{min-height:auto;padding:62px 22px 42px}
     .main-content{grid-template-columns:1fr}
     .sidebar{border-left:0;border-top:1px solid var(--line)}
-    .grades-section{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
     .web-container{width:calc(100% - 12px);margin:6px auto;border-radius:22px}
-    header{padding:52px 15px 32px}
-    header::after{font-size:7px;left:15px;top:14px}
+    header{padding:58px 15px 32px}
+    .top-login-trigger{top:12px;right:12px;padding:7px 13px;font-size:0.78rem}
     .logo-container{width:125px;height:125px}
-    .results-container,.countdown-card{padding:18px}
-    .results-stats{grid-template-columns:repeat(2,1fr)}
-    .timer-grid{grid-template-columns:repeat(2,1fr)}
-    .main-tab-bar{position:relative;top:auto;width:calc(100% - 18px);grid-template-columns:repeat(2,1fr)}
+    .results-stats,.timer-grid{grid-template-columns:repeat(2,1fr)}
+    .main-tab-bar{position:relative;top:auto;width:calc(100% - 18px)}
     .grades-section{padding:18px;gap:12px}
     .grade-card{min-height:112px;padding:22px 15px;font-size:1.05rem}
     .sidebar-split-container{grid-template-columns:1fr}
-    .sidebar-box{padding:20px 16px}
-    .counter-box{margin:18px !important}
 }
-@media(max-width:390px){
-    .results-stats{gap:8px}
-    .stat-box{padding:15px 7px}
-    .stat-number{font-size:1.65rem}
-    .grade-card{min-height:100px}
-}
-
-/* ---------- 21. Accessibility / Reduced Motion ---------- */
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-        transition-duration:.01ms !important;
-    }
-}
-
     </style>
 </head>
 <body>
-    <!-- =====================================================
-         FUTURISTIC DECORATION LAYER
-         These elements create the animated cyber atmosphere.
-         ===================================================== -->
     <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
 
-
     <div class="web-container">
-
         <header>
+            <!-- Top Right Student Login Button -->
+            <button class="top-login-trigger" onclick="openLoginModal()">
+                <span>🎓</span> Student Portal
+            </button>
+
             <div class="logo-container">
                 <img src="logo.png" alt="C-TECH Logo">
             </div>
             <h1>C-TECH Computer Lab & Education Institute</h1>
             <h3>අනාගතය නිර්මාණය කරන තැන</h3>
 
-<!-- 🌐 SMART ICT - Janith Lakshan නව නිමවුම (No Extra Boxes) -->
-<div class="brand-identity-container-v2">
-    <div class="logo-circle-wrapper">
-        <!-- ඔබේ නිල ලෝගෝ පින්තූරය (WhatsApp Image 2025-07-20 at 11.18.47 PM.jpeg) -->
-        <img src="mylogo.jpeg" alt="Smart ICT - Janith Lakshan" class="brand-logo-v2">
-    </div>
-    <div class="brand-text-v2">
-        SMART <span class="cyan-text">ICT</span> <span class="dash">-</span> <span class="orange-text">Janith Lakshan</span>
-    </div>
-</div>
-
-
-           <div class="results-container">
-    <h3 class="results-heading">✨ මෙවර අපොස සාමාන්‍ය පෙළ (O/L) විශිෂ්ට ප්‍රතිඵල ප්‍රදර්ශනය ✨</h3>
-    
-    <div class="students-count-badge">
-        🎯 විභාගයට පෙනී සිටි සමස්ත සිසුන් සංඛ්‍යාව: <span class="highlight-count">15</span>
-    </div>
-
-    <div class="results-stats">
-        <div class="stat-box pass-rate">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">විෂය සමත් ප්‍රතිශතය</span>
-        </div>
-        <div class="stat-box grade-a">
-            <span class="stat-number">07</span>
-            <span class="stat-label-large">"A" සාමාර්ථ</span>
-        </div>
-        <div class="stat-box grade-b">
-            <span class="stat-number">07</span>
-            <span class="stat-label-large">"B" සාමාර්ථ</span>
-        </div>
-        <div class="stat-box grade-c">
-            <span class="stat-number">01</span>
-            <span class="stat-label-large">"C" සාමාර්ථ</span>
-        </div>
-    </div>
-</div>
-          <div class="countdown-card">
-        <div class="badge">MISSION O/L 2026</div>
-        <h1 class="countdown-title">අ.පො.ස. සාමාන්‍ය පෙළ විභාගයට</h1>
-        <div class="countdown-subtitle">තව කොපමණ කාලයක් තියෙනවාද?</div>
-        
-        <div class="timer-grid" id="timerGrid">
-            <!-- Days -->
-            <div class="time-box">
-                <div class="number" id="days">00</div>
-                <div class="label">දින (Days)</div>
+            <div class="brand-identity-container-v2">
+                <div class="logo-circle-wrapper">
+                    <img src="mylogo.jpeg" alt="Smart ICT - Janith Lakshan" class="brand-logo-v2">
+                </div>
+                <div class="brand-text-v2">
+                    SMART <span class="cyan-text">ICT</span> <span class="dash">-</span> <span class="orange-text">Janith Lakshan</span>
+                </div>
             </div>
-            <!-- Hours -->
-            <div class="time-box">
-                <div class="number" id="hours">00</div>
-                <div class="label">පැය (Hours)</div>
-            </div>
-            <!-- Minutes -->
-            <div class="time-box">
-                <div class="number" id="minutes">00</div>
-                <div class="label">මිනිත්තු (Mins)</div>
-            </div>
-            <!-- Seconds -->
-            <div class="time-box">
-                <div class="number" id="seconds">00</div>
-                <div class="label">තත්පර (Secs)</div>
-            </div>
-        </div>
 
-        <div class="footer-note">⚡ "සෑම තත්පරයක්ම ඔබේ ජයග්‍රහණය වෙනුවෙන් කැප කරන්න!"</div>
-    </div>
+            <div class="results-container">
+                <h3 class="results-heading">✨ මෙවර අපොස සාමාන්‍ය පෙළ (O/L) විශිෂ්ට ප්‍රතිඵල ප්‍රදර්ශනය ✨</h3>
+                <div class="students-count-badge">
+                    🎯 විභාගයට පෙනී සිටි සමස්ත සිසුන් සංඛ්‍යාව: <span class="highlight-count">15</span>
+                </div>
+                <div class="results-stats">
+                    <div class="stat-box pass-rate"><span class="stat-number">100%</span><span class="stat-label">විෂය සමත් ප්‍රතිශතය</span></div>
+                    <div class="stat-box grade-a"><span class="stat-number">07</span><span class="stat-label-large">"A" සාමාර්ථ</span></div>
+                    <div class="stat-box grade-b"><span class="stat-number">07</span><span class="stat-label-large">"B" සාමාර්ථ</span></div>
+                    <div class="stat-box grade-c"><span class="stat-number">01</span><span class="stat-label-large">"C" සාමාර්ථ</span></div>
+                </div>
+            </div>
+
+            <div class="countdown-card">
+                <div class="badge">MISSION O/L 2026</div>
+                <h1 class="countdown-title">අ.පො.ස. සාමාන්‍ය පෙළ විභාගයට</h1>
+                <div class="countdown-subtitle">තව කොපමණ කාලයක් තියෙනවාද?</div>
+                <div class="timer-grid" id="timerGrid">
+                    <div class="time-box"><div class="number" id="days">00</div><div class="label">දින (Days)</div></div>
+                    <div class="time-box"><div class="number" id="hours">00</div><div class="label">පැය (Hours)</div></div>
+                    <div class="time-box"><div class="number" id="minutes">00</div><div class="label">මිනිත්තු (Mins)</div></div>
+                    <div class="time-box"><div class="number" id="seconds">00</div><div class="label">තත්පර (Secs)</div></div>
+                </div>
+                <div class="footer-note">⚡ "සෑම තත්පරයක්ම ඔබේ ජයග්‍රහණය වෙනුවෙන් කැප කරන්න!"</div>
+            </div>
         </header>
 
         <nav class="main-tab-bar">
@@ -788,90 +452,105 @@ footer a:hover{color:var(--cyan) !important}
             <a href="assignments.html" class="tab-btn">Assignments</a>
             <a href="tech-updates.html" class="tab-btn">Tech Updates</a>
             <a href="games.html" class="tab-btn">Games</a>
+            <button type="button" class="tab-btn login-nav-btn" onclick="openLoginModal()">🔐 Student Login</button>
         </nav>
 
         <div id="home" class="tab-content active-tab main-content">
             <div class="grades-section">
-                <a href="grade06.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 06</div></a>
-                <a href="grade07.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 07</div></a>
-                <a href="grade08.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 08</div></a>
-                <a href="grade09.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 09</div></a>
-                <a href="grade10.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 10</div></a>
-                <a href="grade11.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Grade 11</div></a>
-                <a href="basic_electronic.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Basic Electronic Course</div></a>
-                <a href="Advanced_electronic.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Advanced Electronic Course</div></a>
-                <a href="Advancelevel.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Advanced Level</div></a>
-                <a href="spoken_english.html" style="text-decoration: none; color: inherit; display: block;">
-                <div class="grade-card">Spoken English</div></a>
+                <a href="grade06.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 06</div></a>
+                <a href="grade07.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 07</div></a>
+                <a href="grade08.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 08</div></a>
+                <a href="grade09.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 09</div></a>
+                <a href="grade10.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 10</div></a>
+                <a href="grade11.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Grade 11</div></a>
+                <a href="basic_electronic.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Basic Electronic Course</div></a>
+                <a href="Advanced_electronic.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Advanced Electronic Course</div></a>
+                <a href="Advancelevel.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Advanced Level</div></a>
+                <a href="spoken_english.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Spoken English</div></a>
             </div>
             <div class="sidebar">
-               <div class="sidebar-box top">
-    <div class="sidebar-split-container">
-        
-        <!-- පැත්ත 1: ප්‍රවෘත්ති / නිවේදන -->
-        <div class="news-section">
-            <h3>📢 ප්‍රවෘත්ති / නිවේදන</h3>
-            <p>හෙට සිට 5 න් 6 ට එන පොඩ්ඩෝ වෙනුවෙන් අලුත් වැඩක්...</p>
-            <img src="grade06_2027.png" alt="camera workshop banner" class="news-banner">
-        </div>
-
-        <!-- පැත්ත 2: Birthday Wish Card Engine -->
-        <div class="birthday-section">
-            <h3>🎉 දවසේ උපන්දින සුබපැතුම</h3>
-            <div id="birthday-cards-wrapper" class="birthday-grid">
-                <!-- Javascript හරහා උපන්දින කාඩ්පත් මෙතැනට Auto Upload වේ -->
-            </div>
-        </div>
-
-    </div>
-</div>
-                <!-- Birthday Popup Modal -->
-<div id="birthday-popup-modal" class="bday-modal-overlay" style="display: none;">
-  <div class="bday-modal-content">
-    <button class="bday-modal-close" onclick="closeBirthdayPopup()">&times;</button>
-    <div id="popup-card-container">
-      <!-- Dynamic Birthday Post Card එක JS හරහා මෙතැනට Load වේ -->
-    </div>
-  </div>
-</div>
+                <div class="sidebar-box top">
+                    <div class="sidebar-split-container">
+                        <div class="news-section">
+                            <h3>📢 ප්‍රවෘත්ති / නිවේදන</h3>
+                            <p>හෙට සිට 5 න් 6 ට එන පොඩ්ඩෝ වෙනුවෙන් අලුත් වැඩක්...</p>
+                            <img src="grade06_2027.png" alt="camera workshop banner" class="news-banner">
+                        </div>
+                        <div class="birthday-section">
+                            <h3>🎉 දවසේ උපන්දින සුබපැතුම</h3>
+                            <div id="birthday-cards-wrapper" class="birthday-grid"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="birthday-popup-modal" class="bday-modal-overlay">
+                    <div class="bday-modal-content">
+                        <button class="bday-modal-close" onclick="closeBirthdayPopup()">&times;</button>
+                        <div id="popup-card-container"></div>
+                    </div>
+                </div>
                 <div class="sidebar-box">
                     <h3>අප හා සම්බන්ධ වන්න</h3>
                     <p>📞 දුරකථන: 071-2675988<br>📍 ස්ථානය: C-TECH Computer Lab - වැලිපැන්න</p>
                 </div>
             </div>
-           <div class="counter-box" style="text-align: center; margin: 20px 0; padding: 15px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--light-blue);">
-    <h4 style="color: #fff; margin-bottom: 5px;">🌍 මුළු පැමිණීම් සංඛ්‍යාව (Total Visitors)</h4>
-    <span id="total-visitors" style="font-size: 2rem; font-weight: bold; color: var(--orange); text-shadow: 0 0 10px var(--orange);">Loading...</span>
-</div>
+            <div class="counter-box" style="text-align: center;">
+                <h4 style="color: #fff; margin-bottom: 5px;">🌍 මුළු පැමිණීම් සංඛ්‍යාව (Total Visitors)</h4>
+                <span id="total-visitors" style="font-size: 2rem; font-weight: bold; color: var(--cyan);">Loading...</span>
+            </div>
         </div>
 
-         <!-- Main Web එකේ Footer එක පහළින් Admin Link එක -->
-<footer style="text-align: center; padding: 10px;">
-    <p>© 2026 C-TECH Computer Lab. All Rights Reserved.</p>
-    
-    <!-- Admin Page Link එක -->
-    <a href="admin.html" style="color: #444; font-size: 11px; text-decoration: none;">🔒 Admin Panel</a>
-</footer>
-
-       
-
+        <footer style="text-align: center; padding: 10px;">
+            <p>© 2026 C-TECH Computer Lab. All Rights Reserved.</p>
+            <a href="admin.html" style="color: #444; font-size: 11px; text-decoration: none;">🔒 Admin Panel</a>
+        </footer>
     </div>
-  
 
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <!-- =====================================================
+         STUDENT LOGIN MODAL POPUP
+         ===================================================== -->
+    <div id="student-login-modal" class="login-modal-overlay" onclick="if(event.target === this) closeLoginModal()">
+        <div class="login-modal-content">
+            <button class="bday-modal-close" onclick="closeLoginModal()">&times;</button>
+            
+            <div class="login-header">
+                <div class="login-icon-badge">🎓</div>
+                <h2>Student Login Portal</h2>
+                <p>ඔබගේ Student Dashboard එකට පිවිසීමට තොරතුරු ඇතුළත් කරන්න</p>
+            </div>
+
+            <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+                <div class="form-group">
+                    <label for="stu-username">👤 පරිශීලක නාමය (Username)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="stu-username" class="form-input" placeholder="උදා: ctech001" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="stu-password">🔑 මුරපදය (Password)</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="stu-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" title="Show/Hide Password">👁️</button>
+                    </div>
+                </div>
+
+                <div id="login-error-box" class="login-error-msg"></div>
+
+                <button type="submit" id="login-btn" class="login-submit-btn">
+                    Dashboard එකට පිවිසෙන්න ➔
+                </button>
+            </form>
+
+            <div class="login-help-note">
+                Username හෝ Password අමතක වී ඇත්නම් C-TECH පන්තියේ ගුරුතුමාගෙන් විමසන්න.
+            </div>
+        </div>
+    </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
 <script>
-    // 2. Firebase Config එක මුලින්ම Define කරන්න
     const firebaseConfig = {
         apiKey: "AIzaSyAtfTwhOmDOLAxxTdXQKwaMNthLMpRgBjQ",
         authDomain: "ctech-counter.firebaseapp.com",
@@ -881,426 +560,227 @@ footer a:hover{color:var(--cyan) !important}
         appId: "1:892307263196:web:bf443261191503be652e19"
     };
 
-    // Firebase Initialize කිරීම
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
     const visitorRef = database.ref('visitor_count');
 
-    // 3. ටැබ් මාරු කරන ෆන්ක්ෂන් එක
-    function openTab(evt, tabName, isInitial = false) {
-        var i, tabcontent, tablinks;
-        tabcontent = document.getElementsByClassName("tab-content");
-        for (i = 0; i < tabcontent.length; i++) {
-            tabcontent[i].style.display = "none";
+    /* =====================================================
+       STUDENT LOGIN PORTAL LOGIC
+       ===================================================== */
+    function openLoginModal() {
+        // දැනටමත් Login වී ඇත්නම් කෙලින්ම Dashboard එකට යවන්න
+        if (sessionStorage.getItem('ctech_logged_student')) {
+            window.location.href = 'student-dashboard.html';
+            return;
         }
-
-        tablinks = document.querySelectorAll(".main-tab-bar .tab-btn");
-        for (i = 0; i < tablinks.length; i++) {
-            tablinks[i].classList.remove("active");
-        }
-
-        if(document.getElementById(tabName)) {
-            document.getElementById(tabName).style.display = "block";
-        }
-
-        if (evt && evt.currentTarget) {
-            evt.currentTarget.classList.add("active");
-        } else {
-            var homeBtn = document.querySelector(".main-tab-bar .tab-btn[href='index.html']") || document.querySelector(".main-tab-bar .tab-btn");
-            if (homeBtn) {
-                homeBtn.classList.add("active");
-            }
-        }
-
-        if (!isInitial) {
-            history.pushState({ tab: tabName }, "", "#" + tabName);
-        }
+        document.getElementById('student-login-modal').style.display = 'flex';
+        document.getElementById('login-error-box').style.display = 'none';
+        setTimeout(() => document.getElementById('stu-username').focus(), 100);
     }
 
-    window.onpopstate = function(event) {
-        if (event.state && event.state.tab) {
-            openTab(null, event.state.tab, true);
-        } else {
-            openTab(null, 'home', true);
-        }
-    };
+    function closeLoginModal() {
+        document.getElementById('student-login-modal').style.display = 'none';
+    }
 
-    // පිටුව ලෝඩ් වූ පසු ක්‍රියාත්මක වන කොටස
-    window.addEventListener('DOMContentLoaded', (event) => {
-        // --- Tab Handling ---
-        var hash = window.location.hash.substring(1);
-        if (hash && document.getElementById(hash)) {
-            var targetBtn = document.querySelector(`button[onclick*="'${hash}'"]`);
-            if (targetBtn) {
-                openTab({ currentTarget: targetBtn }, hash, true);
-            } else {
-                openTab(null, hash, true);
-            }
-        } else {
-            openTab(null, 'home', true);
-            history.replaceState({ tab: 'home' }, "", "#home");
-        }
+    function togglePasswordVisibility() {
+        const passInput = document.getElementById('stu-password');
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    }
 
-        // --- Firebase Visitor Counter ---
-        if (!sessionStorage.getItem('visited')) {
-            visitorRef.transaction(currentCount => {
-                return (currentCount || 0) + 1;
+    function handleStudentLogin(event) {
+        event.preventDefault();
+        const usernameInput = document.getElementById('stu-username').value.trim().toLowerCase();
+        const passwordInput = document.getElementById('stu-password').value.trim();
+        const errorBox = document.getElementById('login-error-box');
+        const loginBtn = document.getElementById('login-btn');
+
+        errorBox.style.display = 'none';
+        loginBtn.disabled = true;
+        loginBtn.innerText = 'පරීක්ෂා කරමින් පවතී...';
+
+        // Firebase 'student_accounts' වෙතින් අදාළ username එක සෙවීම
+        database.ref('student_accounts/' + usernameInput).once('value')
+            .then((snapshot) => {
+                const account = snapshot.val();
+
+                if (!account) {
+                    showLoginError('❌ මෙම Username එක පද්ධතියේ ලියාපදිංචි වී නොමැත.');
+                    return;
+                }
+
+                if (account.status === 'blocked') {
+                    showLoginError('⛔ ඔබගේ ගිණුම තාවකාලිකව අත්හිටුවා ඇත.');
+                    return;
+                }
+
+                if (String(account.password) === passwordInput) {
+                    // Login සාර්ථකයි - Session එකේ සිසුවාගේ තොරතුරු Save කර Dashboard එකට යොමු කිරීම
+                    const sessionData = {
+                        username: usernameInput,
+                        name: account.name || usernameInput,
+                        grade: account.grade || 'Student',
+                        photo: account.photo || 'logo.png',
+                        loginTime: new Date().toISOString()
+                    };
+                    sessionStorage.setItem('ctech_logged_student', JSON.stringify(sessionData));
+                    
+                    loginBtn.style.background = 'linear-gradient(135deg, #55f2a4, #2ed573)';
+                    loginBtn.innerText = '✅ සාර්ථකයි! Dashboard වෙත යොමු වේ...';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'student-dashboard.html';
+                    }, 700);
+                } else {
+                    showLoginError('❌ ඔබ ඇතුළත් කළ Password එක වැරදියි.');
+                }
+            })
+            .catch((err) => {
+                console.error(err);
+                showLoginError('⚠️ සම්බන්ධතා දෝෂයකි. නැවත උත්සාහ කරන්න.');
             });
+    }
+
+    function showLoginError(msg) {
+        const errorBox = document.getElementById('login-error-box');
+        const loginBtn = document.getElementById('login-btn');
+        errorBox.innerText = msg;
+        errorBox.style.display = 'block';
+        loginBtn.disabled = false;
+        loginBtn.innerText = 'Dashboard එකට පිවිසෙන්න ➔';
+    }
+
+    /* =====================================================
+       EXISTING VISITOR, COUNTDOWN & BIRTHDAY LOGIC
+       ===================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!sessionStorage.getItem('visited')) {
+            visitorRef.transaction(c => (c || 0) + 1);
             sessionStorage.setItem('visited', 'true');
         }
-
-        // 🔄 Real-time update (Loading එක ඉවත් කර අගය පෙන්වීම)
-        visitorRef.on('value', (snapshot) => {
-            const count = snapshot.val() || 0;
-            const counterEl = document.getElementById('total-visitors');
-            if (counterEl) {
-                counterEl.innerText = count.toLocaleString();
-            } else {
-                console.error("Error: 'total-visitors' කියා ID එකක් සහිත HTML Element එකක් හමු වුණේ නැත.");
-            }
-        }, (error) => {
-            console.error("Firebase Error: ", error);
+        visitorRef.on('value', (snap) => {
+            const el = document.getElementById('total-visitors');
+            if (el) el.innerText = (snap.val() || 0).toLocaleString();
         });
     });
 
-  // Target Date: 2026 දෙසැම්බර් 08 පෙ.ව. 08:00:00
-        const targetDate = new Date('2026-12-08T08:00:00').getTime();
+    const targetDate = new Date('2026-12-08T08:00:00').getTime();
+    function updateCountdown() {
+        const diff = targetDate - new Date().getTime();
+        if (diff > 0) {
+            document.getElementById('days').innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('hours').innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        } else {
+            document.getElementById('timerGrid').innerHTML = "<h2 style='color:#00f2fe;grid-column:span 4;'>GOOD LUCK FOR YOUR EXAM! 🎉</h2>";
+        }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
+    function getTodayMonthDay() {
+        const now = new Date();
+        return `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+    function getFullTodayDate() {
+        const now = new Date();
+        return `${now.getFullYear()}-${getTodayMonthDay()}`;
+    }
+    function closeBirthdayPopup() {
+        const modal = document.getElementById('birthday-popup-modal');
+        if (modal) modal.style.display = 'none';
+    }
+    function triggerFirecrackerEffect() {
+        const colors = ['#ff4757', '#2ed573', '#ffa502', '#1e90ff', '#eccc68', '#ff6b81'];
+        for (let i = 0; i < 60; i++) {
+            const p = document.createElement('div');
+            p.className = 'firecracker-particle';
+            p.style.left = '50vw'; p.style.top = '50vh';
+            p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            const a = Math.random() * Math.PI * 2, v = 100 + Math.random() * 200;
+            p.style.setProperty('--dx', Math.cos(a) * v + 'px');
+            p.style.setProperty('--dy', Math.sin(a) * v + 'px');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+    }
 
-            if (difference > 0) {
-                // කාලය ගණනය කිරීම
-                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((difference % (1000 * 60)) / 1000);
+    function loadAutomaticBirthdays() {
+        const mainContainer = document.getElementById('birthday-cards-wrapper');
+        const popupContainer = document.getElementById('popup-card-container');
+        const popupModal = document.getElementById('birthday-popup-modal');
+        const bdaySection = document.querySelector('.birthday-section');
+        const splitContainer = document.querySelector('.sidebar-split-container');
+        if (!mainContainer) return;
 
-                // HTML එකට දත්ත ඇතුළත් කිරීම
-                document.getElementById('days').innerText = d < 10 ? '0' + d : d;
-                document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
-                document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
-                document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
-            } else {
-                // විභාගය ආරම්භ වූ විට
-                clearInterval(interval);
-                document.getElementById('timerGrid').innerHTML = 
-                    "<h2 style='color: #00f2fe; grid-column: span 4; font-size: 1.8rem; text-shadow: 0 0 15px #00f2fe;'>GOOD LUCK FOR YOUR EXAM! 🎉</h2>";
+        const todayMMDD = getTodayMonthDay();
+        const fullToday = getFullTodayDate();
+
+        database.ref('students').once('value', (snapshot) => {
+            const studentsData = snapshot.val();
+            if (!studentsData) {
+                if (bdaySection) bdaySection.style.display = 'none';
+                if (splitContainer) splitContainer.style.gridTemplateColumns = '1fr';
+                return;
             }
-        }
-
-        // තත්පරයෙන් තත්පරය Run වීම
-        const interval = setInterval(updateCountdown, 1000);
-        updateCountdown(); // මුලින්ම Run වීමට
-    
-// 🎈 1. අද දිනය MM-DD ලෙස ලබාගැනීමේ Function එක
-function getTodayMonthDay() {
-    const now = new Date();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${month}-${day}`; 
-}
-
-// 🎈 2. අද දිනය YYYY-MM-DD ලෙස ලබාගැනීමේ Function එක
-function getFullTodayDate() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`; 
-}
-
-// 🎈 3. Popup එක Close කරන Function එක
-function closeBirthdayPopup() {
-    const modal = document.getElementById('birthday-popup-modal');
-    if (modal) {
-        modal.style.display = 'none';
-    }
-}
-
-// 🎈 4. Firecracker Celebration Animation Function එක
-function triggerFirecrackerEffect() {
-    const colors = ['#ff4757', '#2ed573', '#ffa502', '#1e90ff', '#eccc68', '#ff6b81'];
-    const particleCount = 60;
-
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'firecracker-particle';
-        
-        particle.style.left = '50vw';
-        particle.style.top = '50vh';
-        
-        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        const angle = Math.random() * Math.PI * 2;
-        const velocity = 100 + Math.random() * 200;
-        const dx = Math.cos(angle) * velocity + 'px';
-        const dy = Math.sin(angle) * velocity + 'px';
-        
-        particle.style.setProperty('--dx', dx);
-        particle.style.setProperty('--dy', dy);
-        
-        document.body.appendChild(particle);
-        
-        setTimeout(() => particle.remove(), 800);
-    }
-}
-
-// 🎈 5. Firebase එකෙන් Auto Data ලබාගෙන Cards සහ Popup එක Render කිරීම
-function loadAutomaticBirthdays() {
-    const mainContainer = document.getElementById('birthday-cards-wrapper');
-    const popupContainer = document.getElementById('popup-card-container');
-    const popupModal = document.getElementById('birthday-popup-modal');
-    const bdaySection = document.querySelector('.birthday-section');
-    const splitContainer = document.querySelector('.sidebar-split-container');
-    
-    if(!mainContainer) return;
-    mainContainer.innerHTML = "";
-    if(popupContainer) popupContainer.innerHTML = "";
-
-    const todayMMDD = getTodayMonthDay();
-    const fullToday = getFullTodayDate();
-
-    // Firebase Realtime Database එකේ 'students' වෙතින් දත්ත ලබාගැනීම
-    const studentsRef = firebase.database().ref('students');
-
-    studentsRef.once('value', (snapshot) => {
-        const studentsData = snapshot.val();
-        
-        if (!studentsData) {
-            hideBirthdaySection(bdaySection, splitContainer);
-            return;
-        }
-
-        let todaysBirthdays = [];
-
-        // අද උපන්දින තියෙන අය Filter කිරීම
-        Object.keys(studentsData).forEach(studentId => {
-            const student = studentsData[studentId];
-            if (student.dob) {
-                const studentMMDD = student.dob.substring(5); 
-
-                if (studentMMDD === todayMMDD) {
+            let todaysBirthdays = [];
+            Object.keys(studentsData).forEach(id => {
+                const s = studentsData[id];
+                if (s.dob && s.dob.substring(5) === todayMMDD) {
                     todaysBirthdays.push({
-                        id: studentId,
-                        name: student.name,
-                        photo: student.photo || 'logo.png',
-                        wish: student.wish || 'SMART ICT පන්තියෙන් ඔබට සුබ උපන්දිනයක් වේවා!'
+                        id, name: s.name, photo: s.photo || 'logo.png',
+                        wish: s.wish || 'SMART ICT පන්තියෙන් ඔබට සුබ උපන්දිනයක් වේවා!'
                     });
                 }
+            });
+            if (todaysBirthdays.length === 0) {
+                if (bdaySection) bdaySection.style.display = 'none';
+                if (splitContainer) splitContainer.style.gridTemplateColumns = '1fr';
+                return;
             }
-        });
-
-        // අද උපන්දින නැත්නම් Hide වේ
-        if (todaysBirthdays.length === 0) {
-            hideBirthdaySection(bdaySection, splitContainer);
-            if (popupModal) popupModal.style.display = 'none';
-            return;
-        }
-
-        // උපන්දින තිබේ නම් UI එක Display කිරීම
-        if(bdaySection) bdaySection.style.display = 'flex';
-        if(splitContainer && window.innerWidth > 768) {
-            splitContainer.style.gridTemplateColumns = '1fr 1fr';
-        }
-
-        // Cards නිර්මාණය කිරීම
-        todaysBirthdays.forEach(student => {
-            // Card HTML Structure එක
-            const cardHTML = `
-                <div class="bday-card">
-                    <div class="bday-photo-frame">
-                        <img src="${student.photo}" alt="${student.name}" onerror="this.src='logo.png'">
-                    </div>
-                    <div class="bday-name">🎂 ${student.name}</div>
-                    <div class="bday-wish-quote">"${student.wish}"</div>
-                    <button class="wish-btn" id="btn-${student.id}" onclick="addWish('${student.id}')">
-                        ❤️ Wish Happy Birthday
-                    </button>
-                    <div class="wish-count-tag">
-                        🎉 <span id="count-${student.id}">0</span> දෙනෙක් සුබ පතා ඇත!
-                    </div>
-                </div>
-            `;
-
-            // 1. පල්ලෙහා Section එකට Card එක දාන්න
-            const mainCardDiv = document.createElement('div');
-            mainCardDiv.innerHTML = cardHTML;
-            mainContainer.appendChild(mainCardDiv.firstElementChild);
-
-            // 2. Popup Modal එකටත් එම Card එකම දාන්න
-            if (popupContainer) {
-                const popupCardDiv = document.createElement('div');
-                popupCardDiv.innerHTML = cardHTML;
-                popupContainer.appendChild(popupCardDiv.firstElementChild);
-            }
-
-            // 🔥 Firebase Realtime Wish Listener (Live Sync)
-            const wishRef = firebase.database().ref(`birthday_wishes/${fullToday}/${student.id}`);
-            wishRef.on('value', (snap) => {
-                const count = snap.val() || 0;
-                
-                // Popup සහ Main Grid දෙකේම Count එක එකපාර Update වීම
-                const countElements = document.querySelectorAll(`#count-${student.id}`);
-                countElements.forEach(span => {
-                    span.innerText = count.toLocaleString();
+            todaysBirthdays.forEach(s => {
+                const cardHTML = `
+                    <div class="bday-card">
+                        <div class="bday-photo-frame"><img src="${s.photo}" alt="${s.name}" onerror="this.src='logo.png'"></div>
+                        <div class="bday-name">🎂 ${s.name}</div>
+                        <div class="bday-wish-quote">"${s.wish}"</div>
+                        <button class="wish-btn" id="btn-${s.id}" onclick="addWish('${s.id}')">❤️ Wish Happy Birthday</button>
+                        <div class="wish-count-tag">🎉 <span id="count-${s.id}">0</span> දෙනෙක් සුබ පතා ඇත!</div>
+                    </div>`;
+                mainContainer.insertAdjacentHTML('beforeend', cardHTML);
+                if (popupContainer) popupContainer.insertAdjacentHTML('beforeend', cardHTML);
+                database.ref(`birthday_wishes/${fullToday}/${s.id}`).on('value', snap => {
+                    document.querySelectorAll(`#count-${s.id}`).forEach(el => el.innerText = (snap.val() || 0).toLocaleString());
                 });
             });
+            if (popupModal) popupModal.style.display = 'flex';
         });
-
-        // 3. ළමයින්ගේ දත්ත සාර්ථකව Load වූ පසු Popup එක පෙන්නන්න
-        if (popupModal) {
-            popupModal.style.display = 'flex';
-        }
-    });
-}
-
-// Section එක Hide කිරීමේ Function එක
-function hideBirthdaySection(bdaySection, splitContainer) {
-    if(bdaySection) bdaySection.style.display = 'none';
-    if(splitContainer) splitContainer.style.gridTemplateColumns = '1fr';
-}
-
-// 🎈 6. Firebase Wish Counter Logic එක සහ Firecracker Trigger වීම
-function addWish(studentId) {
-    const fullToday = getFullTodayDate();
-    const sessionKey = `wished_${fullToday}_${studentId}`;
-
-    if (sessionStorage.getItem(sessionKey)) {
-        alert("ඔබ දැනටමත් සුබ පතා ඇත! ස්තූතියි! ❤️");
-        return;
     }
 
-    // Firecracker Animation එක Trigger කරන්න
-    triggerFirecrackerEffect();
-
-    const wishRef = firebase.database().ref(`birthday_wishes/${fullToday}/${studentId}`);
-
-    wishRef.transaction((currentCount) => {
-        return (currentCount || 0) + 1;
-    }, (error, committed) => {
-        if (committed) {
-            sessionStorage.setItem(sessionKey, 'true');
-            
-            // Popup/Grid දෙකේම Buttons වල Visual Feedback
-            const buttons = document.querySelectorAll(`#btn-${studentId}`);
-            buttons.forEach(btn => {
-                btn.style.transform = 'scale(1.1)';
-                btn.innerHTML = '✨ Wished!';
-            });
-
-            // තත්පර 1කින් Popup එක auto close වෙනවා
-            setTimeout(() => {
-                closeBirthdayPopup();
-            }, 1000);
-        }
-    });
-}
-
-// Page එක Load වෙද්දී Auto Run වීම
-document.addEventListener('DOMContentLoaded', loadAutomaticBirthdays);
-</script>
-
-<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
-<script src="https://files.bpcontent.cloud/2026/07/16/08/20260716082258-ILJPFLD7.js" defer></script>
-    
-
-<script>
-/* =========================================================
-   C-TECH FUTURISTIC INTERACTION ENGINE
-   This script adds visual interactions without changing the
-   existing Firebase, countdown or birthday business logic.
-   ========================================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    /* ---------- 01. Add reveal animation to major UI blocks ---------- */
-    const revealTargets = document.querySelectorAll(
-        ".results-container, .countdown-card, .grade-card, .sidebar-box, .counter-box, footer"
-    );
-
-    revealTargets.forEach((element, index) => {
-        /* Mark each element for the scroll-reveal observer. */
-        element.classList.add("reveal");
-        element.style.transitionDelay = `${Math.min(index * 45, 300)}ms`;
-    });
-
-    /* ---------- 02. Observe elements entering the viewport ---------- */
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("revealed");
-                revealObserver.unobserve(entry.target);
+    function addWish(studentId) {
+        const fullToday = getFullTodayDate();
+        const key = `wished_${fullToday}_${studentId}`;
+        if (sessionStorage.getItem(key)) { alert("ඔබ දැනටමත් සුබ පතා ඇත! ❤️"); return; }
+        triggerFirecrackerEffect();
+        database.ref(`birthday_wishes/${fullToday}/${studentId}`).transaction(c => (c || 0) + 1, (err, committed) => {
+            if (committed) {
+                sessionStorage.setItem(key, 'true');
+                document.querySelectorAll(`#btn-${studentId}`).forEach(b => b.innerHTML = '✨ Wished!');
+                setTimeout(closeBirthdayPopup, 1000);
             }
         });
-    }, { threshold: 0.12 });
+    }
+    document.addEventListener('DOMContentLoaded', loadAutomaticBirthdays);
 
-    revealTargets.forEach((element) => revealObserver.observe(element));
-
-    /* ---------- 03. Desktop mouse-following cyan spotlight ---------- */
     const mouseGlow = document.getElementById("mouseGlow");
-
     if (mouseGlow && window.matchMedia("(pointer:fine)").matches) {
-        window.addEventListener("mousemove", (event) => {
-            /* Move the glow smoothly toward the cursor position. */
-            mouseGlow.style.left = `${event.clientX}px`;
-            mouseGlow.style.top = `${event.clientY}px`;
+        window.addEventListener("mousemove", e => {
+            mouseGlow.style.left = `${e.clientX}px`;
+            mouseGlow.style.top = `${e.clientY}px`;
         }, { passive: true });
-    } else if (mouseGlow) {
-        /* Hide the cursor effect on touch devices. */
-        mouseGlow.style.display = "none";
     }
-
-    /* ---------- 04. Premium 3D tilt for grade cards ---------- */
-    if (window.matchMedia("(pointer:fine)").matches) {
-        document.querySelectorAll(".grade-card").forEach((card) => {
-            card.addEventListener("mousemove", (event) => {
-                const rect = card.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-                const rotateY = ((x / rect.width) - 0.5) * 7;
-                const rotateX = ((y / rect.height) - 0.5) * -7;
-
-                /* Apply a subtle 3D movement based on cursor location. */
-                card.style.transform =
-                    `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
-
-            card.addEventListener("mouseleave", () => {
-                /* Return the card to its natural position. */
-                card.style.transform = "";
-            });
-        });
-    }
-
-    /* ---------- 05. Add a small active-navigation indicator ---------- */
-    document.querySelectorAll(".main-tab-bar .tab-btn").forEach((button) => {
-        button.addEventListener("click", () => {
-            document.querySelectorAll(".main-tab-bar .tab-btn").forEach((item) => {
-                item.classList.remove("active");
-            });
-            button.classList.add("active");
-        });
-    });
-
-    /* ---------- 06. Dynamic browser-tab title animation ---------- */
-    const originalTitle = document.title;
-    let titlePulse = false;
-
-    setInterval(() => {
-        /* Alternate a tiny visual cue in the browser tab. */
-        document.title = titlePulse
-            ? originalTitle
-            : "⚡ C-TECH • Smart Learning";
-        titlePulse = !titlePulse;
-    }, 4500);
-});
-
-/* ---------- 07. Add subtle page-entry class after loading ---------- */
-window.addEventListener("load", () => {
-    document.body.classList.add("page-ready");
-});
 </script>
-
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/07/16/08/20260716082258-ILJPFLD7.js" defer></script>
 </body>
 </html>
