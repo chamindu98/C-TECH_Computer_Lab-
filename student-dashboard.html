@@ -5,207 +5,941 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard | C-TECH SMART ICT</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #050816;
-            --panel: rgba(11, 20, 44, 0.85);
+            --bg-2: #080d1f;
+            --shell: rgba(9, 16, 36, 0.92);
+            --panel: rgba(13, 24, 52, 0.85);
+            --card: rgba(7, 13, 30, 0.88);
+            --card-hover: rgba(15, 28, 60, 0.95);
             --line: rgba(66, 232, 255, 0.2);
+            --line-soft: rgba(255, 255, 255, 0.08);
             --cyan: #42e8ff;
+            --blue: #4b7bff;
             --violet: #9b5cff;
+            --pink: #ff4ecd;
             --orange: #ff8a3d;
             --green: #55f2a4;
             --text: #f7fbff;
             --muted: #9aa9c7;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             min-height: 100vh;
-            font-family: "Noto Sans Sinhala", sans-serif;
+            font-family: "Noto Sans Sinhala", "Poppins", sans-serif;
             color: var(--text);
-            background: radial-gradient(circle at 15% 10%, rgba(66,232,255,0.12), transparent 30%),
-                        radial-gradient(circle at 85% 85%, rgba(155,92,255,0.14), transparent 30%),
-                        var(--bg);
+            background:
+                radial-gradient(circle at 12% 10%, rgba(66, 232, 255, 0.13), transparent 28%),
+                radial-gradient(circle at 88% 18%, rgba(155, 92, 255, 0.14), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(85, 242, 164, 0.07), transparent 32%),
+                linear-gradient(135deg, var(--bg), var(--bg-2) 55%, #04050d);
             padding: 20px;
         }
-        .dashboard-shell {
-            max-width: 1200px;
-            margin: 0 auto;
-            border: 1px solid var(--line);
-            border-radius: 28px;
-            background: var(--panel);
-            backdrop-filter: blur(20px);
-            overflow: hidden;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+
+        /* Cyber Grid Subtle Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.22;
+            background-image:
+                linear-gradient(rgba(66, 232, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(66, 232, 255, 0.05) 1px, transparent 1px);
+            background-size: 46px 46px;
         }
-        /* Top Bar */
-        .dash-header {
+
+        .portal-frame {
+            max-width: 1320px;
+            margin: 0 auto;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(66, 232, 255, 0.25);
+            background: var(--shell);
+            backdrop-filter: blur(22px);
+            box-shadow: 0 28px 85px rgba(0, 0, 0, 0.6), 0 0 60px rgba(66, 232, 255, 0.08);
+            overflow: hidden;
+        }
+
+        /* Top Bar: Brand Pill + Pill Navigation + Actions */
+        .topbar {
             display: flex;
+            align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 18px 26px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(5, 10, 24, 0.78);
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 24px rgba(155, 92, 255, 0.35);
+            text-decoration: none;
+        }
+
+        .nav-pills {
+            display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            padding: 24px 30px;
-            border-bottom: 1px solid var(--line);
-            background: rgba(6, 12, 28, 0.7);
+            gap: 8px;
         }
-        .profile-info {
+
+        .nav-pill-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--line-soft);
+            background: rgba(15, 27, 58, 0.75);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-pill-btn:hover {
+            color: #fff;
+            border-color: rgba(66, 232, 255, 0.4);
+            background: rgba(66, 232, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .nav-pill-btn.active {
+            background: linear-gradient(135deg, var(--cyan), #7af2ff);
+            color: #03101a;
+            border-color: transparent;
+            box-shadow: 0 0 22px rgba(66, 232, 255, 0.35);
+        }
+
+        .top-actions {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 8px;
         }
-        .profile-avatar {
-            width: 64px; height: 64px;
-            border-radius: 50%;
-            border: 2px solid var(--cyan);
-            object-fit: cover;
-            box-shadow: 0 0 20px rgba(66,232,255,0.3);
-        }
-        .profile-text h2 { font-size: 1.35rem; font-weight: 900; color: #fff; }
-        .profile-badge {
-            display: inline-block;
-            margin-top: 4px;
-            padding: 3px 12px;
+
+        .action-link, .logout-btn {
+            padding: 8px 14px;
             border-radius: 999px;
-            background: rgba(66,232,255,0.12);
-            border: 1px solid rgba(66,232,255,0.3);
-            color: var(--cyan);
+            font-family: inherit;
             font-size: 0.8rem;
             font-weight: 700;
-        }
-        .header-actions { display: flex; gap: 10px; }
-        .btn {
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 0.88rem;
             cursor: pointer;
             text-decoration: none;
-            transition: 0.25s;
-            border: 1px solid transparent;
+            transition: 0.25s ease;
         }
-        .btn-home { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.15); }
-        .btn-home:hover { background: rgba(66,232,255,0.15); border-color: var(--cyan); }
-        .btn-logout { background: rgba(255,69,110,0.18); color: #ff7b98; border-color: rgba(255,69,110,0.4); }
-        .btn-logout:hover { background: #ff456e; color: #fff; }
 
-        /* Dashboard Grid */
-        .dash-body { padding: 30px; }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
+        .action-link {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--line-soft);
         }
-        .stat-card {
-            padding: 20px;
-            border-radius: 20px;
-            background: rgba(5, 10, 26, 0.8);
-            border: 1px solid rgba(66,232,255,0.15);
-        }
-        .stat-card span { font-size: 0.85rem; color: var(--muted); }
-        .stat-card h3 { font-size: 1.7rem; font-weight: 900; margin-top: 6px; color: var(--cyan); }
 
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 20px;
+        .action-link:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
         }
-        .panel-box {
-            padding: 24px;
-            border-radius: 22px;
-            background: rgba(5, 10, 26, 0.75);
-            border: 1px solid rgba(66,232,255,0.15);
+
+        .logout-btn {
+            background: rgba(255, 71, 87, 0.15);
+            color: #ff7b98;
+            border: 1px solid rgba(255, 71, 87, 0.4);
         }
-        .panel-box h3 {
-            font-size: 1.1rem;
-            margin-bottom: 16px;
+
+        .logout-btn:hover {
+            background: #ff4757;
             color: #fff;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding-bottom: 10px;
         }
-        .list-item {
+
+        /* Main Split Layout: Left Rail + Main Workspace */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            min-height: 680px;
+        }
+
+        /* Left Sidebar */
+        .left-rail {
+            padding: 26px 20px;
+            border-right: 1px solid var(--line);
+            background: rgba(4, 9, 22, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .student-profile-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-ring {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet), var(--orange));
+            box-shadow: 0 0 32px rgba(66, 232, 255, 0.28);
+            margin-bottom: 14px;
+        }
+
+        .avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #0b1329;
+            display: block;
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--green);
+            border: 3px solid #070e22;
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        .student-fullname {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.35;
+        }
+
+        .student-submeta {
+            margin-top: 4px;
+            font-size: 0.78rem;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .student-id-chip {
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--line-soft);
+            font-size: 0.74rem;
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        /* Mini Calendar Card */
+        .mini-cal-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+        }
+
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .cal-nav-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid var(--line-soft);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--cyan);
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .cal-nav-btn:hover {
+            background: rgba(66, 232, 255, 0.15);
+        }
+
+        .cal-weekdays, .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .cal-weekdays span {
+            font-size: 0.68rem;
+            color: var(--muted);
+            font-weight: 700;
+            padding-bottom: 4px;
+        }
+
+        .cal-day {
+            font-size: 0.72rem;
+            padding: 5px 0;
+            border-radius: 7px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .cal-day.muted {
+            opacity: 0.25;
+        }
+
+        .cal-day.active-range {
+            background: rgba(155, 92, 255, 0.35);
+            border: 1px solid rgba(155, 92, 255, 0.65);
+            color: #fff;
+        }
+
+        .cal-day.today {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #03101a;
+            font-weight: 900;
+            box-shadow: 0 0 12px rgba(66, 232, 255, 0.5);
+        }
+
+        /* Next Up Section */
+        .next-up-section h4 {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .next-up-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .next-up-item {
+            padding: 11px 13px;
+            border-radius: var(--radius-md);
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+            transition: 0.25s ease;
+        }
+
+        .next-up-item:hover {
+            border-color: rgba(66, 232, 255, 0.45);
+            transform: translateX(3px);
+        }
+
+        .next-up-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--cyan);
+        }
+
+        .next-up-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Right Main Canvas */
+        .main-canvas {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .welcome-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(16, 31, 67, 0.85), rgba(19, 14, 46, 0.78));
+            border: 1px solid var(--line);
+        }
+
+        .welcome-banner h1 {
+            font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .welcome-banner p {
+            color: var(--muted);
+            font-size: 0.86rem;
+            margin-top: 3px;
+        }
+
+        .quick-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .q-badge {
+            padding: 7px 13px;
+            border-radius: 12px;
+            background: rgba(4, 9, 22, 0.75);
+            border: 1px solid var(--line-soft);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .q-badge strong {
+            color: var(--cyan);
+        }
+
+        /* Section Card */
+        .panel-section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+        }
+
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Status Bars Grid (4 cols like reference) */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .status-tile {
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+        }
+
+        .status-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            border-radius: 14px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.05);
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 9px;
+            font-size: 0.78rem;
         }
-        .tag-done { color: var(--green); font-weight: 800; font-size: 0.82rem; }
-        .tag-pending { color: var(--orange); font-weight: 800; font-size: 0.82rem; }
 
-        @media(max-width: 768px) {
-            .content-grid { grid-template-columns: 1fr; }
+        .status-name {
+            font-weight: 700;
+            color: #e2e8f0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .status-ratio {
+            font-family: monospace;
+            font-size: 0.76rem;
+            color: var(--green);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(85, 242, 164, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(85, 242, 164, 0.16);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399, var(--green));
+            box-shadow: 0 0 12px rgba(85, 242, 164, 0.35);
+            transition: width 0.5s ease;
+        }
+
+        /* Bottom Grid: To Do List + Overall / Diploma Ring */
+        .bottom-split {
+            display: grid;
+            grid-template-columns: 1.45fr 0.85fr;
+            gap: 20px;
+        }
+
+        .todo-box-inner {
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+        }
+
+        .todo-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .todo-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .todo-row:hover {
+            border-color: rgba(66, 232, 255, 0.3);
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .todo-circle {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid var(--cyan);
+            background: transparent;
+            flex-shrink: 0;
+        }
+
+        .todo-row.done .todo-circle {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .todo-row.done .todo-text {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .todo-text {
+            font-size: 0.86rem;
+            color: #f1f5f9;
+        }
+
+        .todo-add-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .todo-input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: rgba(4, 9, 22, 0.9);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            outline: none;
+        }
+
+        .todo-input:focus {
+            border-color: var(--cyan);
+        }
+
+        .add-pill-btn {
+            padding: 8px 20px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(155, 92, 255, 0.3);
+            transition: 0.2s;
+        }
+
+        .add-pill-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+
+        /* Circular Progress Ring Card */
+        .ring-card {
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .ring-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .donut-ring {
+            --pct: 65%;
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: conic-gradient(var(--green) var(--pct), rgba(85, 242, 164, 0.14) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 28px rgba(85, 242, 164, 0.15);
+        }
+
+        .donut-ring::before {
+            content: "";
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: #070d1e;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .donut-value {
+            position: absolute;
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .ring-caption {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Secondary Sub-Tabs View */
+        .subtab-view {
+            display: none;
+        }
+
+        .subtab-view.active {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .detail-box {
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+        }
+
+        .detail-box .lbl {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .detail-box .val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        @media (max-width: 1024px) {
+            .status-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .bottom-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+            .left-rail {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 10px;
+            }
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="dashboard-shell">
-    <div class="dash-header">
-        <div class="profile-info">
-            <img id="dash-avatar" src="logo.png" alt="Student" class="profile-avatar" onerror="this.src='logo.png'">
-            <div class="profile-text">
-                <h2 id="dash-name">Loading...</h2>
-                <div class="profile-badge" id="dash-grade">Grade --</div>
-                <span style="font-size: 0.8rem; color: var(--muted); margin-left: 8px;" id="dash-user">@username</span>
-            </div>
-        </div>
-        <div class="header-actions">
-            <a href="index.html" class="btn btn-home">🏠 Home</a>
-            <button onclick="logoutStudent()" class="btn btn-logout">🚪 Logout</button>
-        </div>
-    </div>
+<div class="portal-frame">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+        <a href="index.html" class="brand-pill">⚡ C-TECH • SMART ICT</a>
 
-    <div class="dash-body">
-        <!-- Quick Summary Cards -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span>📊 පැමිණීම (Attendance)</span>
-                <h3 id="stat-attendance">--%</h3>
-            </div>
-            <div class="stat-card">
-                <span>📝 අවසන් විභාග ලකුණු</span>
-                <h3 id="stat-marks" style="color: var(--green);">--</h3>
-            </div>
-            <div class="stat-card">
-                <span>💳 පන්ති ගාස්තු තත්ත්වය</span>
-                <h3 id="stat-fees" style="color: var(--orange); font-size: 1.3rem;">--</h3>
-            </div>
-        </div>
+        <nav class="nav-pills" aria-label="Dashboard Sections">
+            <button type="button" class="nav-pill-btn active" data-tab="overviewTab" onclick="switchDashTab('overviewTab', this)">Overview</button>
+            <button type="button" class="nav-pill-btn" data-tab="modulesTab" onclick="switchDashTab('modulesTab', this)">Modules</button>
+            <button type="button" class="nav-pill-btn" data-tab="resourcesTab" onclick="switchDashTab('resourcesTab', this)">Resources</button>
+            <button type="button" class="nav-pill-btn" data-tab="profileTab" onclick="switchDashTab('profileTab', this)">Profile & Marks</button>
+            <button type="button" class="nav-pill-btn" data-tab="calendarTab" onclick="switchDashTab('calendarTab', this)">Calendar</button>
+        </nav>
 
-        <!-- Detailed Sections -->
-        <div class="content-grid">
-            <div class="panel-box">
-                <h3>📚 විශේෂ නිබන්ධන සහ සටහන් (Study Materials)</h3>
-                <div id="materials-list">
-                    <p style="color: var(--muted); font-size: 0.9rem;">දත්ත පූරණය වෙමින් පවතී...</p>
+        <div class="top-actions">
+            <a href="index.html" class="action-link">🏠 Home</a>
+            <button type="button" class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
+        </div>
+    </header>
+
+    <div class="workspace-grid">
+        <!-- Left Sidebar (Profile + Calendar + Next Up) -->
+        <aside class="left-rail">
+            <div class="student-profile-box">
+                <div class="avatar-ring">
+                    <img id="dashAvatar" src="logo.png" alt="Student Profile Photo">
+                    <span class="online-dot" title="Active Student"></span>
+                </div>
+                <div class="student-fullname" id="dashName">Loading...</div>
+                <div class="student-submeta" id="dashGrade">Grade --</div>
+                <div class="student-id-chip" id="dashStudentId">ID: --</div>
+            </div>
+
+            <!-- Mini Calendar -->
+            <div class="mini-cal-card">
+                <div class="cal-header">
+                    <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
+                    <span id="calMonthLabel">DECEMBER 2026</span>
+                    <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1)">›</button>
+                </div>
+                <div class="cal-weekdays">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                </div>
+                <div class="cal-days" id="calDaysGrid"></div>
+            </div>
+
+            <!-- Next Up -->
+            <div class="next-up-section">
+                <h4>
+                    <span>Next up</span>
+                    <span style="font-size:0.72rem;color:var(--cyan);">UPCOMING</span>
+                </h4>
+                <div class="next-up-list" id="nextUpList">
+                    <div class="next-up-item">
+                        <div class="next-up-title">ICT Practical Session</div>
+                        <div class="next-up-sub">Lab Practical • C-TECH Welipenna</div>
+                    </div>
+                    <div class="next-up-item">
+                        <div class="next-up-title">Unit Revision & MCQ</div>
+                        <div class="next-up-sub">Past Paper Discussion</div>
+                    </div>
+                    <div class="next-up-item">
+                        <div class="next-up-title">Assignment Submission</div>
+                        <div class="next-up-sub">Check Teacher Note</div>
+                    </div>
                 </div>
             </div>
+        </aside>
 
-            <div class="panel-box">
-                <h3>📢 ගුරුතුමාගේ පණිවිඩ (Teacher Notes)</h3>
-                <div id="teacher-note-box" style="color: #d6e4ff; line-height: 1.7; font-size: 0.92rem;">
-                    සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
+        <!-- Right Main Content Area -->
+        <main class="main-canvas">
+            <!-- TAB 1: OVERVIEW (Matches Reference Layout) -->
+            <section id="overviewTab" class="subtab-view active">
+                <div class="welcome-banner">
+                    <div>
+                        <h1 id="welcomeHeading">Welcome Back!</h1>
+                        <p id="welcomeSubtext">ඔබගේ පාඩම් ප්‍රගතිය, ලකුණු සහ පන්ති තොරතුරු සජීවීව පහතින් බලන්න.</p>
+                    </div>
+                    <div class="quick-badges">
+                        <div class="q-badge">📊 Attendance: <strong id="badgeAttendance">--%</strong></div>
+                        <div class="q-badge">📝 Marks: <strong id="badgeMarks">--</strong></div>
+                        <div class="q-badge">💳 Fees: <strong id="badgeFees">--</strong></div>
+                    </div>
                 </div>
-            </div>
-        </div>
+
+                <!-- Status Progress Bars -->
+                <div class="panel-section">
+                    <div class="section-heading">
+                        <span>Status</span>
+                        <span style="font-size:0.78rem;color:var(--muted);">Course Progress</span>
+                    </div>
+                    <div class="status-grid" id="statusGrid"></div>
+                </div>
+
+                <!-- To Do List + Circular Progress Ring -->
+                <div class="bottom-split">
+                    <div class="panel-section" style="padding:18px;">
+                        <div class="section-heading" style="margin-bottom:12px;">
+                            <span>To Do List</span>
+                            <span style="font-size:0.75rem;color:var(--muted);">Personal Tasks</span>
+                        </div>
+                        <div class="todo-box-inner">
+                            <div class="todo-items" id="todoListContainer"></div>
+                            <div class="todo-add-bar">
+                                <input type="text" id="newTodoInput" class="todo-input" placeholder="අලුත් වැඩක් ලියන්න..." onkeydown="if(event.key==='Enter') addTodoItem()">
+                                <button type="button" class="add-pill-btn" onclick="addTodoItem()">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ring-card">
+                        <h3 id="ringTitle">Overall Progress</h3>
+                        <div class="donut-ring" id="overallDonut" style="--pct: 65%;">
+                            <span class="donut-value" id="overallPctText">65%</span>
+                        </div>
+                        <p class="ring-caption" id="ringCaption">පාඩම් සහ පැමිණීම මත ගණනය කළ ප්‍රගතිය</p>
+                    </div>
+                </div>
+
+                <!-- Teacher Note Box -->
+                <div class="panel-section">
+                    <div class="section-heading" style="margin-bottom:8px;">
+                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය (Teacher Note)</span>
+                    </div>
+                    <p id="teacherNoteText" style="color:#dbeafe;font-size:0.9rem;line-height:1.7;">
+                        සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TAB 2: MODULES -->
+            <section id="modulesTab" class="subtab-view">
+                <div class="panel-section">
+                    <div class="section-heading"><span>📚 Course Modules</span></div>
+                    <div class="status-grid" id="modulesDetailGrid"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: RESOURCES -->
+            <section id="resourcesTab" class="subtab-view">
+                <div class="panel-section">
+                    <div class="section-heading"><span>📁 Study Resources & Notes</span></div>
+                    <div class="info-grid-2">
+                        <div class="detail-box">
+                            <div class="lbl">Unit Notes & Tutorials</div>
+                            <div class="val" id="resGradeLabel">Grade Materials</div>
+                            <p style="color:var(--muted);font-size:0.82rem;margin-top:6px;">පන්තියේදී ලබා දෙන නිබන්ධන සහ Practical sheets සඳහා පන්ති පිටුවට පිවිසෙන්න.</p>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">Teacher Guidance</div>
+                            <div class="val" id="resNoteVal">Active</div>
+                            <p style="color:var(--muted);font-size:0.82rem;margin-top:6px;" id="resNoteCopy">-</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PROFILE & MARKS -->
+            <section id="profileTab" class="subtab-view">
+                <div class="panel-section">
+                    <div class="section-heading"><span>👤 Student Profile & Academic Record</span></div>
+                    <div class="info-grid-2">
+                        <div class="detail-box">
+                            <div class="lbl">ශිෂ්‍යයාගේ නම (Full Name)</div>
+                            <div class="val" id="profName">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">Student ID</div>
+                            <div class="val" id="profId">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">ශ්‍රේණිය / පාඨමාලාව</div>
+                            <div class="val" id="profGrade">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">උපන්දිනය (Date of Birth)</div>
+                            <div class="val" id="profDob">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">අවසන් විභාග ලකුණු</div>
+                            <div class="val" style="color:var(--green);" id="profMarks">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">පැමිණීම (Attendance)</div>
+                            <div class="val" style="color:var(--cyan);" id="profAttendance">-</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="lbl">පන්ති ගාස්තු තත්ත්වය</div>
+                            <div class="val" style="color:var(--orange);" id="profFees">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CALENDAR -->
+            <section id="calendarTab" class="subtab-view">
+                <div class="panel-section">
+                    <div class="section-heading"><span>📅 Class & Exam Schedule</span></div>
+                    <p style="color:var(--muted);font-size:0.88rem;line-height:1.7;">
+                        වම් පස Calendar එකෙන් දින පරීක්ෂා කළ හැක. අ.පො.ස. සාමාන්‍ය පෙළ විභාග Countdown එක සහ සම්පූර්ණ Timetable එක සඳහා <a href="schedule.html" style="color:var(--cyan);font-weight:700;">Timetable පිටුව</a> බලන්න.
+                    </p>
+                </div>
+            </section>
+        </main>
     </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
-    // 1. Login Check (Route Guard)
+    // 1. Session Check
     const rawSession = sessionStorage.getItem('ctech_logged_student');
     if (!rawSession) {
         window.location.href = 'index.html';
     }
-    const currentStudent = JSON.parse(rawSession);
+    const sessionStudent = JSON.parse(rawSession);
 
     // 2. Firebase Init
     const firebaseConfig = {
@@ -216,49 +950,267 @@
         messagingSenderId: "892307263196",
         appId: "1:892307263196:web:bf443261191503be652e19"
     };
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
     const db = firebase.database();
+    const studentRef = db.ref('students/' + sessionStudent.studentId);
 
-    // 3. UI Update with Session Data
-    document.getElementById('dash-name').innerText = currentStudent.name;
-    document.getElementById('dash-grade').innerText = currentStudent.grade;
-    document.getElementById('dash-user').innerText = '@' + currentStudent.username;
-    document.getElementById('dash-avatar').src = currentStudent.photo || 'logo.png';
+    // Default modules if custom modules not set in Firebase
+    const defaultModules = [
+        { name: "Preparation", done: 2, total: 2 },
+        { name: "Module 1", done: 4, total: 4 },
+        { name: "Module 2", done: 13, total: 15 },
+        { name: "Module 3", done: 13, total: 13 },
+        { name: "Module 4", done: 3, total: 4 },
+        { name: "Module 5", done: 0, total: 5 },
+        { name: "Module 6", done: 0, total: 10 },
+        { name: "Module 7", done: 0, total: 4 }
+    ];
 
-    // 4. Load Live Student Data from Firebase
-    db.ref('student_accounts/' + currentStudent.username).on('value', (snap) => {
-        const data = snap.val();
-        if (!data) {
+    const defaultTodos = [
+        { text: "පන්ති පාඩම් සටහන් පිරික්සන්න", done: false },
+        { text: "MCQ ප්‍රශ්න පත්‍රය සම්පූර්ණ කරන්න", done: false },
+        { text: "Practical වැඩ කොටස සූදානම් කරන්න", done: false }
+    ];
+
+    let currentTodos = [...defaultTodos];
+
+    // 3. Profile Photo Resolver (handles URL, local filename, or missing image)
+    function applyProfilePhoto(photoValue, fallbackName) {
+        const imgEl = document.getElementById('dashAvatar');
+        const cleanSrc = (photoValue && String(photoValue).trim()) ? String(photoValue).trim() : 'logo.png';
+
+        imgEl.onerror = function () {
+            if (imgEl.dataset.triedLogo !== '1') {
+                imgEl.dataset.triedLogo = '1';
+                imgEl.src = 'logo.png';
+            } else {
+                // Final SVG initial avatar if logo.png also fails
+                const letter = encodeURIComponent((fallbackName || 'S').trim().charAt(0).toUpperCase() || 'S');
+                imgEl.onerror = null;
+                imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="%230b1530"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%2342e8ff" font-family="Arial,sans-serif" font-size="48" font-weight="bold">${letter}</text></svg>`;
+            }
+        };
+
+        imgEl.dataset.triedLogo = '0';
+        imgEl.src = cleanSrc;
+    }
+
+    // Initial render from session while Firebase syncs
+    document.getElementById('dashName').innerText = sessionStudent.name || sessionStudent.studentId;
+    document.getElementById('dashGrade').innerText = sessionStudent.grade || 'Student';
+    document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
+    applyProfilePhoto(sessionStudent.photo, sessionStudent.name);
+    renderModules(defaultModules);
+    renderTodos(currentTodos);
+
+    // 4. Realtime Sync from Firebase 'students/{studentId}'
+    studentRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (!data || !data.password || data.status === 'blocked') {
             logoutStudent();
             return;
         }
-        document.getElementById('stat-attendance').innerText = data.attendance || '95%';
-        document.getElementById('stat-marks').innerText = data.last_marks || 'N/A';
-        document.getElementById('stat-fees').innerText = data.fee_status || 'ගෙවා ඇත ✅';
-        
-        if (data.note) {
-            document.getElementById('teacher-note-box').innerText = data.note;
+
+        const fullName = data.name || sessionStudent.studentId;
+        const grade = data.grade || 'Student';
+        const attendance = data.attendance || '100%';
+        const marks = data.last_marks || 'N/A';
+        const fees = data.fee_status || 'ගෙවා ඇත ✅';
+        const dob = data.dob || '-';
+        const note = data.note || 'සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.';
+
+        // Left Rail & Welcome
+        document.getElementById('dashName').innerText = fullName;
+        document.getElementById('dashGrade').innerText = grade;
+        document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
+        document.getElementById('welcomeHeading').innerText = `Welcome Back, ${fullName}!`;
+        applyProfilePhoto(data.photo, fullName);
+
+        // Quick Badges
+        document.getElementById('badgeAttendance').innerText = attendance;
+        document.getElementById('badgeMarks').innerText = marks;
+        document.getElementById('badgeFees').innerText = fees;
+
+        // Teacher Note & Resources
+        document.getElementById('teacherNoteText').innerText = note;
+        document.getElementById('resGradeLabel').innerText = `${grade} Materials`;
+        document.getElementById('resNoteVal').innerText = fullName;
+        document.getElementById('resNoteCopy').innerText = note;
+
+        // Profile Tab
+        document.getElementById('profName').innerText = fullName;
+        document.getElementById('profId').innerText = sessionStudent.studentId;
+        document.getElementById('profGrade').innerText = grade;
+        document.getElementById('profDob').innerText = dob;
+        document.getElementById('profMarks').innerText = marks;
+        document.getElementById('profAttendance').innerText = attendance;
+        document.getElementById('profFees').innerText = fees;
+
+        // Modules & Overall Ring
+        const mods = Array.isArray(data.modules) && data.modules.length ? data.modules : defaultModules;
+        renderModules(mods);
+
+        const pct = calculateOverallPercent(data, mods);
+        updateOverallRing(pct);
+
+        // Next Up items from Firebase if available
+        if (Array.isArray(data.nextUp) && data.nextUp.length) {
+            renderNextUp(data.nextUp);
         }
 
-        // Load Grade-Specific Study Materials
-        const matList = document.getElementById('materials-list');
-        if (data.materials) {
-            matList.innerHTML = '';
-            Object.values(data.materials).forEach(item => {
-                matList.innerHTML += `
-                    <div class="list-item">
-                        <span>📄 ${item.title}</span>
-                        <a href="${item.link}" target="_blank" style="color: var(--cyan); font-weight: 800; text-decoration: none;">Download ⬇</a>
-                    </div>`;
-            });
-        } else {
-            matList.innerHTML = `
-                <div class="list-item"><span>📄 01 වන පාඩම - කෙටි සටහන්</span><span class="tag-done">Available</span></div>
-                <div class="list-item"><span>📝 Online MCQ පරීක්ෂණය</span><span class="tag-pending">Open</span></div>
-            `;
+        // Todos from Firebase if available
+        if (Array.isArray(data.todos)) {
+            currentTodos = data.todos;
+            renderTodos(currentTodos);
         }
     });
 
+    function renderModules(mods) {
+        const grid = document.getElementById('statusGrid');
+        const detailGrid = document.getElementById('modulesDetailGrid');
+        grid.innerHTML = '';
+        detailGrid.innerHTML = '';
+
+        mods.forEach((m) => {
+            const done = Number(m.done || 0);
+            const total = Math.max(Number(m.total || 1), 1);
+            const widthPct = Math.min(100, Math.max(0, Math.round((done / total) * 100)));
+            const ratioLabel = done > 0 ? `${done}/${total}` : `/${total}`;
+
+            const cardHtml = `
+                <div class="status-tile">
+                    <div class="status-top">
+                        <span class="status-name">${m.name}</span>
+                        <span class="status-ratio">${ratioLabel}</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${widthPct}%;"></div>
+                    </div>
+                </div>`;
+            grid.insertAdjacentHTML('beforeend', cardHtml);
+            detailGrid.insertAdjacentHTML('beforeend', cardHtml);
+        });
+    }
+
+    function renderNextUp(items) {
+        const list = document.getElementById('nextUpList');
+        list.innerHTML = '';
+        items.slice(0, 4).forEach((item) => {
+            list.insertAdjacentHTML('beforeend', `
+                <div class="next-up-item">
+                    <div class="next-up-title">${item.title || 'Upcoming Class'}</div>
+                    <div class="next-up-sub">${item.subtitle || ''}</div>
+                </div>`);
+        });
+    }
+
+    function calculateOverallPercent(data, mods) {
+        if (data.overall_progress !== undefined && !isNaN(Number(data.overall_progress))) {
+            return Math.min(100, Math.max(0, Number(data.overall_progress)));
+        }
+        let sumPct = 0;
+        mods.forEach((m) => {
+            const done = Number(m.done || 0);
+            const total = Math.max(Number(m.total || 1), 1);
+            sumPct += (done / total) * 100;
+        });
+        return Math.round(sumPct / Math.max(mods.length, 1));
+    }
+
+    function updateOverallRing(pct) {
+        const cleanPct = Math.min(100, Math.max(0, Number(pct || 0)));
+        const donut = document.getElementById('overallDonut');
+        donut.style.setProperty('--pct', `${cleanPct}%`);
+        document.getElementById('overallPctText').innerText = `${cleanPct}%`;
+    }
+
+    // 5. To-Do List Logic (Synced with Firebase)
+    function renderTodos(list) {
+        const container = document.getElementById('todoListContainer');
+        container.innerHTML = '';
+        if (!list.length) {
+            container.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">තවම tasks එකතු කර නැත.</p>`;
+            return;
+        }
+        list.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = `todo-row ${item.done ? 'done' : ''}`;
+            row.onclick = () => toggleTodoItem(idx);
+            row.innerHTML = `
+                <div class="todo-left">
+                    <span class="todo-circle"></span>
+                    <span class="todo-text">${item.text}</span>
+                </div>`;
+            container.appendChild(row);
+        });
+    }
+
+    function addTodoItem() {
+        const input = document.getElementById('newTodoInput');
+        const text = input.value.trim();
+        if (!text) return;
+        currentTodos.push({ text, done: false });
+        input.value = '';
+        renderTodos(currentTodos);
+        studentRef.update({ todos: currentTodos }).catch(() => {});
+    }
+
+    function toggleTodoItem(index) {
+        if (!currentTodos[index]) return;
+        currentTodos[index].done = !currentTodos[index].done;
+        renderTodos(currentTodos);
+        studentRef.update({ todos: currentTodos }).catch(() => {});
+    }
+
+    // 6. Tab Switcher
+    function switchDashTab(tabId, btnEl) {
+        document.querySelectorAll('.subtab-view').forEach((v) => v.classList.remove('active'));
+        document.querySelectorAll('.nav-pill-btn').forEach((b) => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+    }
+
+    // 7. Mini Calendar Renderer
+    let calDate = new Date();
+    const monthNames = [
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+    ];
+
+    function renderMiniCalendar() {
+        const year = calDate.getFullYear();
+        const month = calDate.getMonth();
+        document.getElementById('calMonthLabel').innerText = `${monthNames[month]} ${year}`;
+
+        const firstDayMon = (new Date(year, month, 1).getDay() + 6) % 7; // Mon=0..Sun=6
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayObj = new Date();
+        const isCurrentMonth = todayObj.getFullYear() === year && todayObj.getMonth() === month;
+
+        const grid = document.getElementById('calDaysGrid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < firstDayMon; i++) {
+            grid.insertAdjacentHTML('beforeend', `<span class="cal-day muted">·</span>`);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const isToday = isCurrentMonth && todayObj.getDate() === d;
+            const cls = isToday ? 'cal-day today' : 'cal-day';
+            grid.insertAdjacentHTML('beforeend', `<span class="${cls}">${d}</span>`);
+        }
+    }
+
+    function changeCalMonth(delta) {
+        calDate.setMonth(calDate.getMonth() + delta);
+        renderMiniCalendar();
+    }
+
+    renderMiniCalendar();
+
+    // 8. Logout
     function logoutStudent() {
         sessionStorage.removeItem('ctech_logged_student');
         window.location.href = 'index.html';
