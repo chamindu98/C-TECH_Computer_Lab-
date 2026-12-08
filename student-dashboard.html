@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | C-TECH SMART ICT</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050816;
+            --panel: rgba(11, 20, 44, 0.85);
+            --line: rgba(66, 232, 255, 0.2);
+            --cyan: #42e8ff;
+            --violet: #9b5cff;
+            --orange: #ff8a3d;
+            --green: #55f2a4;
+            --text: #f7fbff;
+            --muted: #9aa9c7;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            font-family: "Noto Sans Sinhala", sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 15% 10%, rgba(66,232,255,0.12), transparent 30%),
+                        radial-gradient(circle at 85% 85%, rgba(155,92,255,0.14), transparent 30%),
+                        var(--bg);
+            padding: 20px;
+        }
+        .dashboard-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            background: var(--panel);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+        }
+        /* Top Bar */
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 24px 30px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(6, 12, 28, 0.7);
+        }
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .profile-avatar {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            border: 2px solid var(--cyan);
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(66,232,255,0.3);
+        }
+        .profile-text h2 { font-size: 1.35rem; font-weight: 900; color: #fff; }
+        .profile-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: rgba(66,232,255,0.12);
+            border: 1px solid rgba(66,232,255,0.3);
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .header-actions { display: flex; gap: 10px; }
+        .btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.25s;
+            border: 1px solid transparent;
+        }
+        .btn-home { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.15); }
+        .btn-home:hover { background: rgba(66,232,255,0.15); border-color: var(--cyan); }
+        .btn-logout { background: rgba(255,69,110,0.18); color: #ff7b98; border-color: rgba(255,69,110,0.4); }
+        .btn-logout:hover { background: #ff456e; color: #fff; }
+
+        /* Dashboard Grid */
+        .dash-body { padding: 30px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(5, 10, 26, 0.8);
+            border: 1px solid rgba(66,232,255,0.15);
+        }
+        .stat-card span { font-size: 0.85rem; color: var(--muted); }
+        .stat-card h3 { font-size: 1.7rem; font-weight: 900; margin-top: 6px; color: var(--cyan); }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+        }
+        .panel-box {
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(5, 10, 26, 0.75);
+            border: 1px solid rgba(66,232,255,0.15);
+        }
+        .panel-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 10px;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .tag-done { color: var(--green); font-weight: 800; font-size: 0.82rem; }
+        .tag-pending { color: var(--orange); font-weight: 800; font-size: 0.82rem; }
+
+        @media(max-width: 768px) {
+            .content-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-shell">
+    <div class="dash-header">
+        <div class="profile-info">
+            <img id="dash-avatar" src="logo.png" alt="Student" class="profile-avatar" onerror="this.src='logo.png'">
+            <div class="profile-text">
+                <h2 id="dash-name">Loading...</h2>
+                <div class="profile-badge" id="dash-grade">Grade --</div>
+                <span style="font-size: 0.8rem; color: var(--muted); margin-left: 8px;" id="dash-user">@username</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="btn btn-home">🏠 Home</a>
+            <button onclick="logoutStudent()" class="btn btn-logout">🚪 Logout</button>
+        </div>
+    </div>
+
+    <div class="dash-body">
+        <!-- Quick Summary Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>📊 පැමිණීම (Attendance)</span>
+                <h3 id="stat-attendance">--%</h3>
+            </div>
+            <div class="stat-card">
+                <span>📝 අවසන් විභාග ලකුණු</span>
+                <h3 id="stat-marks" style="color: var(--green);">--</h3>
+            </div>
+            <div class="stat-card">
+                <span>💳 පන්ති ගාස්තු තත්ත්වය</span>
+                <h3 id="stat-fees" style="color: var(--orange); font-size: 1.3rem;">--</h3>
+            </div>
+        </div>
+
+        <!-- Detailed Sections -->
+        <div class="content-grid">
+            <div class="panel-box">
+                <h3>📚 විශේෂ නිබන්ධන සහ සටහන් (Study Materials)</h3>
+                <div id="materials-list">
+                    <p style="color: var(--muted); font-size: 0.9rem;">දත්ත පූරණය වෙමින් පවතී...</p>
+                </div>
+            </div>
+
+            <div class="panel-box">
+                <h3>📢 ගුරුතුමාගේ පණිවිඩ (Teacher Notes)</h3>
+                <div id="teacher-note-box" style="color: #d6e4ff; line-height: 1.7; font-size: 0.92rem;">
+                    සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<script>
+    // 1. Login Check (Route Guard)
+    const rawSession = sessionStorage.getItem('ctech_logged_student');
+    if (!rawSession) {
+        window.location.href = 'index.html';
+    }
+    const currentStudent = JSON.parse(rawSession);
+
+    // 2. Firebase Init
+    const firebaseConfig = {
+        apiKey: "AIzaSyAtfTwhOmDOLAxxTdXQKwaMNthLMpRgBjQ",
+        authDomain: "ctech-counter.firebaseapp.com",
+        projectId: "ctech-counter",
+        storageBucket: "ctech-counter.firebasestorage.app",
+        messagingSenderId: "892307263196",
+        appId: "1:892307263196:web:bf443261191503be652e19"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // 3. UI Update with Session Data
+    document.getElementById('dash-name').innerText = currentStudent.name;
+    document.getElementById('dash-grade').innerText = currentStudent.grade;
+    document.getElementById('dash-user').innerText = '@' + currentStudent.username;
+    document.getElementById('dash-avatar').src = currentStudent.photo || 'logo.png';
+
+    // 4. Load Live Student Data from Firebase
+    db.ref('student_accounts/' + currentStudent.username).on('value', (snap) => {
+        const data = snap.val();
+        if (!data) {
+            logoutStudent();
+            return;
+        }
+        document.getElementById('stat-attendance').innerText = data.attendance || '95%';
+        document.getElementById('stat-marks').innerText = data.last_marks || 'N/A';
+        document.getElementById('stat-fees').innerText = data.fee_status || 'ගෙවා ඇත ✅';
+        
+        if (data.note) {
+            document.getElementById('teacher-note-box').innerText = data.note;
+        }
+
+        // Load Grade-Specific Study Materials
+        const matList = document.getElementById('materials-list');
+        if (data.materials) {
+            matList.innerHTML = '';
+            Object.values(data.materials).forEach(item => {
+                matList.innerHTML += `
+                    <div class="list-item">
+                        <span>📄 ${item.title}</span>
+                        <a href="${item.link}" target="_blank" style="color: var(--cyan); font-weight: 800; text-decoration: none;">Download ⬇</a>
+                    </div>`;
+            });
+        } else {
+            matList.innerHTML = `
+                <div class="list-item"><span>📄 01 වන පාඩම - කෙටි සටහන්</span><span class="tag-done">Available</span></div>
+                <div class="list-item"><span>📝 Online MCQ පරීක්ෂණය</span><span class="tag-pending">Open</span></div>
+            `;
+        }
+    });
+
+    function logoutStudent() {
+        sessionStorage.removeItem('ctech_logged_student');
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>
