@@ -12,10 +12,10 @@
         :root {
             --bg: #050816;
             --bg-2: #080d1f;
-            --shell: rgba(9, 16, 36, 0.94);
-            --panel: rgba(13, 24, 52, 0.85);
-            --card: rgba(7, 13, 30, 0.9);
-            --card-hover: rgba(16, 30, 65, 0.96);
+            --shell: rgba(9, 16, 36, 0.95);
+            --panel: rgba(13, 24, 52, 0.86);
+            --card: rgba(7, 13, 30, 0.92);
+            --card-hover: rgba(16, 30, 65, 0.98);
             --line: rgba(66, 232, 255, 0.22);
             --line-soft: rgba(255, 255, 255, 0.08);
             --cyan: #42e8ff;
@@ -47,7 +47,7 @@
                 radial-gradient(circle at 88% 18%, rgba(155, 92, 255, 0.15), transparent 30%),
                 radial-gradient(circle at 50% 100%, rgba(85, 242, 164, 0.08), transparent 32%),
                 linear-gradient(135deg, var(--bg), var(--bg-2) 55%, #04050d);
-            padding: 18px;
+            padding: 16px;
         }
 
         body::before {
@@ -81,21 +81,23 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            padding: 16px 24px;
+            padding: 14px 22px;
             border-bottom: 1px solid var(--line);
-            background: rgba(5, 10, 24, 0.85);
+            background: rgba(5, 10, 24, 0.88);
+            position: relative;
+            z-index: 50;
         }
 
         .brand-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 18px;
+            padding: 8px 16px;
             border-radius: 999px;
             background: linear-gradient(135deg, var(--violet), var(--blue));
             color: #fff;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             box-shadow: 0 6px 24px rgba(155, 92, 255, 0.35);
             text-decoration: none;
         }
@@ -104,37 +106,36 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 7px;
+            gap: 6px;
         }
 
         .nav-pill-btn {
-            padding: 8px 15px;
+            padding: 8px 14px;
             border-radius: 999px;
             border: 1px solid var(--line-soft);
             background: rgba(15, 27, 58, 0.75);
             color: var(--muted);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .nav-pill-btn:hover {
             color: #fff;
             border-color: rgba(66, 232, 255, 0.45);
             background: rgba(66, 232, 255, 0.12);
-            transform: translateY(-1px);
         }
 
         .nav-pill-btn.active {
             background: linear-gradient(135deg, var(--cyan), #7af2ff);
             color: #03101a;
             border-color: transparent;
-            box-shadow: 0 0 20px rgba(66, 232, 255, 0.35);
+            box-shadow: 0 0 18px rgba(66, 232, 255, 0.35);
         }
 
         .top-actions {
@@ -143,11 +144,144 @@
             gap: 8px;
         }
 
+        /* Notification Bell */
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(15, 27, 58, 0.85);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .notif-bell-btn:hover {
+            border-color: var(--cyan);
+            transform: scale(1.05);
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--red);
+            animation: pulseAnim 1.5s infinite;
+        }
+
+        .notif-badge.show {
+            display: flex;
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            width: 320px;
+            max-width: 90vw;
+            background: #0a1430;
+            border: 1px solid var(--cyan);
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+            padding: 14px;
+            display: none;
+            z-index: 200;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-drop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line-soft);
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .notif-list {
+            max-height: 280px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--cyan);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .notif-item.unread {
+            background: rgba(66, 232, 255, 0.1);
+            border-left-color: var(--pink);
+        }
+
+        .notif-time {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Floating Toast Notification */
+        .toast-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            max-width: 340px;
+            background: linear-gradient(135deg, #0d1d42, #1b103d);
+            border: 1px solid var(--cyan);
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            display: none;
+            animation: slideInRight 0.35s ease;
+        }
+
+        .toast-popup.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
         .action-link, .logout-btn {
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 999px;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
@@ -158,11 +292,6 @@
             background: rgba(255, 255, 255, 0.06);
             color: var(--text);
             border: 1px solid var(--line-soft);
-        }
-
-        .action-link:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
         }
 
         .logout-btn {
@@ -179,18 +308,18 @@
         /* Workspace Layout */
         .workspace-grid {
             display: grid;
-            grid-template-columns: 275px minmax(0, 1fr);
+            grid-template-columns: 270px minmax(0, 1fr);
             min-height: 720px;
         }
 
         /* Left Sidebar */
         .left-rail {
-            padding: 24px 18px;
+            padding: 22px 16px;
             border-right: 1px solid var(--line);
             background: rgba(4, 9, 22, 0.6);
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
         .student-profile-box {
@@ -202,13 +331,13 @@
 
         .avatar-ring {
             position: relative;
-            width: 105px;
-            height: 105px;
+            width: 102px;
+            height: 102px;
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, var(--cyan), var(--violet), var(--orange));
             box-shadow: 0 0 28px rgba(66, 232, 255, 0.28);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .avatar-ring img {
@@ -224,12 +353,11 @@
             position: absolute;
             bottom: 4px;
             right: 4px;
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--green);
             border: 3px solid #070e22;
-            box-shadow: 0 0 10px var(--green);
         }
 
         .student-fullname {
@@ -246,40 +374,37 @@
         }
 
         .student-id-chip {
-            margin-top: 6px;
+            margin-top: 5px;
             padding: 3px 10px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--line-soft);
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             color: var(--muted);
             font-family: monospace;
         }
 
-        /* Smart Study Timer (Pomodoro) */
+        /* Smart Study Timer */
         .study-timer-card {
             background: linear-gradient(145deg, rgba(15, 29, 64, 0.9), rgba(24, 14, 52, 0.85));
             border: 1px solid rgba(155, 92, 255, 0.35);
             border-radius: var(--radius-lg);
-            padding: 14px;
+            padding: 13px;
             text-align: center;
         }
 
         .timer-label {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--cyan);
             font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         .timer-display {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 900;
             font-family: monospace;
             color: #fff;
-            margin: 6px 0;
-            text-shadow: 0 0 15px rgba(66, 232, 255, 0.3);
+            margin: 4px 0;
         }
 
         .timer-controls {
@@ -293,30 +418,28 @@
             border-radius: 8px;
             border: none;
             font-family: inherit;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .timer-btn.start { background: var(--green); color: #03101a; }
         .timer-btn.reset { background: rgba(255,255,255,0.1); color: #fff; }
-        .timer-btn:hover { filter: brightness(1.1); }
 
         /* Mini Calendar Card */
         .mini-cal-card {
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: 14px;
+            padding: 13px;
         }
 
         .cal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 0.8rem;
+            margin-bottom: 9px;
+            font-size: 0.78rem;
             font-weight: 800;
             color: #fff;
         }
@@ -340,7 +463,7 @@
         }
 
         .cal-weekdays span {
-            font-size: 0.66rem;
+            font-size: 0.65rem;
             color: var(--muted);
             font-weight: 700;
         }
@@ -360,9 +483,9 @@
             font-weight: 900;
         }
 
-        /* Next Up Section */
+        /* Next Up */
         .next-up-section h4 {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 800;
             color: #fff;
             margin-bottom: 8px;
@@ -382,46 +505,35 @@
             border-radius: var(--radius-md);
             background: var(--card);
             border: 1px solid var(--line-soft);
-            transition: 0.25s ease;
         }
 
-        .next-up-item:hover {
-            border-color: rgba(66, 232, 255, 0.45);
-            transform: translateX(3px);
-        }
-
-        .next-up-title {
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--cyan);
-        }
-
-        .next-up-sub {
-            font-size: 0.73rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
+        .next-up-title { font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
+        .next-up-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
         /* Main Canvas */
         .main-canvas {
-            padding: 24px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
-        /* Live Class Join Banner */
+        /* Conditional Live Class Join Banner (Hidden unless teacher enables) */
         .live-class-banner {
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px;
-            padding: 18px 22px;
+            gap: 14px;
+            padding: 16px 20px;
             border-radius: var(--radius-lg);
-            background: linear-gradient(135deg, rgba(255, 71, 87, 0.16), rgba(155, 92, 255, 0.2), rgba(13, 24, 52, 0.92));
-            border: 1px solid rgba(255, 78, 205, 0.4);
-            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.12);
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(155, 92, 255, 0.22), rgba(13, 24, 52, 0.95));
+            border: 1px solid rgba(255, 78, 205, 0.5);
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.18);
+        }
+
+        .live-class-banner.active {
+            display: flex;
         }
 
         .live-badge {
@@ -430,11 +542,11 @@
             gap: 6px;
             padding: 4px 10px;
             border-radius: 999px;
-            background: rgba(255, 71, 87, 0.22);
+            background: rgba(255, 71, 87, 0.25);
             color: #ff7b98;
             font-size: 0.72rem;
             font-weight: 800;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .pulse-dot {
@@ -451,71 +563,56 @@
             100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
         }
 
-        .live-info h2 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .live-info p {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
+        .live-info h2 { font-size: 1.12rem; font-weight: 800; color: #fff; }
+        .live-info p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
         .live-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .countdown-chip {
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 12px;
-            background: rgba(4, 9, 22, 0.8);
+            background: rgba(4, 9, 22, 0.85);
             border: 1px solid var(--line);
             font-family: monospace;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--cyan);
             font-weight: 700;
         }
 
         .join-live-btn {
-            padding: 11px 22px;
+            padding: 10px 20px;
             border-radius: 999px;
             border: none;
             background: linear-gradient(135deg, #ff4757, #ff4ecd);
             color: #fff;
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 6px 22px rgba(255, 71, 87, 0.4);
-            transition: 0.25s ease;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
         }
 
-        .join-live-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-        }
-
-        /* Quick Smart Shortcuts Grid */
+        /* Quick Smart Shortcuts */
         .quick-tools-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
         }
 
         .tool-shortcut-card {
             background: var(--card);
             border: 1px solid var(--line-soft);
             border-radius: var(--radius-md);
-            padding: 14px 12px;
+            padding: 13px 10px;
             text-align: center;
             cursor: pointer;
             transition: 0.25s ease;
@@ -524,26 +621,12 @@
         .tool-shortcut-card:hover {
             background: var(--card-hover);
             border-color: var(--cyan);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
 
-        .tool-icon {
-            font-size: 1.55rem;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .tool-title {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .tool-desc {
-            font-size: 0.7rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
+        .tool-icon { font-size: 1.45rem; margin-bottom: 5px; display: block; }
+        .tool-title { font-size: 0.8rem; font-weight: 800; color: #fff; }
+        .tool-desc { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 
         /* Welcome Banner */
         .welcome-banner {
@@ -552,51 +635,36 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 14px;
-            padding: 18px 22px;
+            padding: 18px 20px;
             border-radius: var(--radius-lg);
             background: linear-gradient(135deg, rgba(16, 31, 67, 0.85), rgba(19, 14, 46, 0.78));
             border: 1px solid var(--line);
         }
 
-        .welcome-banner h1 {
-            font-size: clamp(1.3rem, 2.3vw, 1.8rem);
-            font-weight: 900;
-            color: #fff;
-        }
+        .welcome-banner h1 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 900; color: #fff; }
+        .welcome-banner p { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
 
-        .welcome-banner p {
-            color: var(--muted);
-            font-size: 0.84rem;
-            margin-top: 3px;
-        }
-
-        .quick-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .quick-badges { display: flex; flex-wrap: wrap; gap: 8px; }
         .q-badge {
-            padding: 7px 13px;
+            padding: 7px 12px;
             border-radius: 12px;
             background: rgba(4, 9, 22, 0.75);
             border: 1px solid var(--line-soft);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
         }
-
         .q-badge strong { color: var(--cyan); }
 
-        /* Section Card */
+        /* Panel Section */
         .panel-section {
             background: var(--panel);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: 20px;
+            padding: 18px;
         }
 
         .section-heading {
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 800;
             color: #fff;
             margin-bottom: 14px;
@@ -607,7 +675,7 @@
             gap: 8px;
         }
 
-        /* Status Bars Grid */
+        /* Status Bars */
         .status-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -630,20 +698,8 @@
             font-size: 0.78rem;
         }
 
-        .status-name {
-            font-weight: 700;
-            color: #e2e8f0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .status-ratio {
-            font-family: monospace;
-            font-size: 0.75rem;
-            color: var(--green);
-            font-weight: 700;
-        }
+        .status-name { font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .status-ratio { font-family: monospace; font-size: 0.75rem; color: var(--green); font-weight: 700; }
 
         .progress-track {
             width: 100%;
@@ -671,15 +727,10 @@
             background: var(--card);
             border: 1px solid var(--line-soft);
             border-radius: var(--radius-lg);
-            padding: 16px;
+            padding: 15px;
         }
 
-        .todo-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
+        .todo-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 
         .todo-row {
             display: flex;
@@ -691,52 +742,16 @@
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.05);
             cursor: pointer;
-            transition: 0.2s;
         }
 
-        .todo-row:hover { border-color: rgba(66, 232, 255, 0.35); }
+        .todo-left { display: flex; align-items: center; gap: 10px; }
+        .todo-circle { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--cyan); flex-shrink: 0; }
+        .todo-row.done .todo-circle { background: var(--green); border-color: var(--green); }
+        .todo-row.done .todo-text { text-decoration: line-through; color: var(--muted); }
+        .todo-text { font-size: 0.83rem; color: #f1f5f9; }
+        .todo-del-btn { background: none; border: none; color: #ff7b98; cursor: pointer; font-size: 0.85rem; }
 
-        .todo-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .todo-circle {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            border: 2px solid var(--cyan);
-            flex-shrink: 0;
-        }
-
-        .todo-row.done .todo-circle {
-            background: var(--green);
-            border-color: var(--green);
-        }
-
-        .todo-row.done .todo-text {
-            text-decoration: line-through;
-            color: var(--muted);
-        }
-
-        .todo-text { font-size: 0.84rem; color: #f1f5f9; }
-
-        .todo-del-btn {
-            background: none;
-            border: none;
-            color: #ff7b98;
-            cursor: pointer;
-            font-size: 0.85rem;
-            opacity: 0.7;
-        }
-        .todo-del-btn:hover { opacity: 1; }
-
-        .todo-add-bar {
-            display: flex;
-            gap: 8px;
-        }
-
+        .todo-add-bar { display: flex; gap: 8px; }
         .todo-input {
             flex: 1;
             padding: 8px 12px;
@@ -750,13 +765,13 @@
         }
 
         .add-pill-btn {
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 10px;
             border: none;
             background: linear-gradient(135deg, var(--violet), var(--blue));
             color: #fff;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
         }
@@ -774,16 +789,12 @@
             text-align: center;
         }
 
-        .ring-card h3 {
-            font-size: 1rem;
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
+        .ring-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 14px; }
 
         .donut-ring {
             --pct: 65%;
-            width: 145px;
-            height: 145px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             background: conic-gradient(var(--green) var(--pct), rgba(85, 242, 164, 0.14) 0);
             display: flex;
@@ -794,37 +805,23 @@
 
         .donut-ring::before {
             content: "";
-            width: 104px;
-            height: 104px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             background: #070d1e;
         }
 
-        .donut-value {
-            position: absolute;
-            font-size: 1.55rem;
-            font-weight: 900;
-            color: var(--green);
-        }
-
-        .ring-caption {
-            margin-top: 12px;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
+        .donut-value { position: absolute; font-size: 1.5rem; font-weight: 900; color: var(--green); }
+        .ring-caption { margin-top: 12px; font-size: 0.76rem; color: var(--muted); }
 
         /* Subtabs */
         .subtab-view { display: none; }
-        .subtab-view.active {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+        .subtab-view.active { display: flex; flex-direction: column; gap: 18px; }
 
-        /* Resource & Video Cards */
+        /* Cards Grid */
         .cards-grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
             gap: 14px;
         }
 
@@ -840,10 +837,7 @@
             transition: 0.25s ease;
         }
 
-        .edu-card:hover {
-            border-color: var(--cyan);
-            transform: translateY(-2px);
-        }
+        .edu-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
 
         .edu-tag {
             display: inline-block;
@@ -856,21 +850,21 @@
             margin-bottom: 6px;
         }
 
-        .edu-card h4 {
-            font-size: 0.94rem;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.4;
+        .edu-tag.view-only {
+            background: rgba(155, 92, 255, 0.18);
+            color: #d8b4fe;
         }
 
-        .edu-card p {
-            font-size: 0.78rem;
-            color: var(--muted);
-            line-height: 1.5;
+        .edu-tag.downloadable {
+            background: rgba(85, 242, 164, 0.16);
+            color: var(--green);
         }
+
+        .edu-card h4 { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.4; }
+        .edu-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
         .card-action-btn {
-            padding: 8px 14px;
+            padding: 9px 14px;
             border-radius: 10px;
             border: 1px solid var(--line);
             background: rgba(66, 232, 255, 0.1);
@@ -885,10 +879,14 @@
             display: inline-block;
         }
 
-        .card-action-btn:hover {
-            background: var(--cyan);
-            color: #03101a;
+        .card-action-btn:hover { background: var(--cyan); color: #03101a; }
+
+        .card-action-btn.green-btn {
+            border-color: rgba(85, 242, 164, 0.4);
+            background: rgba(85, 242, 164, 0.12);
+            color: var(--green);
         }
+        .card-action-btn.green-btn:hover { background: var(--green); color: #03101a; }
 
         /* Interactive Short Note Flashcards */
         .flashcard {
@@ -897,118 +895,125 @@
             border-radius: var(--radius-md);
             padding: 18px;
             cursor: pointer;
-            min-height: 145px;
+            min-height: 140px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            transition: 0.3s ease;
             position: relative;
         }
 
-        .flashcard:hover {
-            border-color: var(--pink);
-            box-shadow: 0 8px 25px rgba(155, 92, 255, 0.2);
-        }
-
-        .flashcard-hint {
-            position: absolute;
-            top: 10px;
-            right: 12px;
-            font-size: 0.68rem;
-            color: var(--muted);
-        }
-
-        .flashcard-q {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--cyan);
-        }
-
-        .flashcard-a {
-            font-size: 0.84rem;
-            color: #f1f5f9;
-            line-height: 1.6;
-            display: none;
-        }
-
+        .flashcard-hint { position: absolute; top: 10px; right: 12px; font-size: 0.66rem; color: var(--muted); }
+        .flashcard-q { font-size: 0.92rem; font-weight: 800; color: var(--cyan); }
+        .flashcard-a { font-size: 0.83rem; color: #f1f5f9; line-height: 1.6; display: none; }
         .flashcard.flipped .flashcard-q { display: none; }
         .flashcard.flipped .flashcard-a { display: block; }
 
-        /* Personal Sticky Notepad */
+        /* Full Calendar Grid (in Calendar Tab) */
+        .full-cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .full-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .full-cal-dayname {
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--cyan);
+            padding: 8px 0;
+            background: rgba(66, 232, 255, 0.08);
+            border-radius: 8px;
+        }
+
+        .full-cal-cell {
+            min-height: 76px;
+            background: var(--card);
+            border: 1px solid var(--line-soft);
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .full-cal-cell.today {
+            border-color: var(--cyan);
+            background: rgba(66, 232, 255, 0.12);
+        }
+
+        .full-cal-cell.muted { opacity: 0.3; }
+
+        .cell-num { font-size: 0.82rem; font-weight: 800; color: #fff; }
+        .cell-event {
+            font-size: 0.66rem;
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: rgba(155, 92, 255, 0.25);
+            color: #e9d5ff;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        /* Scratchpad & Timetable */
         .scratchpad-area {
             width: 100%;
-            min-height: 120px;
+            min-height: 110px;
             padding: 12px;
             border-radius: 12px;
             border: 1px solid var(--line);
             background: rgba(4, 9, 22, 0.85);
             color: #fff;
             font-family: inherit;
-            font-size: 0.85rem;
-            line-height: 1.6;
+            font-size: 0.84rem;
             resize: vertical;
             outline: none;
         }
 
-        /* Timetable Table */
-        .timetable-wrap {
-            overflow-x: auto;
-        }
+        .timetable-wrap { overflow-x: auto; }
+        .smart-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        .smart-table th, .smart-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line-soft); }
+        .smart-table th { background: rgba(66, 232, 255, 0.08); color: var(--cyan); font-weight: 800; }
 
-        .smart-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.84rem;
-        }
-
-        .smart-table th, .smart-table td {
-            padding: 12px 14px;
-            text-align: left;
-            border-bottom: 1px solid var(--line-soft);
-        }
-
-        .smart-table th {
-            background: rgba(66, 232, 255, 0.08);
-            color: var(--cyan);
-            font-weight: 800;
-        }
-
-        .smart-table tr:hover td {
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        /* Video Modal */
+        /* Modals (Video & View-Only Tutorial Reader) */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(2, 5, 14, 0.85);
+            background: rgba(2, 5, 14, 0.88);
             backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 999;
-            padding: 20px;
+            padding: 16px;
         }
 
         .modal-backdrop.open { display: flex; }
 
         .modal-box {
             width: 100%;
-            max-width: 780px;
+            max-width: 820px;
             background: #09122b;
             border: 1px solid var(--cyan);
             border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            padding: 18px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
         }
 
         .modal-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            gap: 10px;
         }
 
         .close-modal-btn {
@@ -1037,10 +1042,38 @@
             border: 0;
         }
 
+        /* Secure View-Only Tutorial Frame */
+        .tutorial-viewer-box {
+            width: 100%;
+            height: 70vh;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: #0d1630;
+            border: 1px solid var(--line-soft);
+            user-select: none;
+        }
+
+        .tutorial-viewer-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .tutorial-text-content {
+            padding: 20px;
+            height: 100%;
+            overflow-y: auto;
+            color: #f1f5f9;
+            line-height: 1.8;
+            font-size: 0.92rem;
+            user-select: none;
+        }
+
         /* Profile Grid */
         .info-grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 12px;
         }
 
@@ -1050,11 +1083,10 @@
             background: var(--card);
             border: 1px solid var(--line-soft);
         }
-
         .detail-box .lbl { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
-        .detail-box .val { font-size: 0.96rem; font-weight: 800; color: #fff; }
+        .detail-box .val { font-size: 0.95rem; font-weight: 800; color: #fff; }
 
-        /* Quiz Styling */
+        /* Quiz */
         .quiz-option {
             display: block;
             width: 100%;
@@ -1066,33 +1098,97 @@
             background: rgba(255,255,255,0.04);
             color: #fff;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             cursor: pointer;
-            transition: 0.2s;
         }
-        .quiz-option:hover { border-color: var(--cyan); }
         .quiz-option.correct { background: rgba(85, 242, 164, 0.2); border-color: var(--green); color: var(--green); }
         .quiz-option.wrong { background: rgba(255, 71, 87, 0.2); border-color: var(--red); color: #ff7b98; }
 
-        @media (max-width: 1100px) {
+        /* Mobile Bottom Navigation Bar */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 12, 28, 0.96);
+            backdrop-filter: blur(18px);
+            border-top: 1px solid var(--line);
+            padding: 8px 6px;
+            z-index: 900;
+            justify-content: space-around;
+        }
+
+        .mob-nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.66rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 10px;
+        }
+
+        .mob-nav-item span.ico { font-size: 1.2rem; }
+        .mob-nav-item.active { color: var(--cyan); background: rgba(66, 232, 255, 0.1); }
+
+        @media (max-width: 1120px) {
             .quick-tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .bottom-split { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 840px) {
+            body { padding: 8px 8px 76px 8px; }
+            .portal-frame { border-radius: 20px; }
             .workspace-grid { grid-template-columns: 1fr; }
-            .left-rail { border-right: none; border-bottom: 1px solid var(--line); }
+            .left-rail {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+                padding: 16px;
+            }
+            .student-profile-box {
+                flex-direction: row;
+                text-align: left;
+                gap: 14px;
+            }
+            .avatar-ring {
+                width: 68px;
+                height: 68px;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+            .nav-pills { display: none; }
+            .mobile-bottom-nav { display: flex; }
+            .main-canvas { padding: 14px; gap: 14px; }
+            .full-cal-cell { min-height: 54px; padding: 5px; }
         }
 
-        @media (max-width: 540px) {
-            body { padding: 10px; }
+        @media (max-width: 520px) {
             .quick-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .status-grid { grid-template-columns: 1fr; }
+            .topbar { padding: 12px 14px; }
+            .brand-pill { font-size: 0.78rem; padding: 7px 12px; }
+            .action-link { display: none; }
         }
     </style>
 </head>
 <body>
+
+<!-- Toast Notification Popup -->
+<div class="toast-popup" id="toastPopup">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="color:var(--cyan);font-size:0.82rem;">🔔 නව පණිවිඩයක් (Teacher Notice)</strong>
+        <button onclick="document.getElementById('toastPopup').classList.remove('show')" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button>
+    </div>
+    <p id="toastMessageText" style="font-size:0.8rem;color:#f1f5f9;line-height:1.4;"></p>
+</div>
 
 <div class="portal-frame">
     <!-- Top Header Bar -->
@@ -1101,14 +1197,31 @@
 
         <nav class="nav-pills" aria-label="Dashboard Sections">
             <button type="button" class="nav-pill-btn active" data-tab="overviewTab" onclick="switchDashTab('overviewTab', this)">🏠 Dashboard</button>
-            <button type="button" class="nav-pill-btn" data-tab="notesTab" onclick="switchDashTab('notesTab', this)">📚 Notes & Short Notes</button>
+            <button type="button" class="nav-pill-btn" data-tab="notesTab" onclick="switchDashTab('notesTab', this)">📚 නිබන්ධන & Papers</button>
             <button type="button" class="nav-pill-btn" data-tab="videosTab" onclick="switchDashTab('videosTab', this)">🎥 Class Videos</button>
-            <button type="button" class="nav-pill-btn" data-tab="assignmentsTab" onclick="switchDashTab('assignmentsTab', this)">📝 Assignments & Quiz</button>
-            <button type="button" class="nav-pill-btn" data-tab="timetableTab" onclick="switchDashTab('timetableTab', this)">📅 Timetable</button>
+            <button type="button" class="nav-pill-btn" data-tab="assignmentsTab" onclick="switchDashTab('assignmentsTab', this)">📝 Assignments</button>
+            <button type="button" class="nav-pill-btn" data-tab="calendarTab" onclick="switchDashTab('calendarTab', this)">📅 Calendar & Timetable</button>
             <button type="button" class="nav-pill-btn" data-tab="profileTab" onclick="switchDashTab('profileTab', this)">👤 Profile</button>
         </nav>
 
         <div class="top-actions">
+            <!-- Notification Bell -->
+            <div class="notif-wrapper">
+                <button type="button" class="notif-bell-btn" onclick="toggleNotifDropdown()" title="Teacher Notifications">
+                    🔔
+                    <span class="notif-badge" id="notifBadgeCount">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-drop-header">
+                        <span>📢 පණිවිඩ (Notifications)</span>
+                        <button type="button" onclick="markAllNotifsRead()" style="background:none;border:none;color:var(--cyan);font-size:0.72rem;cursor:pointer;font-weight:700;">Mark Read</button>
+                    </div>
+                    <div class="notif-list" id="notifDropdownList">
+                        <div class="notif-item">සාදරයෙන් පිළිගනිමු! අලුත් පණිවිඩ මෙහි දිස්වේ.</div>
+                    </div>
+                </div>
+            </div>
+
             <a href="index.html" class="action-link">🌐 Home</a>
             <button type="button" class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
         </div>
@@ -1122,9 +1235,11 @@
                     <img id="dashAvatar" src="logo.png" alt="Student Profile Photo">
                     <span class="online-dot" title="Active Student"></span>
                 </div>
-                <div class="student-fullname" id="dashName">Loading...</div>
-                <div class="student-submeta" id="dashGrade">Grade --</div>
-                <div class="student-id-chip" id="dashStudentId">ID: --</div>
+                <div>
+                    <div class="student-fullname" id="dashName">Loading...</div>
+                    <div class="student-submeta" id="dashGrade">Grade --</div>
+                    <div class="student-id-chip" id="dashStudentId">ID: --</div>
+                </div>
             </div>
 
             <!-- Smart Pomodoro Study Timer -->
@@ -1172,16 +1287,16 @@
         <!-- Right Main Workspace -->
         <main class="main-canvas">
 
-            <!-- LIVE CLASS JOIN BAR (Always Visible at Top) -->
-            <div class="live-class-banner">
+            <!-- CONDITIONAL LIVE CLASS JOIN BAR (Shows ONLY when Teacher sets live_active = true) -->
+            <div class="live-class-banner" id="liveClassBanner">
                 <div class="live-info">
                     <div class="live-badge"><span class="pulse-dot"></span> LIVE ONLINE CLASSROOM</div>
                     <h2 id="liveClassTitle">ICT Theory & Practical Live Session</h2>
-                    <p id="liveClassSub">Zoom / Google Meet හරහා සජීවී පන්තියට සම්බන්ධ වන්න.</p>
+                    <p id="liveClassSub">ගුරුතුමා විසින් සජීවී පන්තිය ආරම්භ කර ඇත. දැන්ම සම්බන්ධ වන්න.</p>
                 </div>
                 <div class="live-actions">
-                    <div class="countdown-chip" id="liveCountdown">Next Class: Saturday 8:30 AM</div>
-                    <a href="https://zoom.us" target="_blank" id="liveJoinLink" class="join-live-btn">🔴 Join Live Class</a>
+                    <div class="countdown-chip" id="liveCountdown">LIVE NOW</div>
+                    <a href="#" target="_blank" id="liveJoinLink" class="join-live-btn">🔴 Join Live Class</a>
                 </div>
             </div>
 
@@ -1189,27 +1304,32 @@
             <section id="overviewTab" class="subtab-view active">
                 <div class="welcome-banner">
                     <div>
-                        <h1 id="welcomeHeading">ආයුබෝවන්! Welcome Back!</h1>
-                        <p id="welcomeSubtext">ඔබගේ පාඩම් සටහන්, වීඩියෝ, පැවරුම් සහ ප්‍රගතිය මෙතැනින් පහසුවෙන් බලන්න.</p>
+                        <h1 id="welcomeHeading">Welcome Back!</h1>
+                        <p id="welcomeSubtext">ඔබගේ පාඩම් ප්‍රගතිය, පේපර්, නිබන්ධන සහ පන්ති තොරතුරු සජීවීව බලන්න.</p>
                     </div>
                     <div class="quick-badges">
-                        <div class="q-badge">📊 පැමිණීම: <strong id="badgeAttendance">--%</strong></div>
-                        <div class="q-badge">📝 ලකුණු: <strong id="badgeMarks">--</strong></div>
-                        <div class="q-badge">💳 ගාස්තු: <strong id="badgeFees">--</strong></div>
+                        <div class="q-badge">📊 Attendance: <strong id="badgeAttendance">--%</strong></div>
+                        <div class="q-badge">📝 Marks: <strong id="badgeMarks">--</strong></div>
+                        <div class="q-badge">💳 Fees: <strong id="badgeFees">--</strong></div>
                     </div>
                 </div>
 
                 <!-- Smart Quick Access Tools -->
                 <div class="quick-tools-grid">
                     <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
-                        <span class="tool-icon">📘</span>
-                        <div class="tool-title">Lesson Notes</div>
-                        <div class="tool-desc">PDF පාඩම් සටහන්</div>
+                        <span class="tool-icon">📄</span>
+                        <div class="tool-title">Exam Papers</div>
+                        <div class="tool-desc">Download Papers</div>
+                    </div>
+                    <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
+                        <span class="tool-icon">📖</span>
+                        <div class="tool-title">නිබන්ධන</div>
+                        <div class="tool-desc">View Tutorials</div>
                     </div>
                     <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
                         <span class="tool-icon">⚡</span>
                         <div class="tool-title">Short Notes</div>
-                        <div class="tool-desc">Flashcards කෙටි සටහන්</div>
+                        <div class="tool-desc">Flashcards</div>
                     </div>
                     <div class="tool-shortcut-card" onclick="triggerNavTab('videosTab')">
                         <span class="tool-icon">🎬</span>
@@ -1219,20 +1339,20 @@
                     <div class="tool-shortcut-card" onclick="triggerNavTab('assignmentsTab')">
                         <span class="tool-icon">✍️</span>
                         <div class="tool-title">Assignments</div>
-                        <div class="tool-desc">පැවරුම් සහ MCQ</div>
+                        <div class="tool-desc">පැවරුම් & Quiz</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('timetableTab')">
+                    <div class="tool-shortcut-card" onclick="triggerNavTab('calendarTab')">
                         <span class="tool-icon">🗓️</span>
-                        <div class="tool-title">Time Table</div>
-                        <div class="tool-desc">පන්ති කාලසටහන</div>
+                        <div class="tool-title">Calendar</div>
+                        <div class="tool-desc">දින දර්ශනය</div>
                     </div>
                 </div>
 
                 <!-- Course Status Progress Bars -->
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>📈 පාඨමාලා ප්‍රගතිය (Syllabus Progress)</span>
-                        <span style="font-size:0.78rem;color:var(--muted);">Modules Status</span>
+                        <span>📈 Status (Course Progress)</span>
+                        <span style="font-size:0.78rem;color:var(--muted);">Modules</span>
                     </div>
                     <div class="status-grid" id="statusGrid"></div>
                 </div>
@@ -1241,31 +1361,31 @@
                 <div class="bottom-split">
                     <div class="panel-section" style="padding:18px;">
                         <div class="section-heading" style="margin-bottom:12px;">
-                            <span>✅ මගේ වැඩ ලැයිස්තුව (My Study To-Do)</span>
-                            <span style="font-size:0.75rem;color:var(--muted);">Auto Saved</span>
+                            <span>✅ To Do List</span>
+                            <span style="font-size:0.75rem;color:var(--muted);">Personal Tasks</span>
                         </div>
                         <div class="todo-box-inner">
                             <div class="todo-items" id="todoListContainer"></div>
                             <div class="todo-add-bar">
-                                <input type="text" id="newTodoInput" class="todo-input" placeholder="අද පාඩම් කරන්න ඕන දේ ලියන්න..." onkeydown="if(event.key==='Enter') addTodoItem()">
-                                <button type="button" class="add-pill-btn" onclick="addTodoItem()">+ Add</button>
+                                <input type="text" id="newTodoInput" class="todo-input" placeholder="අලුත් වැඩක් ලියන්න..." onkeydown="if(event.key==='Enter') addTodoItem()">
+                                <button type="button" class="add-pill-btn" onclick="addTodoItem()">Add</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="ring-card">
-                        <h3>සමස්ත ප්‍රගතිය (Overall)</h3>
+                        <h3>Overall Progress</h3>
                         <div class="donut-ring" id="overallDonut" style="--pct: 65%;">
                             <span class="donut-value" id="overallPctText">65%</span>
                         </div>
-                        <p class="ring-caption">පාඩම් ඒකක අවසන් කිරීම මත ගණනය වේ</p>
+                        <p class="ring-caption">පාඩම් සහ පැමිණීම මත ගණනය කළ ප්‍රගතිය</p>
                     </div>
                 </div>
 
                 <!-- Teacher Notice -->
                 <div class="panel-section">
                     <div class="section-heading" style="margin-bottom:8px;">
-                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය (Teacher's Notice)</span>
+                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය (Teacher Note)</span>
                     </div>
                     <p id="teacherNoteText" style="color:#dbeafe;font-size:0.9rem;line-height:1.7;">
                         සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
@@ -1273,34 +1393,42 @@
                 </div>
             </section>
 
-            <!-- TAB 2: NOTES & SHORT NOTES -->
+            <!-- TAB 2: PAPERS (DOWNLOAD) & TUTORIALS (VIEW ONLY) & SHORT NOTES -->
             <section id="notesTab" class="subtab-view">
+                <!-- Exam Papers (Downloadable) -->
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>📚 පාඩම් සටහන් (Lesson Notes & PDFs)</span>
-                        <span style="font-size:0.78rem;color:var(--cyan);">Click to Download / View</span>
+                        <span>📄 ප්‍රශ්න පත්‍ර (Exam & Model Papers - Download)</span>
+                        <span style="font-size:0.78rem;color:var(--green);">📥 Downloadable PDFs</span>
                     </div>
-                    <div class="cards-grid-3" id="notesGrid">
-                        <!-- Populated via JS / Firebase -->
-                    </div>
+                    <div class="cards-grid-3" id="papersGrid"></div>
                 </div>
 
+                <!-- Tutorials / නිබන්ධන (View Only - No Download) -->
+                <div class="panel-section">
+                    <div class="section-heading">
+                        <span>📖 පන්ති නිබන්ධන (Class Tutorials - View Only)</span>
+                        <span style="font-size:0.78rem;color:#d8b4fe;">🔒 බැලීමට පමණි (Read Only)</span>
+                    </div>
+                    <div class="cards-grid-3" id="tutorialsGrid"></div>
+                </div>
+
+                <!-- Smart Short Notes -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>⚡ Smart Short Notes (Flashcards)</span>
                         <span style="font-size:0.78rem;color:var(--pink);">පිළිතුර බැලීමට කාඩ්පත මත Click කරන්න</span>
                     </div>
-                    <div class="cards-grid-3" id="shortNotesGrid">
-                        <!-- Interactive Flashcards -->
-                    </div>
+                    <div class="cards-grid-3" id="shortNotesGrid"></div>
                 </div>
 
+                <!-- Personal Scratchpad -->
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>🗒️ මගේ කෙටි සටහන් පොත (Personal Quick Scratchpad)</span>
+                        <span>🗒️ මගේ කෙටි සටහන් පොත (Personal Scratchpad)</span>
                         <button type="button" class="add-pill-btn" onclick="savePersonalNote()">💾 Save Note</button>
                     </div>
-                    <textarea id="personalScratchpad" class="scratchpad-area" placeholder="ඔබට වැදගත් වන ICT කරුණු, Shortcut keys හෝ මතක තබා ගත යුතු දේ මෙහි ලියා Save කරන්න..."></textarea>
+                    <textarea id="personalScratchpad" class="scratchpad-area" placeholder="ඔබට වැදගත් වන ICT කරුණු මෙහි ලියා Save කරන්න..."></textarea>
                 </div>
             </section>
 
@@ -1311,9 +1439,7 @@
                         <span>🎥 පටිගත කළ පන්ති වීඩියෝ (Recorded Class Videos)</span>
                         <span style="font-size:0.78rem;color:var(--muted);">Watch Anytime</span>
                     </div>
-                    <div class="cards-grid-3" id="videosGrid">
-                        <!-- Video Cards -->
-                    </div>
+                    <div class="cards-grid-3" id="videosGrid"></div>
                 </div>
             </section>
 
@@ -1324,12 +1450,9 @@
                         <span>📝 පැවරුම් (Homework & Assignments)</span>
                         <span style="font-size:0.78rem;color:var(--orange);">Submit Before Deadline</span>
                     </div>
-                    <div class="cards-grid-3" id="assignmentsGrid">
-                        <!-- Assignment Cards -->
-                    </div>
+                    <div class="cards-grid-3" id="assignmentsGrid"></div>
                 </div>
 
-                <!-- Interactive Quick MCQ Quiz -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>🧠 Smart ICT Quick Quiz (දැනුම මැන බලමු)</span>
@@ -1346,11 +1469,34 @@
                 </div>
             </section>
 
-            <!-- TAB 5: TIMETABLE -->
-            <section id="timetableTab" class="subtab-view">
+            <!-- TAB 5: FULL CALENDAR & TIMETABLE -->
+            <section id="calendarTab" class="subtab-view">
+                <!-- Interactive Full Monthly Calendar -->
+                <div class="panel-section">
+                    <div class="full-cal-header">
+                        <h3 style="font-size:1.05rem;font-weight:800;">📅 අධ්‍යයන දින දර්ශනය (Academic Calendar)</h3>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
+                            <span id="fullCalMonthLabel" style="font-size:0.86rem;font-weight:800;color:var(--cyan);">DECEMBER 2026</span>
+                            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1)">›</button>
+                        </div>
+                    </div>
+                    <div class="full-cal-grid" style="margin-bottom:6px;">
+                        <div class="full-cal-dayname">Mon</div>
+                        <div class="full-cal-dayname">Tue</div>
+                        <div class="full-cal-dayname">Wed</div>
+                        <div class="full-cal-dayname">Thu</div>
+                        <div class="full-cal-dayname">Fri</div>
+                        <div class="full-cal-dayname">Sat</div>
+                        <div class="full-cal-dayname">Sun</div>
+                    </div>
+                    <div class="full-cal-grid" id="fullCalDaysGrid"></div>
+                </div>
+
+                <!-- Weekly Timetable -->
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>📅 සතිපතා පන්ති කාලසටහන (Weekly Class Timetable)</span>
+                        <span>⏰ සතිපතා පන්ති කාලසටහන (Weekly Class Timetable)</span>
                         <a href="schedule.html" class="card-action-btn">Full Schedule ➔</a>
                     </div>
                     <div class="timetable-wrap">
@@ -1360,17 +1506,17 @@
                                     <th>දිනය (Day)</th>
                                     <th>වේලාව (Time)</th>
                                     <th>ශ්‍රේණිය (Grade)</th>
-                                    <th>පන්ති වර්ගය (Session Type)</th>
+                                    <th>පන්ති වර්ගය</th>
                                     <th>ස්ථානය / මාධ්‍යය</th>
                                 </tr>
                             </thead>
-                            <tbody id="timetableBody">
+                            <tbody>
                                 <tr>
                                     <td><strong>සෙනසුරාදා (Saturday)</strong></td>
                                     <td>08:30 AM - 11:30 AM</td>
                                     <td>Grade 10 & 11 (O/L)</td>
                                     <td>Theory + Past Paper Revision</td>
-                                    <td>C-TECH Welipenna / Live</td>
+                                    <td>C-TECH Welipenna</td>
                                 </tr>
                                 <tr>
                                     <td><strong>සෙනසුරාදා (Saturday)</strong></td>
@@ -1391,7 +1537,7 @@
                                     <td>07:30 PM - 09:00 PM</td>
                                     <td>All O/L Students</td>
                                     <td>Night MCQ Clinic & Q&A</td>
-                                    <td>🔴 Online Zoom Live</td>
+                                    <td>Online Live (If Scheduled)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1402,7 +1548,7 @@
             <!-- TAB 6: PROFILE & MARKS -->
             <section id="profileTab" class="subtab-view">
                 <div class="panel-section">
-                    <div class="section-heading"><span>👤 ශිෂ්‍ය තොරතුරු සහ ලකුණු (Student Profile & Marks)</span></div>
+                    <div class="section-heading"><span>👤 Student Profile & Academic Record</span></div>
                     <div class="info-grid-2">
                         <div class="detail-box">
                             <div class="lbl">ශිෂ්‍යයාගේ නම (Full Name)</div>
@@ -1440,6 +1586,28 @@
     </div>
 </div>
 
+<!-- Mobile Fixed Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mob-nav-item active" data-tab="overviewTab" onclick="switchDashTab('overviewTab', this)">
+        <span class="ico">🏠</span><span>Home</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="notesTab" onclick="switchDashTab('notesTab', this)">
+        <span class="ico">📚</span><span>Notes</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="videosTab" onclick="switchDashTab('videosTab', this)">
+        <span class="ico">🎥</span><span>Videos</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="assignmentsTab" onclick="switchDashTab('assignmentsTab', this)">
+        <span class="ico">📝</span><span>Tasks</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="calendarTab" onclick="switchDashTab('calendarTab', this)">
+        <span class="ico">📅</span><span>Calendar</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="profileTab" onclick="switchDashTab('profileTab', this)">
+        <span class="ico">👤</span><span>Profile</span>
+    </button>
+</nav>
+
 <!-- Video Player Modal -->
 <div class="modal-backdrop" id="videoModal">
     <div class="modal-box">
@@ -1450,6 +1618,20 @@
         <div class="video-frame-box">
             <iframe id="modalVideoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+    </div>
+</div>
+
+<!-- View-Only Tutorial Reader Modal (No Download Allowed) -->
+<div class="modal-backdrop" id="tutorialModal" oncontextmenu="return false;">
+    <div class="modal-box">
+        <div class="modal-top">
+            <div>
+                <span style="font-size:0.7rem;color:#d8b4fe;font-weight:800;">🔒 VIEW ONLY TUTORIAL</span>
+                <h3 id="modalTutorialTitle" style="font-size:1rem;color:#fff;">Tutorial Reader</h3>
+            </div>
+            <button type="button" class="close-modal-btn" onclick="closeTutorialModal()">✕ Close</button>
+        </div>
+        <div class="tutorial-viewer-box" id="tutorialViewerContainer"></div>
     </div>
 </div>
 
@@ -1478,91 +1660,158 @@
     const db = firebase.database();
     const studentRef = db.ref('students/' + sessionStudent.studentId);
 
-    // Default Sample Educational Data (Overridden if Firebase has custom data)
     const defaultModules = [
-        { name: "Unit 1: ICT Basics", done: 4, total: 4 },
-        { name: "Unit 2: Number Systems", done: 5, total: 5 },
-        { name: "Unit 3: Logic Gates", done: 4, total: 5 },
-        { name: "Unit 4: Operating Systems", done: 3, total: 4 },
-        { name: "Unit 5: Word & Excel", done: 4, total: 6 },
-        { name: "Unit 6: Databases", done: 2, total: 5 },
-        { name: "Unit 7: Programming (Python)", done: 1, total: 6 },
-        { name: "Unit 8: Web Design (HTML)", done: 0, total: 4 }
+        { name: "Preparation", done: 2, total: 2 },
+        { name: "Module 1", done: 4, total: 4 },
+        { name: "Module 2", done: 13, total: 15 },
+        { name: "Module 3", done: 13, total: 13 },
+        { name: "Module 4", done: 3, total: 4 },
+        { name: "Module 5", done: 0, total: 5 },
+        { name: "Module 6", done: 0, total: 10 },
+        { name: "Module 7", done: 0, total: 4 }
     ];
 
-    const defaultNotes = [
-        { unit: "Unit 01", title: "තොරතුරු හා සන්නිවේදන තාක්ෂණය - සම්පූර්ණ සටහන", desc: "දත්ත, තොරතුරු සහ පරිගණක පරම්පරා පිළිබඳ PDF නිබන්ධනය.", link: "#" },
-        { unit: "Unit 02", title: "සංඛ්‍යා පද්ධති (Number Systems) කෙටි ක්‍රම", desc: "Binary, Octal, Hexadecimal පරිවර්තන අභ්‍යාස සහිත සටහන.", link: "#" },
-        { unit: "Unit 03", title: "තාර්කික ද්වාර (Logic Gates & Boolean Algebra)", desc: "AND, OR, NOT, NAND, NOR සත්‍යතා වගු (Truth Tables).", link: "#" }
+    // Downloadable Exam Papers
+    const defaultPapers = [
+        { tag: "Model Paper 01", title: "2026 O/L ICT ආදර්ශ ප්‍රශ්න පත්‍රය - I & II", desc: "පිළිතුරු පත්‍රය සහිත සම්පූර්ණ PDF පේපර් එක බාගත කරගන්න.", downloadUrl: "#" },
+        { tag: "Term Test", title: "පළමු වාර විභාග ප්‍රශ්න පත්‍රය (Grade 10/11)", desc: "MCQ 40 සහ ව්‍යුහගත රචනා ප්‍රශ්න පත්‍රය.", downloadUrl: "#" },
+        { tag: "Unit Test", title: "Number Systems & Logic Gates Paper", desc: "ඒකක පරීක්ෂණ ප්‍රශ්න පත්‍රය (Download PDF).", downloadUrl: "#" }
+    ];
+
+    // View-Only Tutorials (නිබන්ධන - බැලීමට පමණි)
+    const defaultTutorials = [
+        {
+            unit: "නිබන්ධනය 01",
+            title: "තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලිකාංග",
+            desc: "පන්තියේදී සාකච්ඡා කළ සම්පූර්ණ නිබන්ධනය මෙතැනින් කියවන්න.",
+            pdfUrl: "",
+            content: "<h3>1. දත්ත (Data) සහ තොරතුරු (Information)</h3><p>සකස් නොකළ අමු කරුණු දත්ත ලෙස හැඳින්වේ. යම් අර්ථවත් බවක් ලැබෙන පරිදි සකස් කරන ලද දත්ත තොරතුරු නම් වේ.</p><br><h3>2. පරිගණක පරම්පරා (Computer Generations)</h3><ul><li>පළමු පරම්පරාව: රික්තක නල (Vacuum Tubes)</li><li>දෙවන පරම්පරාව: ට්‍රාන්සිස්ටර (Transistors)</li><li>තෙවන පරම්පරාව: අනුකලිත පරිපථ (IC)</li><li>සිව්වන පරම්පරාව: ක්ෂුද්‍ර සකසන (Microprocessors)</li></ul>"
+        },
+        {
+            unit: "නිබන්ධනය 02",
+            title: "සංඛ්‍යා පද්ධති (Number Systems) සම්පූර්ණ පාඩම",
+            desc: "ද්වීමය, අෂ්ටමය සහ ෂඩ් දශමය සංඛ්‍යා පරිවර්තන නීති.",
+            pdfUrl: "",
+            content: "<h3>සංඛ්‍යා පද්ධති වර්ග 4කි:</h3><p>1. දශමය (Decimal - පාදය 10)<br>2. ද්වීමය (Binary - පාදය 2)<br>3. අෂ්ටමය (Octal - පාදය 8)<br>4. ෂඩ් දශමය (Hexadecimal - පාදය 16)</p>"
+        }
     ];
 
     const defaultShortNotes = [
         { q: "CPU හි ප්‍රධාන කොටස් 3 මොනවාද?", a: "1. ALU (ගණිතමය හා තාර්කික ඒකකය)\n2. CU (පාලන ඒකකය)\n3. Memory Registers (රෙජිස්ටර)" },
         { q: "RAM සහ ROM අතර ප්‍රධාන වෙනස කුමක්ද?", a: "RAM යනු නශ්‍ය (Volatile) මතකයකි. ROM යනු නශ්‍ය නොවන (Non-Volatile) ස්ථිර මතකයකි." },
-        { q: "1 Byte යනු Bits කීයද? 1 KB යනු Bytes කීයද?", a: "1 Byte = 8 Bits\n1 KB (Kilobyte) = 1024 Bytes" },
-        { q: "HTML හි සම්පූර්ණ නම කුමක්ද?", a: "HyperText Markup Language (වෙබ් පිටු නිර්මාණය සඳහා භාවිතා වේ)." },
-        { q: "Primary Key (ප්‍රාථමික යතුර) යනු කුමක්ද?", a: "දත්ත සමුදායක (Database) වගුවක ඇති එක් එක් රෙකෝඩය අනන්‍යව හඳුනා ගැනීමට භාවිතා කරන ක්ෂේත්‍රයයි." },
-        { q: "Phishing (ෆිෂින්) යනු කුමක්ද?", a: "ව්‍යාජ වෙබ් අඩවි හෝ ඊමේල් මගින් පරිශීලකයින්ගේ රහස් පද සහ බැංකු තොරතුරු සොරා ගැනීමයි." }
+        { q: "1 Byte යනු Bits කීයද? 1 KB යනු Bytes කීයද?", a: "1 Byte = 8 Bits\n1 KB = 1024 Bytes" },
+        { q: "HTML හි සම්පූර්ණ නම කුමක්ද?", a: "HyperText Markup Language" }
     ];
 
     const defaultVideos = [
         { unit: "Recording #01", title: "Number Systems - Binary to Decimal සරලව", duration: "45 Mins", youtubeId: "dQw4w9WgXcQ" },
-        { unit: "Recording #02", title: "Logic Gates & Truth Tables Practical", duration: "55 Mins", youtubeId: "dQw4w9WgXcQ" },
-        { unit: "Recording #03", title: "HTML Web Design මුල සිට සරලව", duration: "60 Mins", youtubeId: "dQw4w9WgXcQ" }
+        { unit: "Recording #02", title: "Logic Gates & Truth Tables Practical", duration: "55 Mins", youtubeId: "dQw4w9WgXcQ" }
     ];
 
     const defaultAssignments = [
-        { tag: "Assignment 01", title: "Number System පරිවර්තන ගැටලු 20", deadline: "2026-12-15", status: "Pending", link: "#" },
-        { tag: "Practical 02", title: "MS Excel ශිෂ්‍ය ලකුණු වගුව නිර්මාණය", deadline: "2026-12-18", status: "Pending", link: "#" },
-        { tag: "Past Paper", title: "2024 O/L ICT බහුවරණ ප්‍රශ්න පත්‍රය", deadline: "2026-12-20", status: "Active", link: "#" }
+        { tag: "Assignment 01", title: "Number System පරිවර්තන ගැටලු 20", deadline: "2026-12-15", link: "#" },
+        { tag: "Practical 02", title: "MS Excel ශිෂ්‍ය ලකුණු වගුව නිර්මාණය", deadline: "2026-12-18", link: "#" }
     ];
 
     const quizBank = [
         { q: "1. පහත ඒවායින් ආදාන උපාංගයක් (Input Device) වන්නේ කුමක්ද?", options: ["Monitor", "Barcode Reader", "Printer", "Speaker"], ans: 1 },
         { q: "2. දශමය සංඛ්‍යා 10 හි ද්වීමය (Binary) අගය කුමක්ද?", options: ["1010", "1100", "1001", "1110"], ans: 0 },
-        { q: "3. අන්තර්ජාලය හරහා වෙබ් පිටු ලබා ගැනීමට භාවිතා කරන ප්‍රොටෝකෝලය කුමක්ද?", options: ["FTP", "SMTP", "HTTP / HTTPS", "POP3"], ans: 2 },
-        { q: "4. AND ද්වාරයක ප්‍රතිදානය 1 වීමට නම් ආදානයන් කෙසේ විය යුතුද?", options: ["එකක් 1 විය යුතුය", "සියල්ල 0 විය යුතුය", "සියල්ල 1 විය යුතුය", "එකක් 0 විය යුතුය"], ans: 2 }
+        { q: "3. අන්තර්ජාලය හරහා වෙබ් පිටු ලබා ගැනීමට භාවිතා කරන ප්‍රොටෝකෝලය කුමක්ද?", options: ["FTP", "SMTP", "HTTP / HTTPS", "POP3"], ans: 2 }
     ];
 
     let currentTodos = [
-        { text: "Number Systems PDF සටහන කියවන්න", done: false },
-        { text: "MCQ ප්‍රශ්න පත්‍රය සම්පූර්ණ කරන්න", done: false },
-        { text: "HTML Practical කෝඩ් එක පුහුණු වන්න", done: false }
+        { text: "පන්ති පාඩම් සටහන් පිරික්සන්න", done: false },
+        { text: "MCQ ප්‍රශ්න පත්‍රය සම්පූර්ණ කරන්න", done: false }
     ];
 
-    // 3. Profile Photo Handler
+    // 3. Profile Photo Resolver
     function applyProfilePhoto(photoValue, fallbackName) {
         const imgEl = document.getElementById('dashAvatar');
         const cleanSrc = (photoValue && String(photoValue).trim()) ? String(photoValue).trim() : 'logo.png';
         imgEl.onerror = function () {
-            const letter = encodeURIComponent((fallbackName || 'S').trim().charAt(0).toUpperCase() || 'S');
-            imgEl.onerror = null;
-            imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="%230b1530"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%2342e8ff" font-family="Arial,sans-serif" font-size="48" font-weight="bold">${letter}</text></svg>`;
+            if (imgEl.dataset.triedLogo !== '1') {
+                imgEl.dataset.triedLogo = '1';
+                imgEl.src = 'logo.png';
+            } else {
+                const letter = encodeURIComponent((fallbackName || 'S').trim().charAt(0).toUpperCase() || 'S');
+                imgEl.onerror = null;
+                imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="%230b1530"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%2342e8ff" font-family="Arial,sans-serif" font-size="48" font-weight="bold">${letter}</text></svg>`;
+            }
         };
+        imgEl.dataset.triedLogo = '0';
         imgEl.src = cleanSrc;
     }
 
-    // Initial Render
-    document.getElementById('dashName').innerText = sessionStudent.name || sessionStudent.studentId;
+    // Initial Render (Student Name Preserved)
+    const initName = sessionStudent.name || sessionStudent.studentId;
+    document.getElementById('dashName').innerText = initName;
     document.getElementById('dashGrade').innerText = sessionStudent.grade || 'Student';
     document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
-    applyProfilePhoto(sessionStudent.photo, sessionStudent.name);
+    document.getElementById('welcomeHeading').innerText = `Welcome Back, ${initName}!`;
+    applyProfilePhoto(sessionStudent.photo, initName);
 
     renderModules(defaultModules);
     renderTodos(currentTodos);
-    renderNotes(defaultNotes);
+    renderPapers(defaultPapers);
+    renderTutorials(defaultTutorials);
     renderShortNotes(defaultShortNotes);
     renderVideos(defaultVideos);
     renderAssignments(defaultAssignments);
     loadQuizQuestion();
 
-    // Load saved personal scratchpad
     const savedScratch = localStorage.getItem('ctech_scratch_' + sessionStudent.studentId);
-    if (savedScratch) {
-        document.getElementById('personalScratchpad').value = savedScratch;
+    if (savedScratch) document.getElementById('personalScratchpad').value = savedScratch;
+
+    // Notification Tracking
+    let lastKnownNote = "";
+    let notificationsList = [];
+
+    function pushNotification(msgText, timeLabel = "දැන්") {
+        if (!msgText || msgText === lastKnownNote) return;
+        lastKnownNote = msgText;
+
+        notificationsList.unshift({ text: msgText, time: timeLabel, unread: true });
+        renderNotifications();
+
+        // Update Badge
+        const unreadCount = notificationsList.filter(n => n.unread).length;
+        const badge = document.getElementById('notifBadgeCount');
+        badge.innerText = unreadCount;
+        badge.classList.add('show');
+
+        // Show Popup Toast
+        document.getElementById('toastMessageText').innerText = msgText;
+        const toast = document.getElementById('toastPopup');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 6500);
     }
 
-    // 4. Realtime Firebase Sync
+    function renderNotifications() {
+        const listEl = document.getElementById('notifDropdownList');
+        if (!notificationsList.length) return;
+        listEl.innerHTML = '';
+        notificationsList.forEach(n => {
+            listEl.insertAdjacentHTML('beforeend', `
+                <div class="notif-item ${n.unread ? 'unread' : ''}">
+                    <div>${n.text}</div>
+                    <span class="notif-time">${n.time}</span>
+                </div>`);
+        });
+    }
+
+    function toggleNotifDropdown() {
+        document.getElementById('notifDropdown').classList.toggle('open');
+    }
+
+    function markAllNotifsRead() {
+        notificationsList.forEach(n => n.unread = false);
+        renderNotifications();
+        const badge = document.getElementById('notifBadgeCount');
+        badge.innerText = '0';
+        badge.classList.remove('show');
+    }
+
+    // 4. Realtime Sync from Firebase 'students/{studentId}'
     studentRef.on('value', (snapshot) => {
         const data = snapshot.val();
         if (!data || !data.password || data.status === 'blocked') {
@@ -1576,17 +1825,23 @@
         const marks = data.last_marks || 'N/A';
         const fees = data.fee_status || 'ගෙවා ඇත ✅';
         const dob = data.dob || '-';
-        const note = data.note || 'සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.';
+        const note = data.note || '';
 
+        // Student Name & Details
         document.getElementById('dashName').innerText = fullName;
         document.getElementById('dashGrade').innerText = grade;
-        document.getElementById('welcomeHeading').innerText = `ආයුබෝවන්, ${fullName}!`;
+        document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
+        document.getElementById('welcomeHeading').innerText = `Welcome Back, ${fullName}!`;
         applyProfilePhoto(data.photo, fullName);
 
         document.getElementById('badgeAttendance').innerText = attendance;
         document.getElementById('badgeMarks').innerText = marks;
         document.getElementById('badgeFees').innerText = fees;
-        document.getElementById('teacherNoteText').innerText = note;
+
+        if (note) {
+            document.getElementById('teacherNoteText').innerText = note;
+            pushNotification(note, "ගුරුතුමාගේ පණිවිඩය");
+        }
 
         // Profile Tab
         document.getElementById('profName').innerText = fullName;
@@ -1596,14 +1851,6 @@
         document.getElementById('profMarks').innerText = marks;
         document.getElementById('profAttendance').innerText = attendance;
         document.getElementById('profFees').innerText = fees;
-
-        // Live Class Link from Firebase if available
-        if (data.live_link) {
-            document.getElementById('liveJoinLink').href = data.live_link;
-        }
-        if (data.live_title) {
-            document.getElementById('liveClassTitle').innerText = data.live_title;
-        }
 
         // Modules & Ring
         const mods = Array.isArray(data.modules) && data.modules.length ? data.modules : defaultModules;
@@ -1616,19 +1863,90 @@
         }
     });
 
-    // Also check global classroom resources in Firebase ('classroom_resources')
+    // 5. Global Classroom Resources & Conditional Live Class Sync
     db.ref('classroom_resources').on('value', (snap) => {
         const res = snap.val();
         if (!res) return;
-        if (res.live_link) document.getElementById('liveJoinLink').href = res.live_link;
-        if (res.live_title) document.getElementById('liveClassTitle').innerText = res.live_title;
-        if (res.live_time) document.getElementById('liveCountdown').innerText = res.live_time;
-        if (Array.isArray(res.notes)) renderNotes(res.notes);
+
+        // Show Live Class Banner ONLY if teacher enabled live_active === true
+        const liveBanner = document.getElementById('liveClassBanner');
+        if (res.live_active === true && res.live_link) {
+            liveBanner.classList.add('active');
+            document.getElementById('liveJoinLink').href = res.live_link;
+            if (res.live_title) document.getElementById('liveClassTitle').innerText = res.live_title;
+            if (res.live_time) document.getElementById('liveCountdown').innerText = res.live_time;
+        } else {
+            liveBanner.classList.remove('active');
+        }
+
+        // Teacher Broadcast Notification Message
+        if (res.broadcast_message) {
+            pushNotification(res.broadcast_message, "නව දැනුම්දීමක්");
+        }
+
+        if (Array.isArray(res.papers)) renderPapers(res.papers);
+        if (Array.isArray(res.tutorials)) renderTutorials(res.tutorials);
         if (Array.isArray(res.videos)) renderVideos(res.videos);
         if (Array.isArray(res.assignments)) renderAssignments(res.assignments);
     });
 
-    // Render Functions
+    // Render Downloadable Papers
+    function renderPapers(papers) {
+        const grid = document.getElementById('papersGrid');
+        grid.innerHTML = '';
+        papers.forEach((p) => {
+            grid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag downloadable">${p.tag || 'Exam Paper'}</span>
+                        <h4>${p.title}</h4>
+                        <p style="margin-top:6px;">${p.desc || ''}</p>
+                    </div>
+                    <a href="${p.downloadUrl || p.link || '#'}" download target="_blank" class="card-action-btn green-btn">📥 Download Paper (PDF)</a>
+                </div>`);
+        });
+    }
+
+    // Render View-Only Tutorials (නිබන්ධන - Download නැත, View පමණි)
+    let loadedTutorials = [];
+    function renderTutorials(tutes) {
+        loadedTutorials = tutes;
+        const grid = document.getElementById('tutorialsGrid');
+        grid.innerHTML = '';
+        tutes.forEach((t, index) => {
+            grid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag view-only">${t.unit || 'නිබන්ධනය'} • View Only</span>
+                        <h4>${t.title}</h4>
+                        <p style="margin-top:6px;">${t.desc || ''}</p>
+                    </div>
+                    <button type="button" class="card-action-btn" onclick="openTutorialViewer(${index})">👁️ නිබන්ධනය බලන්න (Read Only)</button>
+                </div>`);
+        });
+    }
+
+    function openTutorialViewer(idx) {
+        const item = loadedTutorials[idx];
+        if (!item) return;
+        document.getElementById('modalTutorialTitle').innerText = item.title;
+        const container = document.getElementById('tutorialViewerContainer');
+
+        if (item.pdfUrl && item.pdfUrl.trim() !== "") {
+            // Embed PDF with toolbar=0 to hide download/print buttons
+            const cleanUrl = item.pdfUrl.includes('#') ? item.pdfUrl : `${item.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`;
+            container.innerHTML = `<iframe src="${cleanUrl}" oncontextmenu="return false;"></iframe>`;
+        } else {
+            container.innerHTML = `<div class="tutorial-text-content">${item.content || 'නිබන්ධන අන්තර්ගතය මෙහි දිස්වේ.'}</div>`;
+        }
+        document.getElementById('tutorialModal').classList.add('open');
+    }
+
+    function closeTutorialModal() {
+        document.getElementById('tutorialViewerContainer').innerHTML = '';
+        document.getElementById('tutorialModal').classList.remove('open');
+    }
+
     function renderModules(mods) {
         const grid = document.getElementById('statusGrid');
         grid.innerHTML = '';
@@ -1636,31 +1954,16 @@
             const done = Number(m.done || 0);
             const total = Math.max(Number(m.total || 1), 1);
             const widthPct = Math.min(100, Math.max(0, Math.round((done / total) * 100)));
+            const ratioLabel = done > 0 ? `${done}/${total}` : `/${total}`;
             grid.insertAdjacentHTML('beforeend', `
                 <div class="status-tile">
                     <div class="status-top">
                         <span class="status-name">${m.name}</span>
-                        <span class="status-ratio">${done}/${total}</span>
+                        <span class="status-ratio">${ratioLabel}</span>
                     </div>
                     <div class="progress-track">
                         <div class="progress-fill" style="width:${widthPct}%;"></div>
                     </div>
-                </div>`);
-        });
-    }
-
-    function renderNotes(notes) {
-        const grid = document.getElementById('notesGrid');
-        grid.innerHTML = '';
-        notes.forEach((n) => {
-            grid.insertAdjacentHTML('beforeend', `
-                <div class="edu-card">
-                    <div>
-                        <span class="edu-tag">${n.unit || 'PDF Note'}</span>
-                        <h4>${n.title}</h4>
-                        <p style="margin-top:6px;">${n.desc || ''}</p>
-                    </div>
-                    <a href="${n.link || '#'}" target="_blank" class="card-action-btn">📥 Download / Open Note</a>
                 </div>`);
         });
     }
@@ -1675,8 +1978,7 @@
             div.innerHTML = `
                 <span class="flashcard-hint">🔄 Tap to Flip</span>
                 <div class="flashcard-q">${c.q}</div>
-                <div class="flashcard-a">${c.a.replace(/\n/g, '<br>')}</div>
-            `;
+                <div class="flashcard-a">${c.a.replace(/\n/g, '<br>')}</div>`;
             grid.appendChild(div);
         });
     }
@@ -1690,7 +1992,7 @@
                     <div>
                         <span class="edu-tag">${v.unit || 'Video'} • ${v.duration || ''}</span>
                         <h4>${v.title}</h4>
-                        <p style="margin-top:6px;">පන්තියේ පටිගත කළ වීඩියෝ පාඩම නැරඹීමට පහත බොත්තම ඔබන්න.</p>
+                        <p style="margin-top:6px;">පටිගත කළ වීඩියෝ පාඩම නැරඹීමට පහත බොත්තම ඔබන්න.</p>
                     </div>
                     <button type="button" class="card-action-btn" onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${v.youtubeId || ''}')">▶️ Watch Lesson</button>
                 </div>`);
@@ -1725,7 +2027,6 @@
         document.getElementById('quizFeedback').innerText = '';
         const optContainer = document.getElementById('quizOptions');
         optContainer.innerHTML = '';
-
         item.options.forEach((opt, i) => {
             const btn = document.createElement('button');
             btn.className = 'quiz-option';
@@ -1740,7 +2041,6 @@
         quizAnswered = true;
         const item = quizBank[currentQuizIdx % quizBank.length];
         const allBtns = document.querySelectorAll('.quiz-option');
-
         if (selectedIdx === item.ans) {
             btnEl.classList.add('correct');
             quizScore += 10;
@@ -1760,7 +2060,6 @@
         loadQuizQuestion();
     }
 
-    // Video Modal Controls
     function openVideoModal(title, ytId) {
         document.getElementById('modalVideoTitle').innerText = title;
         document.getElementById('modalVideoFrame').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
@@ -1772,7 +2071,6 @@
         document.getElementById('videoModal').classList.remove('open');
     }
 
-    // Personal Note Saver
     function savePersonalNote() {
         const val = document.getElementById('personalScratchpad').value;
         localStorage.setItem('ctech_scratch_' + sessionStudent.studentId, val);
@@ -1780,16 +2078,14 @@
         alert('✅ ඔබගේ කෙටි සටහන සාර්ථකව Save විය!');
     }
 
-    // Pomodoro Timer Logic
+    // Pomodoro Timer
     let pomoSeconds = 25 * 60;
     let pomoInterval = null;
-
     function updatePomoDisplay() {
         const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
         const s = String(pomoSeconds % 60).padStart(2, '0');
         document.getElementById('pomodoroDisplay').innerText = `${m}:${s}`;
     }
-
     function togglePomodoro() {
         const btn = document.getElementById('pomodoroStartBtn');
         if (pomoInterval) {
@@ -1806,12 +2102,11 @@
                     clearInterval(pomoInterval);
                     pomoInterval = null;
                     btn.innerText = 'Start';
-                    alert('🎉 විනාඩි 25ක පාඩම් කාලය අවසන්! විනාඩි 5ක විවේකයක් ගන්න.');
+                    alert('🎉 විනාඩි 25ක පාඩම් කාලය අවසන්!');
                 }
             }, 1000);
         }
     }
-
     function resetPomodoro() {
         clearInterval(pomoInterval);
         pomoInterval = null;
@@ -1820,7 +2115,6 @@
         updatePomoDisplay();
     }
 
-    // Overall Progress Calculation
     function calculateOverallPercent(data, mods) {
         if (data.overall_progress !== undefined && !isNaN(Number(data.overall_progress))) {
             return Math.min(100, Math.max(0, Number(data.overall_progress)));
@@ -1838,7 +2132,6 @@
         document.getElementById('overallPctText').innerText = `${cleanPct}%`;
     }
 
-    // To-Do List Logic
     function renderTodos(list) {
         const container = document.getElementById('todoListContainer');
         container.innerHTML = '';
@@ -1854,7 +2147,7 @@
                     <span class="todo-circle"></span>
                     <span class="todo-text">${item.text}</span>
                 </div>
-                <button type="button" class="todo-del-btn" onclick="deleteTodoItem(${idx})" title="Remove">✕</button>`;
+                <button type="button" class="todo-del-btn" onclick="deleteTodoItem(${idx})">✕</button>`;
             container.appendChild(row);
         });
     }
@@ -1882,50 +2175,71 @@
         studentRef.update({ todos: currentTodos }).catch(() => {});
     }
 
-    // Tab Navigation
+    // Tab Navigation (Syncs both Desktop Top Nav & Mobile Bottom Nav)
     function switchDashTab(tabId, btnEl) {
         document.querySelectorAll('.subtab-view').forEach((v) => v.classList.remove('active'));
-        document.querySelectorAll('.nav-pill-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.nav-pill-btn, .mob-nav-item').forEach((b) => b.classList.remove('active'));
         document.getElementById(tabId).classList.add('active');
-        if (btnEl) btnEl.classList.add('active');
+        document.querySelectorAll(`[data-tab="${tabId}"]`).forEach((el) => el.classList.add('active'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function triggerNavTab(tabId) {
-        const targetBtn = document.querySelector(`.nav-pill-btn[data-tab="${tabId}"]`);
-        switchDashTab(tabId, targetBtn);
+        switchDashTab(tabId);
     }
 
-    // Mini Calendar
+    // Dual Calendar Renderer (Left Mini Calendar + Full Calendar Tab)
     let calDate = new Date();
     const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 
-    function renderMiniCalendar() {
+    function renderCalendars() {
         const year = calDate.getFullYear();
         const month = calDate.getMonth();
-        document.getElementById('calMonthLabel').innerText = `${monthNames[month]} ${year}`;
+        const label = `${monthNames[month]} ${year}`;
+        document.getElementById('calMonthLabel').innerText = label;
+        document.getElementById('fullCalMonthLabel').innerText = label;
+
         const firstDayMon = (new Date(year, month, 1).getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const todayObj = new Date();
         const isCurrentMonth = todayObj.getFullYear() === year && todayObj.getMonth() === month;
 
-        const grid = document.getElementById('calDaysGrid');
-        grid.innerHTML = '';
+        const miniGrid = document.getElementById('calDaysGrid');
+        const fullGrid = document.getElementById('fullCalDaysGrid');
+        miniGrid.innerHTML = '';
+        fullGrid.innerHTML = '';
+
         for (let i = 0; i < firstDayMon; i++) {
-            grid.insertAdjacentHTML('beforeend', `<span class="cal-day muted">·</span>`);
+            miniGrid.insertAdjacentHTML('beforeend', `<span class="cal-day muted">·</span>`);
+            fullGrid.insertAdjacentHTML('beforeend', `<div class="full-cal-cell muted"></div>`);
         }
+
         for (let d = 1; d <= daysInMonth; d++) {
-            const cls = (isCurrentMonth && todayObj.getDate() === d) ? 'cal-day today' : 'cal-day';
-            grid.insertAdjacentHTML('beforeend', `<span class="${cls}">${d}</span>`);
+            const isToday = isCurrentMonth && todayObj.getDate() === d;
+            const dayOfWeek = new Date(year, month, d).getDay(); // 6=Sat, 0=Sun
+
+            // Mini Calendar
+            miniGrid.insertAdjacentHTML('beforeend', `<span class="${isToday ? 'cal-day today' : 'cal-day'}">${d}</span>`);
+
+            // Full Calendar with Class Day Indicators
+            let eventTag = '';
+            if (dayOfWeek === 6) eventTag = `<span class="cell-event">ICT Class (Sat)</span>`;
+            if (dayOfWeek === 0) eventTag = `<span class="cell-event">ICT Class (Sun)</span>`;
+
+            fullGrid.insertAdjacentHTML('beforeend', `
+                <div class="full-cal-cell ${isToday ? 'today' : ''}">
+                    <span class="cell-num">${d}</span>
+                    ${eventTag}
+                </div>`);
         }
     }
 
     function changeCalMonth(delta) {
         calDate.setMonth(calDate.getMonth() + delta);
-        renderMiniCalendar();
+        renderCalendars();
     }
-    renderMiniCalendar();
+    renderCalendars();
 
-    // Logout
     function logoutStudent() {
         sessionStorage.removeItem('ctech_logged_student');
         window.location.href = 'index.html';
