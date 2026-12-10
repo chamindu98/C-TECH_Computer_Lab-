@@ -12,12 +12,12 @@
         :root {
             --bg: #050816;
             --bg-2: #080d1f;
-            --shell: rgba(9, 16, 36, 0.95);
-            --panel: rgba(13, 24, 52, 0.88);
-            --card: rgba(7, 13, 30, 0.92);
+            --shell: rgba(9, 16, 36, 0.96);
+            --panel: rgba(13, 24, 52, 0.9);
+            --card: rgba(7, 13, 30, 0.94);
             --card-hover: rgba(16, 30, 65, 0.98);
-            --line: rgba(66, 232, 255, 0.22);
-            --line-soft: rgba(255, 255, 255, 0.08);
+            --line: rgba(66, 232, 255, 0.24);
+            --line-soft: rgba(255, 255, 255, 0.09);
             --cyan: #42e8ff;
             --blue: #4b7bff;
             --violet: #9b5cff;
@@ -50,27 +50,13 @@
             padding: 16px;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.22;
-            background-image:
-                linear-gradient(rgba(66, 232, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(66, 232, 255, 0.05) 1px, transparent 1px);
-            background-size: 46px 46px;
-        }
-
         .portal-frame {
             max-width: 1380px;
             margin: 0 auto;
             border-radius: var(--radius-xl);
             border: 1px solid rgba(66, 232, 255, 0.25);
             background: var(--shell);
-            backdrop-filter: blur(22px);
-            box-shadow: 0 28px 85px rgba(0, 0, 0, 0.6), 0 0 60px rgba(66, 232, 255, 0.08);
+            box-shadow: 0 28px 85px rgba(0, 0, 0, 0.65);
             overflow: hidden;
         }
 
@@ -83,7 +69,7 @@
             gap: 10px;
             padding: 14px 22px;
             border-bottom: 1px solid var(--line);
-            background: rgba(5, 10, 24, 0.88);
+            background: rgba(5, 10, 24, 0.9);
         }
 
         .brand-pill {
@@ -97,7 +83,6 @@
             font-weight: 800;
             font-size: 0.88rem;
             text-decoration: none;
-            box-shadow: 0 6px 20px rgba(155, 92, 255, 0.35);
         }
 
         .nav-pills {
@@ -108,35 +93,26 @@
         }
 
         .nav-pill-btn {
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 999px;
             border: 1px solid var(--line-soft);
             background: rgba(15, 27, 58, 0.75);
             color: var(--muted);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: 0.2s ease;
         }
 
-        .nav-pill-btn:hover {
-            color: #fff;
-            border-color: rgba(66, 232, 255, 0.45);
-        }
-
+        .nav-pill-btn:hover { color: #fff; border-color: rgba(66, 232, 255, 0.45); }
         .nav-pill-btn.active {
             background: linear-gradient(135deg, var(--cyan), #7af2ff);
             color: #03101a;
             border-color: transparent;
-            box-shadow: 0 0 18px rgba(66, 232, 255, 0.35);
         }
 
-        .top-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .top-actions { display: flex; align-items: center; gap: 8px; }
 
         .action-link, .logout-btn, .notif-toggle-btn {
             padding: 8px 13px;
@@ -146,7 +122,6 @@
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
-            transition: 0.2s ease;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -156,7 +131,6 @@
             background: rgba(66, 232, 255, 0.12);
             color: var(--cyan);
             border: 1px solid rgba(66, 232, 255, 0.35);
-            position: relative;
         }
 
         .notif-count-pill {
@@ -168,10 +142,7 @@
             border-radius: 999px;
             display: none;
         }
-
-        .notif-count-pill.show {
-            display: inline-block;
-        }
+        .notif-count-pill.show { display: inline-block; }
 
         .action-link {
             background: rgba(255, 255, 255, 0.06);
@@ -180,17 +151,13 @@
         }
 
         .logout-btn {
-            background: rgba(255, 71, 87, 0.15);
+            background: rgba(255, 71, 87, 0.16);
             color: #ff7b98;
             border: 1px solid rgba(255, 71, 87, 0.4);
         }
+        .logout-btn:hover { background: #ff4757; color: #fff; }
 
-        .logout-btn:hover {
-            background: #ff4757;
-            color: #fff;
-        }
-
-        /* Inside-Layout Notification Bar & Box */
+        /* Inside Notification Bar & Box */
         .inside-notif-strip {
             display: none;
             align-items: center;
@@ -201,10 +168,7 @@
             background: linear-gradient(90deg, rgba(66, 232, 255, 0.14), rgba(155, 92, 255, 0.16));
             border: 1px solid rgba(66, 232, 255, 0.4);
         }
-
-        .inside-notif-strip.show {
-            display: flex;
-        }
+        .inside-notif-strip.show { display: flex; }
 
         .inside-notif-box {
             display: none;
@@ -213,10 +177,7 @@
             border-radius: var(--radius-md);
             padding: 14px;
         }
-
-        .inside-notif-box.open {
-            display: block;
-        }
+        .inside-notif-box.open { display: block; }
 
         .notif-item-row {
             padding: 9px 12px;
@@ -228,76 +189,155 @@
             line-height: 1.5;
         }
 
-        .notif-item-row:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Workspace Layout */
+        /* Workspace Grid */
         .workspace-grid {
             display: grid;
-            grid-template-columns: 270px minmax(0, 1fr);
-            min-height: 720px;
+            grid-template-columns: 295px minmax(0, 1fr);
+            min-height: 760px;
         }
 
         /* Left Sidebar */
         .left-rail {
-            padding: 20px 16px;
+            padding: 18px 15px;
             border-right: 1px solid var(--line);
-            background: rgba(4, 9, 22, 0.6);
+            background: rgba(4, 9, 22, 0.65);
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .mini-profile-card {
             background: var(--card);
             border: 1px solid var(--line-soft);
             border-radius: var(--radius-md);
-            padding: 14px;
+            padding: 13px;
+            text-align: center;
+        }
+        .mini-profile-card .name { font-size: 0.96rem; font-weight: 800; color: #fff; }
+        .mini-profile-card .meta { font-size: 0.76rem; color: var(--cyan); font-weight: 700; margin-top: 2px; }
+        .mini-profile-card .id-badge {
+            display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px;
+            background: rgba(255,255,255,0.06); font-size: 0.7rem; color: var(--muted); font-family: monospace;
+        }
+
+        /* Analog Clock Card (කටු කැරකෙන ඔරලෝසුව) */
+        .analog-clock-card {
+            background: linear-gradient(145deg, rgba(13, 25, 56, 0.95), rgba(8, 15, 36, 0.98));
+            border: 1px solid rgba(66, 232, 255, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
         }
 
-        .mini-profile-card .name {
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .mini-profile-card .meta {
+        .clock-title {
             font-size: 0.76rem;
+            font-weight: 800;
             color: var(--cyan);
-            font-weight: 700;
-            margin-top: 3px;
+            margin-bottom: 10px;
         }
 
-        .mini-profile-card .id-badge {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 2px 9px;
+        .clock-face {
+            position: relative;
+            width: 152px;
+            height: 152px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, rgba(16, 32, 70, 0.95) 62%, rgba(6, 12, 28, 1) 100%);
+            border: 3px solid var(--cyan);
+            box-shadow:
+                0 0 24px rgba(66, 232, 255, 0.22),
+                inset 0 0 18px rgba(0, 0, 0, 0.75);
+        }
+
+        .clock-num {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            margin-top: -12px;
+            line-height: 24px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #e2e8f0;
+        }
+
+        .hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: 50% 100%;
             border-radius: 999px;
-            background: rgba(255,255,255,0.06);
-            font-size: 0.7rem;
-            color: var(--muted);
+        }
+
+        .hour-hand {
+            width: 4.5px;
+            height: 38px;
+            margin-left: -2.25px;
+            background: #ffffff;
+            z-index: 3;
+        }
+
+        .minute-hand {
+            width: 3px;
+            height: 54px;
+            margin-left: -1.5px;
+            background: var(--cyan);
+            z-index: 4;
+        }
+
+        .second-hand {
+            width: 1.8px;
+            height: 62px;
+            margin-left: -0.9px;
+            background: var(--red);
+            z-index: 5;
+        }
+
+        .clock-center-pin {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            margin-left: -5px;
+            margin-top: -5px;
+            border-radius: 50%;
+            background: var(--cyan);
+            border: 2px solid #050816;
+            z-index: 6;
+        }
+
+        .digital-clock-readout {
+            margin-top: 11px;
             font-family: monospace;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .digital-date-readout {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 2px;
         }
 
         /* Study Timer Card */
         .study-timer-card {
-            background: linear-gradient(145deg, rgba(15, 29, 64, 0.92), rgba(24, 14, 52, 0.88));
-            border: 1px solid rgba(155, 92, 255, 0.4);
+            background: linear-gradient(145deg, rgba(15, 29, 64, 0.94), rgba(24, 14, 52, 0.9));
+            border: 1px solid rgba(155, 92, 255, 0.45);
             border-radius: var(--radius-lg);
-            padding: 14px;
+            padding: 15px 12px;
             text-align: center;
         }
 
-        .timer-label {
-            font-size: 0.74rem;
-            color: var(--cyan);
-            font-weight: 800;
-        }
-
+        .timer-label { font-size: 0.78rem; color: var(--cyan); font-weight: 800; }
         .timer-display {
-            font-size: 1.95rem;
+            font-size: 2rem;
             font-weight: 900;
             font-family: monospace;
             color: #fff;
@@ -307,23 +347,22 @@
         .timer-presets {
             display: flex;
             justify-content: center;
-            gap: 5px;
-            margin-bottom: 8px;
+            gap: 6px;
+            margin-bottom: 10px;
         }
 
         .preset-chip {
-            padding: 2px 8px;
-            border-radius: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
             border: 1px solid var(--line-soft);
-            background: rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.06);
             color: var(--muted);
-            font-size: 0.68rem;
-            font-weight: 700;
+            font-size: 0.72rem;
+            font-weight: 800;
             cursor: pointer;
         }
-
         .preset-chip.active {
-            background: rgba(66, 232, 255, 0.2);
+            background: rgba(66, 232, 255, 0.22);
             color: var(--cyan);
             border-color: var(--cyan);
         }
@@ -331,21 +370,20 @@
         .timer-controls {
             display: flex;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .timer-btn {
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 8px 16px;
+            border-radius: 10px;
             border: none;
             font-family: inherit;
-            font-size: 0.76rem;
+            font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
         }
-
         .timer-btn.start { background: var(--green); color: #03101a; }
-        .timer-btn.reset { background: rgba(255,255,255,0.12); color: #fff; }
+        .timer-btn.reset { background: rgba(255,255,255,0.14); color: #fff; }
 
         /* Mini Calendar */
         .mini-cal-card {
@@ -359,71 +397,52 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
             font-size: 0.78rem;
             font-weight: 800;
             color: #fff;
         }
 
         .cal-nav-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             border: 1px solid var(--line-soft);
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.08);
             color: var(--cyan);
             cursor: pointer;
-            font-weight: 800;
+            font-weight: 900;
+            font-size: 0.9rem;
         }
 
         .cal-weekdays, .cal-days {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 3px;
+            gap: 4px;
             text-align: center;
         }
 
         .cal-weekdays span {
-            font-size: 0.66rem;
-            color: var(--muted);
-            font-weight: 700;
-            padding-bottom: 3px;
+            font-size: 0.68rem;
+            color: var(--cyan);
+            font-weight: 800;
+            padding-bottom: 4px;
         }
 
         .cal-day {
-            font-size: 0.72rem;
-            padding: 5px 0;
-            border-radius: 6px;
-            color: #cbd5e1;
-            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 6px 0;
+            border-radius: 7px;
+            color: #e2e8f0;
+            font-weight: 700;
+            background: rgba(255,255,255,0.02);
         }
-
-        .cal-day.muted { opacity: 0.25; }
+        .cal-day.muted { opacity: 0.2; background: none; }
         .cal-day.today {
             background: linear-gradient(135deg, var(--cyan), var(--blue));
             color: #03101a;
             font-weight: 900;
         }
-
-        /* Next Up */
-        .next-up-section h4 {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .next-up-list { display: flex; flex-direction: column; gap: 8px; }
-        .next-up-item {
-            padding: 10px 12px;
-            border-radius: var(--radius-md);
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-        }
-        .next-up-title { font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
-        .next-up-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
         /* Main Canvas */
         .main-canvas {
@@ -433,7 +452,7 @@
             gap: 18px;
         }
 
-        /* Hero Welcome + Large Profile Pic Side by Side */
+        /* Hero Welcome + Large Profile Photo */
         .hero-welcome-card {
             display: flex;
             align-items: center;
@@ -442,16 +461,11 @@
             gap: 18px;
             padding: 20px 22px;
             border-radius: var(--radius-lg);
-            background: linear-gradient(135deg, rgba(16, 31, 67, 0.9), rgba(22, 15, 52, 0.85));
+            background: linear-gradient(135deg, rgba(16, 31, 67, 0.92), rgba(22, 15, 52, 0.88));
             border: 1px solid var(--line);
         }
 
-        .hero-left-group {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+        .hero-left-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
         .hero-avatar-ring {
             position: relative;
@@ -460,72 +474,28 @@
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, var(--cyan), var(--violet), var(--orange));
-            box-shadow: 0 0 30px rgba(66, 232, 255, 0.32);
             flex-shrink: 0;
         }
-
         .hero-avatar-ring img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #0b1329;
-            display: block;
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b1329; display: block;
         }
 
-        .hero-online-dot {
-            position: absolute;
-            bottom: 4px;
-            right: 4px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--green);
-            border: 3px solid #0b1633;
+        .hero-welcome-text h1 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); font-weight: 900; color: #fff; }
+        .grade-pill-tag {
+            display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
+            background: rgba(66, 232, 255, 0.14); border: 1px solid rgba(66, 232, 255, 0.35);
+            color: var(--cyan); font-size: 0.78rem; font-weight: 800;
         }
+        .hero-welcome-text p { color: var(--muted); font-size: 0.82rem; margin-top: 6px; }
 
-        .hero-welcome-text h1 {
-            font-size: clamp(1.25rem, 2.4vw, 1.85rem);
-            font-weight: 900;
-            color: #fff;
-            line-height: 1.25;
-        }
-
-        .hero-welcome-text .grade-pill-tag {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 3px 12px;
-            border-radius: 999px;
-            background: rgba(66, 232, 255, 0.14);
-            border: 1px solid rgba(66, 232, 255, 0.35);
-            color: var(--cyan);
-            font-size: 0.78rem;
-            font-weight: 800;
-        }
-
-        .hero-welcome-text p {
-            color: var(--muted);
-            font-size: 0.82rem;
-            margin-top: 6px;
-        }
-
-        .quick-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .quick-badges { display: flex; flex-wrap: wrap; gap: 8px; }
         .q-badge {
-            padding: 8px 13px;
-            border-radius: 12px;
-            background: rgba(4, 9, 22, 0.8);
-            border: 1px solid var(--line-soft);
-            font-size: 0.78rem;
-            font-weight: 700;
+            padding: 8px 13px; border-radius: 12px; background: rgba(4, 9, 22, 0.8);
+            border: 1px solid var(--line-soft); font-size: 0.78rem; font-weight: 700;
         }
         .q-badge strong { color: var(--cyan); }
 
-        /* Conditional Live Class Banner */
+        /* Live Class Banner */
         .live-class-banner {
             display: none;
             align-items: center;
@@ -537,47 +507,15 @@
             background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(155, 92, 255, 0.22), rgba(13, 24, 52, 0.95));
             border: 1px solid rgba(255, 78, 205, 0.5);
         }
-
         .live-class-banner.active { display: flex; }
 
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(255, 71, 87, 0.25);
-            color: #ff7b98;
-            font-size: 0.72rem;
-            font-weight: 800;
-            margin-bottom: 5px;
-        }
-
-        .pulse-dot {
-            width: 8px; height: 8px; border-radius: 50%; background: #ff4757;
-            animation: pulseAnim 1.4s infinite;
-        }
-
-        @keyframes pulseAnim {
-            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(255, 71, 87, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
-        }
-
         .join-live-btn {
-            padding: 10px 20px;
-            border-radius: 999px;
-            border: none;
-            background: linear-gradient(135deg, #ff4757, #ff4ecd);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.84rem;
-            font-weight: 800;
-            text-decoration: none;
-            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            padding: 10px 20px; border-radius: 999px; border: none;
+            background: linear-gradient(135deg, #ff4757, #ff4ecd); color: #fff;
+            font-family: inherit; font-size: 0.84rem; font-weight: 800; text-decoration: none;
         }
 
-        /* Quick Shortcuts Grid */
+        /* Quick Tools Grid */
         .quick-tools-grid {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -585,104 +523,45 @@
         }
 
         .tool-shortcut-card {
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 13px 10px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s ease;
+            background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
+            padding: 13px 10px; text-align: center; cursor: pointer; transition: 0.2s ease;
         }
-
-        .tool-shortcut-card:hover {
-            background: var(--card-hover);
-            border-color: var(--cyan);
-            transform: translateY(-2px);
-        }
-
+        .tool-shortcut-card:hover { background: var(--card-hover); border-color: var(--cyan); transform: translateY(-2px); }
         .tool-icon { font-size: 1.45rem; margin-bottom: 4px; display: block; }
         .tool-title { font-size: 0.8rem; font-weight: 800; color: #fff; }
         .tool-desc { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 
         /* Panel Section */
         .panel-section {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 18px;
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px;
         }
 
         .section-heading {
-            font-size: 1rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
+            font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 14px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
         }
 
         /* Status Bars */
         .status-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
         }
-
         .status-tile {
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
+            background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 12px 14px;
         }
-
-        .status-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 8px;
-            font-size: 0.78rem;
-        }
-
-        .status-name { font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .status-top { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 0.78rem; }
+        .status-name { font-weight: 700; color: #e2e8f0; }
         .status-ratio { font-family: monospace; font-size: 0.75rem; color: var(--green); font-weight: 700; }
-
-        .progress-track {
-            width: 100%; height: 10px; border-radius: 999px;
-            background: rgba(85, 242, 164, 0.12); overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, #34d399, var(--green));
-            transition: width 0.5s ease;
-        }
+        .progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(85, 242, 164, 0.12); overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, var(--green)); }
 
         /* Bottom Grid */
-        .bottom-split {
-            display: grid;
-            grid-template-columns: 1.45fr 0.85fr;
-            gap: 18px;
-        }
-
-        .todo-box-inner {
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-lg);
-            padding: 15px;
-        }
-
+        .bottom-split { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 18px; }
+        .todo-box-inner { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 15px; }
         .todo-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-
         .todo-row {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 8px 12px; border-radius: 10px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
-            cursor: pointer;
+            padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer;
         }
-
         .todo-left { display: flex; align-items: center; gap: 10px; }
         .todo-circle { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--cyan); flex-shrink: 0; }
         .todo-row.done .todo-circle { background: var(--green); border-color: var(--green); }
@@ -692,222 +571,91 @@
 
         .todo-add-bar { display: flex; gap: 8px; }
         .todo-input, .smart-input, .smart-select {
-            padding: 8px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--line);
-            background: rgba(4, 9, 22, 0.92);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.82rem;
-            outline: none;
+            padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+            background: rgba(4, 9, 22, 0.92); color: #fff; font-family: inherit; font-size: 0.83rem; outline: none;
         }
         .todo-input { flex: 1; }
 
         .add-pill-btn {
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: none;
-            background: linear-gradient(135deg, var(--violet), var(--blue));
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
+            padding: 9px 16px; border-radius: 10px; border: none;
+            background: linear-gradient(135deg, var(--violet), var(--blue)); color: #fff;
+            font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
         }
 
-        /* Ring Card */
         .ring-card {
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-lg);
+            padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
         }
-
-        .ring-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 14px; }
-
         .donut-ring {
-            --pct: 65%;
-            width: 140px; height: 140px; border-radius: 50%;
+            --pct: 65%; width: 140px; height: 140px; border-radius: 50%;
             background: conic-gradient(var(--green) var(--pct), rgba(85, 242, 164, 0.14) 0);
-            display: flex; align-items: center; justify-content: center; position: relative;
+            display: flex; align-items: center; justify-content: center; position: relative; margin-top: 10px;
         }
-
-        .donut-ring::before {
-            content: ""; width: 100px; height: 100px; border-radius: 50%; background: #070d1e;
-        }
-
+        .donut-ring::before { content: ""; width: 100px; height: 100px; border-radius: 50%; background: #070d1e; }
         .donut-value { position: absolute; font-size: 1.5rem; font-weight: 900; color: var(--green); }
         .ring-caption { margin-top: 12px; font-size: 0.76rem; color: var(--muted); }
 
-        /* Subtabs */
         .subtab-view { display: none; }
         .subtab-view.active { display: flex; flex-direction: column; gap: 18px; }
 
-        /* Grade Filter Bar */
-        .grade-filter-bar {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .grade-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
         .grade-chip-btn {
-            padding: 6px 13px;
-            border-radius: 999px;
-            border: 1px solid var(--line-soft);
-            background: var(--card);
-            color: var(--muted);
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 700;
-            cursor: pointer;
+            padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line-soft);
+            background: var(--card); color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
         }
+        .grade-chip-btn.active { background: var(--cyan); color: #03101a; border-color: var(--cyan); }
 
-        .grade-chip-btn.active {
-            background: var(--cyan);
-            color: #03101a;
-            border-color: var(--cyan);
-        }
-
-        /* Cards Grid */
-        .cards-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-            gap: 14px;
-        }
-
+        .cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
         .edu-card {
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
+            background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
+            padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
         }
-
         .edu-tag {
-            display: inline-block;
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            background: rgba(66, 232, 255, 0.14);
-            color: var(--cyan);
-            margin-bottom: 6px;
-            margin-right: 4px;
+            display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
+            background: rgba(66, 232, 255, 0.14); color: var(--cyan); margin-bottom: 6px; margin-right: 4px;
         }
-
         .edu-tag.view-only { background: rgba(155, 92, 255, 0.18); color: #d8b4fe; }
         .edu-tag.downloadable { background: rgba(85, 242, 164, 0.16); color: var(--green); }
 
-        .edu-card h4 { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.4; }
-        .edu-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
-
         .card-action-btn {
-            padding: 9px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--line);
-            background: rgba(66, 232, 255, 0.1);
-            color: var(--cyan);
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
+            padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
+            background: rgba(66, 232, 255, 0.1); color: var(--cyan); font-family: inherit;
+            font-size: 0.78rem; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: inline-block;
         }
-
         .card-action-btn:hover { background: var(--cyan); color: #03101a; }
-        .card-action-btn.green-btn {
-            border-color: rgba(85, 242, 164, 0.4);
-            background: rgba(85, 242, 164, 0.12);
-            color: var(--green);
-        }
+        .card-action-btn.green-btn { border-color: rgba(85, 242, 164, 0.4); background: rgba(85, 242, 164, 0.12); color: var(--green); }
         .card-action-btn.green-btn:hover { background: var(--green); color: #03101a; }
 
-        /* Short Note Flashcards */
         .flashcard {
             background: linear-gradient(145deg, rgba(16, 30, 68, 0.95), rgba(10, 18, 42, 0.95));
-            border: 1px solid rgba(155, 92, 255, 0.35);
-            border-radius: var(--radius-md);
-            padding: 18px;
-            cursor: pointer;
-            min-height: 135px;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-            position: relative;
+            border: 1px solid rgba(155, 92, 255, 0.35); border-radius: var(--radius-md);
+            padding: 18px; cursor: pointer; min-height: 130px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; position: relative;
         }
-
         .flashcard-hint { position: absolute; top: 10px; right: 12px; font-size: 0.66rem; color: var(--muted); }
         .flashcard-q { font-size: 0.92rem; font-weight: 800; color: var(--cyan); }
         .flashcard-a { font-size: 0.83rem; color: #f1f5f9; line-height: 1.6; display: none; }
         .flashcard.flipped .flashcard-q { display: none; }
         .flashcard.flipped .flashcard-a { display: block; }
 
-        /* Full Calendar Grid */
-        .full-cal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .full-cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 6px;
-        }
-
+        /* Full Calendar */
+        .full-cal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .full-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
         .full-cal-dayname {
-            text-align: center;
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: var(--cyan);
-            padding: 7px 0;
-            background: rgba(66, 232, 255, 0.08);
-            border-radius: 8px;
+            text-align: center; font-size: 0.74rem; font-weight: 800; color: var(--cyan);
+            padding: 7px 0; background: rgba(66, 232, 255, 0.08); border-radius: 8px;
         }
-
         .full-cal-cell {
-            min-height: 70px;
-            background: var(--card);
-            border: 1px solid var(--line-soft);
-            border-radius: 10px;
-            padding: 7px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            min-height: 70px; background: var(--card); border: 1px solid var(--line-soft);
+            border-radius: 10px; padding: 7px; display: flex; flex-direction: column; justify-content: space-between;
         }
-
-        .full-cal-cell.today {
-            border-color: var(--cyan);
-            background: rgba(66, 232, 255, 0.14);
-        }
-
+        .full-cal-cell.today { border-color: var(--cyan); background: rgba(66, 232, 255, 0.14); }
         .full-cal-cell.muted { opacity: 0.25; }
-        .cell-num { font-size: 0.8rem; font-weight: 800; color: #fff; }
-        .cell-event {
-            font-size: 0.65rem;
-            padding: 2px 5px;
-            border-radius: 4px;
-            background: rgba(155, 92, 255, 0.25);
-            color: #e9d5ff;
-            margin-top: 3px;
-        }
+        .cell-num { font-size: 0.82rem; font-weight: 800; color: #fff; }
+        .cell-event { font-size: 0.65rem; padding: 2px 5px; border-radius: 4px; background: rgba(155, 92, 255, 0.25); color: #e9d5ff; margin-top: 3px; }
 
-        /* Personal Study Time Table Builder */
-        .study-builder-form {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
+        /* Study Time Table Builder */
+        .study-builder-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
         .timetable-wrap { overflow-x: auto; }
         .smart-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
         .smart-table th, .smart-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line-soft); }
@@ -915,43 +663,24 @@
 
         /* Modals */
         .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(2, 5, 14, 0.88);
-            backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
-            z-index: 999; padding: 16px;
+            position: fixed; inset: 0; background: rgba(2, 5, 14, 0.88); backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
         }
         .modal-backdrop.open { display: flex; }
-
-        .modal-box {
-            width: 100%; max-width: 820px; background: #09122b;
-            border: 1px solid var(--cyan); border-radius: var(--radius-lg); padding: 18px;
-        }
-
+        .modal-box { width: 100%; max-width: 820px; background: #09122b; border: 1px solid var(--cyan); border-radius: var(--radius-lg); padding: 18px; }
         .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
-        .close-modal-btn {
-            background: rgba(255,71,87,0.2); color: #ff7b98; border: none;
-            padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 800;
-        }
-
-        .video-frame-box {
-            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-            border-radius: 12px; background: #000;
-        }
+        .close-modal-btn { background: rgba(255,71,87,0.2); color: #ff7b98; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 800; }
+        .video-frame-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
         .video-frame-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-        .tutorial-viewer-box {
-            width: 100%; height: 68vh; border-radius: 12px; overflow: hidden;
-            background: #0d1630; border: 1px solid var(--line-soft); user-select: none;
-        }
+        .tutorial-viewer-box { width: 100%; height: 68vh; border-radius: 12px; overflow: hidden; background: #0d1630; border: 1px solid var(--line-soft); }
         .tutorial-viewer-box iframe { width: 100%; height: 100%; border: 0; }
-        .tutorial-text-content { padding: 20px; height: 100%; overflow-y: auto; line-height: 1.8; user-select: none; }
+        .tutorial-text-content { padding: 20px; height: 100%; overflow-y: auto; line-height: 1.8; }
 
-        /* Profile Grid */
         .info-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
         .detail-box { padding: 14px; border-radius: var(--radius-md); background: var(--card); border: 1px solid var(--line-soft); }
         .detail-box .lbl { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
         .detail-box .val { font-size: 0.95rem; font-weight: 800; color: #fff; }
 
-        /* Quiz */
         .quiz-option {
             display: block; width: 100%; text-align: left; padding: 10px 14px; margin-top: 8px;
             border-radius: 10px; border: 1px solid var(--line-soft); background: rgba(255,255,255,0.04);
@@ -964,8 +693,7 @@
         .mobile-bottom-nav {
             display: none; position: fixed; bottom: 0; left: 0; right: 0;
             background: rgba(6, 12, 28, 0.97); backdrop-filter: blur(18px);
-            border-top: 1px solid var(--line); padding: 7px 4px; z-index: 900;
-            justify-content: space-around;
+            border-top: 1px solid var(--line); padding: 7px 4px; z-index: 900; justify-content: space-around;
         }
         .mob-nav-item {
             background: none; border: none; color: var(--muted); font-family: inherit;
@@ -1005,7 +733,6 @@
 <body>
 
 <div class="portal-frame">
-    <!-- Top Header Bar -->
     <header class="topbar">
         <a href="index.html" class="brand-pill">⚡ C-TECH • SMART ICT</a>
 
@@ -1031,9 +758,22 @@
         <!-- Left Sidebar -->
         <aside class="left-rail">
             <div class="mini-profile-card">
-                <div class="name" id="dashName">Loading...</div>
-                <div class="meta" id="dashGrade">Grade --</div>
+                <div class="name" id="dashName">Student</div>
+                <div class="meta" id="dashGrade">Grade 10</div>
                 <div class="id-badge" id="dashStudentId">ID: --</div>
+            </div>
+
+            <!-- Live Analog Clock (කටු කැරකෙන ඔරලෝසුව) -->
+            <div class="analog-clock-card">
+                <div class="clock-title">🕰️ Live Clock</div>
+                <div class="clock-face" id="analogClockFace">
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand minute-hand" id="minuteHand"></div>
+                    <div class="hand second-hand" id="secondHand"></div>
+                    <div class="clock-center-pin"></div>
+                </div>
+                <div class="digital-clock-readout" id="digitalClockText">--:--:--</div>
+                <div class="digital-date-readout" id="digitalDateText"></div>
             </div>
 
             <!-- Working Smart Study Timer -->
@@ -1051,7 +791,7 @@
                 </div>
             </div>
 
-            <!-- Mini Calendar -->
+            <!-- Working Mini Calendar -->
             <div class="mini-cal-card">
                 <div class="cal-header">
                     <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
@@ -1063,42 +803,23 @@
                 </div>
                 <div class="cal-days" id="calDaysGrid"></div>
             </div>
-
-            <!-- Next Up -->
-            <div class="next-up-section">
-                <h4>
-                    <span>Next Up</span>
-                    <span style="font-size:0.7rem;color:var(--cyan);">UPCOMING</span>
-                </h4>
-                <div class="next-up-list" id="nextUpList">
-                    <div class="next-up-item">
-                        <div class="next-up-title">ICT Practical Session</div>
-                        <div class="next-up-sub">Lab Practical • C-TECH Welipenna</div>
-                    </div>
-                    <div class="next-up-item">
-                        <div class="next-up-title">Unit Revision & MCQ</div>
-                        <div class="next-up-sub">Past Paper Discussion</div>
-                    </div>
-                </div>
-            </div>
         </aside>
 
         <!-- Right Main Workspace -->
         <main class="main-canvas">
 
-            <!-- Inside-Layout New Notification Strip -->
+            <!-- Inside-Layout Notification Strip & Drawer -->
             <div class="inside-notif-strip" id="insideNotifStrip">
                 <div>
-                    <strong style="color:var(--cyan);font-size:0.82rem;">🔔 නව පණිවිඩයක් (New Notification):</strong>
+                    <strong style="color:var(--cyan);font-size:0.82rem;">🔔 නව පණිවිඩයක්:</strong>
                     <span id="insideNotifLatestText" style="font-size:0.82rem;color:#fff;margin-left:6px;"></span>
                 </div>
                 <button type="button" class="card-action-btn" onclick="toggleInsideNotifs()">බලන්න</button>
             </div>
 
-            <!-- Inside-Layout Notifications List Box -->
             <div class="inside-notif-box" id="insideNotifBox">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <strong style="color:var(--cyan);font-size:0.9rem;">📢 පණිවිඩ ලැයිස්තුව (Notifications)</strong>
+                    <strong style="color:var(--cyan);font-size:0.9rem;">📢 පණිවිඩ ලැයිස්තුව</strong>
                     <button type="button" class="close-modal-btn" onclick="toggleInsideNotifs()">✕ Close</button>
                 </div>
                 <div id="insideNotifList">
@@ -1106,12 +827,11 @@
                 </div>
             </div>
 
-            <!-- CONDITIONAL LIVE CLASS BANNER (Shown ONLY when Teacher sets live_active === true) -->
+            <!-- Conditional Live Class Banner -->
             <div class="live-class-banner" id="liveClassBanner">
                 <div>
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE ONLINE CLASSROOM</div>
-                    <h2 id="liveClassTitle" style="font-size:1.12rem;font-weight:800;color:#fff;">ICT Live Session</h2>
-                    <p style="font-size:0.8rem;color:var(--muted);margin-top:2px;">ගුරුතුමා විසින් සජීවී පන්තිය ආරම්භ කර ඇත.</p>
+                    <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,71,87,0.25);color:#ff7b98;font-size:0.72rem;font-weight:800;margin-bottom:4px;">● LIVE CLASS</span>
+                    <h2 id="liveClassTitle" style="font-size:1.1rem;font-weight:800;color:#fff;">ICT Live Session</h2>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                     <span id="liveCountdown" style="padding:7px 12px;border-radius:10px;background:rgba(4,9,22,0.85);color:var(--cyan);font-size:0.8rem;font-weight:700;">LIVE NOW</span>
@@ -1119,19 +839,17 @@
                 </div>
             </div>
 
-            <!-- TAB 1: OVERVIEW / DASHBOARD -->
+            <!-- TAB 1: OVERVIEW -->
             <section id="overviewTab" class="subtab-view active">
-                <!-- Hero Welcome Card with Large Profile Photo + Welcome Back Name Side by Side -->
                 <div class="hero-welcome-card">
                     <div class="hero-left-group">
                         <div class="hero-avatar-ring">
                             <img id="heroAvatar" src="logo.png" alt="Student Profile Photo">
-                            <span class="hero-online-dot" title="Online"></span>
                         </div>
                         <div class="hero-welcome-text">
                             <h1 id="welcomeHeading">Welcome Back!</h1>
-                            <span class="grade-pill-tag" id="heroGradeTag">ශ්‍රේණිය: --</span>
-                            <p>ඔබගේ පාඩම් ප්‍රගතිය, ශ්‍රේණියට අදාළ පේපර් සහ නිබන්ධන මෙතැනින් බලන්න.</p>
+                            <span class="grade-pill-tag" id="heroGradeTag">ශ්‍රේණිය: Grade 10</span>
+                            <p>ඔබගේ ශ්‍රේණියට අදාළ පේපර්, නිබන්ධන සහ පාඩම් කාලසටහන මෙතැනින් භාවිත කරන්න.</p>
                         </div>
                     </div>
 
@@ -1142,41 +860,39 @@
                     </div>
                 </div>
 
-                <!-- Quick Access Tools -->
                 <div class="quick-tools-grid">
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('notesTab')">
                         <span class="tool-icon">📄</span>
                         <div class="tool-title">Exam Papers</div>
                         <div class="tool-desc">Download Papers</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('notesTab')">
                         <span class="tool-icon">📖</span>
                         <div class="tool-title">නිබන්ධන</div>
                         <div class="tool-desc">View Tutorials</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('notesTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('notesTab')">
                         <span class="tool-icon">⚡</span>
                         <div class="tool-title">Short Notes</div>
                         <div class="tool-desc">Flashcards</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('videosTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('videosTab')">
                         <span class="tool-icon">🎬</span>
                         <div class="tool-title">Class Videos</div>
-                        <div class="tool-desc">පටිගත කළ පාඩම්</div>
+                        <div class="tool-desc">පාඩම් වීඩියෝ</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('assignmentsTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('assignmentsTab')">
                         <span class="tool-icon">✍️</span>
                         <div class="tool-title">Assignments</div>
                         <div class="tool-desc">පැවරුම් & Quiz</div>
                     </div>
-                    <div class="tool-shortcut-card" onclick="triggerNavTab('calendarTab')">
+                    <div class="tool-shortcut-card" onclick="switchDashTab('calendarTab')">
                         <span class="tool-icon">🗓️</span>
                         <div class="tool-title">Study Time</div>
                         <div class="tool-desc">Calendar & Plan</div>
                     </div>
                 </div>
 
-                <!-- Course Status Progress Bars -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>📈 Status (Course Progress)</span>
@@ -1185,7 +901,6 @@
                     <div class="status-grid" id="statusGrid"></div>
                 </div>
 
-                <!-- To Do List + Overall Progress Ring -->
                 <div class="bottom-split">
                     <div class="panel-section" style="padding:18px;">
                         <div class="section-heading" style="margin-bottom:12px;">
@@ -1202,18 +917,17 @@
                     </div>
 
                     <div class="ring-card">
-                        <h3>Overall Progress</h3>
+                        <h3 style="font-size:1rem;font-weight:800;">Overall Progress</h3>
                         <div class="donut-ring" id="overallDonut" style="--pct: 65%;">
                             <span class="donut-value" id="overallPctText">65%</span>
                         </div>
-                        <p class="ring-caption">පාඩම් සහ පැමිණීම මත ගණනය කළ ප්‍රගතිය</p>
+                        <p class="ring-caption">පාඩම් ප්‍රගතිය</p>
                     </div>
                 </div>
 
-                <!-- Teacher Notice -->
                 <div class="panel-section">
                     <div class="section-heading" style="margin-bottom:8px;">
-                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය (Teacher Note)</span>
+                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය</span>
                     </div>
                     <p id="teacherNoteText" style="color:#dbeafe;font-size:0.9rem;line-height:1.7;">
                         සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
@@ -1221,11 +935,11 @@
                 </div>
             </section>
 
-            <!-- TAB 2: GRADE-WISE PAPERS (DOWNLOAD) & TUTORIALS (VIEW ONLY) & SHORT NOTES -->
+            <!-- TAB 2: GRADE-WISE PAPERS & TUTORIALS & SHORT NOTES -->
             <section id="notesTab" class="subtab-view">
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>🎓 ශ්‍රේණිය අනුව සම්පත් තෝරන්න (Grade Filter)</span>
+                        <span>🎓 ශ්‍රේණිය අනුව සම්පත් (Grade Filter)</span>
                         <div class="grade-filter-bar" id="gradeFilterBar">
                             <button type="button" class="grade-chip-btn active" data-grade="MY_GRADE" onclick="selectGradeFilter('MY_GRADE', this)">මගේ ශ්‍රේණිය</button>
                             <button type="button" class="grade-chip-btn" data-grade="Grade 06" onclick="selectGradeFilter('Grade 06', this)">Grade 06</button>
@@ -1239,16 +953,14 @@
                     </div>
                 </div>
 
-                <!-- Downloadable Exam Papers -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>📄 ප්‍රශ්න පත්‍ර (Exam Papers - Download)</span>
-                        <span style="font-size:0.78rem;color:var(--green);" id="activeGradeBadge1">📥 Downloadable</span>
+                        <span style="font-size:0.78rem;color:var(--green);" id="activeGradeBadge1">📥 Papers</span>
                     </div>
                     <div class="cards-grid-3" id="papersGrid"></div>
                 </div>
 
-                <!-- View-Only Tutorials (නිබන්ධන - බැලීමට පමණි) -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>📖 පන්ති නිබන්ධන (Tutorials - View Only)</span>
@@ -1257,28 +969,27 @@
                     <div class="cards-grid-3" id="tutorialsGrid"></div>
                 </div>
 
-                <!-- Smart Short Notes -->
                 <div class="panel-section">
                     <div class="section-heading">
                         <span>⚡ Smart Short Notes (Flashcards)</span>
-                        <span style="font-size:0.78rem;color:var(--pink);">පිළිතුර බැලීමට Click කරන්න</span>
+                        <span style="font-size:0.78rem;color:var(--pink);">Click කර පිළිතුර බලන්න</span>
                     </div>
                     <div class="cards-grid-3" id="shortNotesGrid"></div>
                 </div>
             </section>
 
-            <!-- TAB 3: GRADE-WISE CLASS VIDEOS -->
+            <!-- TAB 3: VIDEOS -->
             <section id="videosTab" class="subtab-view">
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>🎥 පටිගත කළ පන්ති වීඩියෝ (Class Videos)</span>
+                        <span>🎥 පටිගත කළ පන්ති වීඩියෝ</span>
                         <span style="font-size:0.78rem;color:var(--cyan);" id="videoGradeLabel">Grade Videos</span>
                     </div>
                     <div class="cards-grid-3" id="videosGrid"></div>
                 </div>
             </section>
 
-            <!-- TAB 4: GRADE-WISE ASSIGNMENTS & QUIZ -->
+            <!-- TAB 4: ASSIGNMENTS & QUIZ -->
             <section id="assignmentsTab" class="subtab-view">
                 <div class="panel-section">
                     <div class="section-heading">
@@ -1304,12 +1015,11 @@
                 </div>
             </section>
 
-            <!-- TAB 5: CALENDAR + STUDENT PERSONAL STUDY TIME TABLE BUILDER -->
+            <!-- TAB 5: CALENDAR + STUDY TIME TABLE BUILDER -->
             <section id="calendarTab" class="subtab-view">
-                <!-- Student Personal Study Time Table Builder -->
                 <div class="panel-section">
                     <div class="section-heading">
-                        <span>⏰ මගේ පාඩම් කාලසටහන සාදන්න (My Personal Study Time Table)</span>
+                        <span>⏰ මගේ පාඩම් කාලසටහන සාදන්න (My Study Time Table)</span>
                         <span style="font-size:0.76rem;color:var(--green);">Auto Saved</span>
                     </div>
 
@@ -1324,7 +1034,7 @@
                             <option value="ඉරිදා (Sunday)">ඉරිදා (Sunday)</option>
                         </select>
                         <input type="text" id="studyTimeInput" class="smart-input" placeholder="වේලාව (උදා: 04:30 PM - 06:00 PM)">
-                        <input type="text" id="studyTopicInput" class="smart-input" placeholder="පාඩම / විෂය (උදා: Logic Gates Revision)">
+                        <input type="text" id="studyTopicInput" class="smart-input" placeholder="පාඩම / විෂය (උදා: Logic Gates)">
                         <button type="button" class="add-pill-btn" onclick="addStudySlot()">+ Time Table එකට එක් කරන්න</button>
                     </div>
 
@@ -1334,7 +1044,7 @@
                                 <tr>
                                     <th>දිනය</th>
                                     <th>පාඩම් කරන වේලාව</th>
-                                    <th>පාඩම / අරමුණ</th>
+                                    <th>පාඩම</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -1343,7 +1053,6 @@
                     </div>
                 </div>
 
-                <!-- Interactive Full Monthly Calendar -->
                 <div class="panel-section">
                     <div class="full-cal-header">
                         <h3 style="font-size:1.05rem;font-weight:800;">📅 දින දර්ශනය (Calendar)</h3>
@@ -1366,39 +1075,18 @@
                 </div>
             </section>
 
-            <!-- TAB 6: PROFILE & MARKS -->
+            <!-- TAB 6: PROFILE -->
             <section id="profileTab" class="subtab-view">
                 <div class="panel-section">
-                    <div class="section-heading"><span>👤 Student Profile & Academic Record</span></div>
+                    <div class="section-heading"><span>👤 Student Profile</span></div>
                     <div class="info-grid-2">
-                        <div class="detail-box">
-                            <div class="lbl">ශිෂ්‍යයාගේ නම (Full Name)</div>
-                            <div class="val" id="profName">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">Student ID</div>
-                            <div class="val" id="profId">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">ශ්‍රේණිය / පාඨමාලාව</div>
-                            <div class="val" id="profGrade">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">උපන්දිනය (Date of Birth)</div>
-                            <div class="val" id="profDob">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">අවසන් විභාග ලකුණු</div>
-                            <div class="val" style="color:var(--green);" id="profMarks">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">පැමිණීම (Attendance)</div>
-                            <div class="val" style="color:var(--cyan);" id="profAttendance">-</div>
-                        </div>
-                        <div class="detail-box">
-                            <div class="lbl">පන්ති ගාස්තු තත්ත්වය</div>
-                            <div class="val" style="color:var(--orange);" id="profFees">-</div>
-                        </div>
+                        <div class="detail-box"><div class="lbl">නම</div><div class="val" id="profName">-</div></div>
+                        <div class="detail-box"><div class="lbl">Student ID</div><div class="val" id="profId">-</div></div>
+                        <div class="detail-box"><div class="lbl">ශ්‍රේණිය</div><div class="val" id="profGrade">-</div></div>
+                        <div class="detail-box"><div class="lbl">උපන්දිනය</div><div class="val" id="profDob">-</div></div>
+                        <div class="detail-box"><div class="lbl">ලකුණු</div><div class="val" style="color:var(--green);" id="profMarks">-</div></div>
+                        <div class="detail-box"><div class="lbl">පැමිණීම</div><div class="val" style="color:var(--cyan);" id="profAttendance">-</div></div>
+                        <div class="detail-box"><div class="lbl">ගාස්තු තත්ත්වය</div><div class="val" style="color:var(--orange);" id="profFees">-</div></div>
                     </div>
                 </div>
             </section>
@@ -1407,7 +1095,7 @@
     </div>
 </div>
 
-<!-- Mobile Fixed Bottom Navigation -->
+<!-- Mobile Bottom Nav -->
 <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="mob-nav-item active" data-tab="overviewTab" onclick="switchDashTab('overviewTab', this)">
         <span class="ico">🏠</span><span>Home</span>
@@ -1429,7 +1117,7 @@
     </button>
 </nav>
 
-<!-- Video Player Modal -->
+<!-- Video Modal -->
 <div class="modal-backdrop" id="videoModal">
     <div class="modal-box">
         <div class="modal-top">
@@ -1459,14 +1147,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
-    // 1. Session Check
+    // Session Check
     const rawSession = sessionStorage.getItem('ctech_logged_student');
     if (!rawSession) {
         window.location.href = 'index.html';
     }
     const sessionStudent = JSON.parse(rawSession);
 
-    // 2. Firebase Init
+    // Firebase Init
     const firebaseConfig = {
         apiKey: "AIzaSyAtfTwhOmDOLAxxTdXQKwaMNthLMpRgBjQ",
         authDomain: "ctech-counter.firebaseapp.com",
@@ -1481,7 +1169,6 @@
     const db = firebase.database();
     const studentRef = db.ref('students/' + sessionStudent.studentId);
 
-    // State
     let studentGradeValue = sessionStudent.grade || 'Grade 10';
     let selectedGradeFilter = 'MY_GRADE';
     let unreadNotifCount = 0;
@@ -1497,62 +1184,35 @@
         { name: "Module 7", done: 0, total: 4 }
     ];
 
-    // Grade-tagged Sample Papers (Downloadable)
     let allPapers = [
-        { grade: "Grade 06", tag: "Grade 06 Paper", title: "6 ශ්‍රේණිය ICT වාර විභාග ප්‍රශ්න පත්‍රය", desc: "පරිගණක හැඳින්වීම සහ මූලික පාඩම් පේපර් එක.", downloadUrl: "#" },
-        { grade: "Grade 07", tag: "Grade 07 Paper", title: "7 ශ්‍රේණිය ICT ප්‍රශ්න පත්‍රය", desc: "දත්ත, තොරතුරු සහ මෙවලම් පේපර් එක.", downloadUrl: "#" },
-        { grade: "Grade 08", tag: "Grade 08 Paper", title: "8 ශ්‍රේණිය Logic Gates & Word Paper", desc: "තාර්කික ද්වාර සහ පරිගණක භාවිතය.", downloadUrl: "#" },
-        { grade: "Grade 09", tag: "Grade 09 Paper", title: "9 ශ්‍රේණිය ICT ප්‍රශ්න පත්‍රය", desc: "Programming සහ Network මූලික ප්‍රශ්න.", downloadUrl: "#" },
-        { grade: "Grade 10", tag: "Grade 10 Paper", title: "10 ශ්‍රේණිය Number Systems & Logic Paper", desc: "O/L මූලික ඒකක පරීක්ෂණ පේපර් එක.", downloadUrl: "#" },
-        { grade: "Grade 11", tag: "Grade 11 O/L Paper", title: "2026 O/L ICT ආදර්ශ ප්‍රශ්න පත්‍රය - I & II", desc: "සම්පූර්ණ O/L Model Paper PDF.", downloadUrl: "#" }
+        { grade: "Grade 06", tag: "Grade 06 Paper", title: "6 ශ්‍රේණිය ICT ප්‍රශ්න පත්‍රය", desc: "පරිගණක හැඳින්වීම පේපර් එක.", downloadUrl: "#" },
+        { grade: "Grade 08", tag: "Grade 08 Paper", title: "8 ශ්‍රේණිය Logic Gates Paper", desc: "තාර්කික ද්වාර ප්‍රශ්න පත්‍රය.", downloadUrl: "#" },
+        { grade: "Grade 10", tag: "Grade 10 Paper", title: "10 ශ්‍රේණිය Number Systems Paper", desc: "සංඛ්‍යා පද්ධති පේපර් එක.", downloadUrl: "#" },
+        { grade: "Grade 11", tag: "Grade 11 O/L", title: "2026 O/L ICT Model Paper", desc: "ආදර්ශ ප්‍රශ්න පත්‍රය.", downloadUrl: "#" }
     ];
 
-    // Grade-tagged View-Only Tutorials (නිබන්ධන - බැලීමට පමණි)
     let allTutorials = [
-        {
-            grade: "Grade 06", unit: "Grade 06 • View Only", title: "පරිගණකයේ කොටස් හඳුනා ගනිමු",
-            desc: "6 ශ්‍රේණිය නිබන්ධනය (බැලීමට පමණි).", pdfUrl: "",
-            content: "<h3>පරිගණකයේ ප්‍රධාන කොටස්</h3><p>Monitor, System Unit, Keyboard, Mouse යන ප්‍රධාන කොටස් පිළිබඳ හැඳින්වීම.</p>"
-        },
-        {
-            grade: "Grade 08", unit: "Grade 08 • View Only", title: "තාර්කික ද්වාර (Logic Gates) නිබන්ධනය",
-            desc: "8 ශ්‍රේණිය නිබන්ධනය (බැලීමට පමණි).", pdfUrl: "",
-            content: "<h3>Logic Gates</h3><p>AND, OR, NOT ද්වාර සහ ඒවායේ සත්‍යතා වගු (Truth Tables).</p>"
-        },
-        {
-            grade: "Grade 10", unit: "Grade 10 • View Only", title: "සංඛ්‍යා පද්ධති (Number Systems) නිබන්ධනය",
-            desc: "10 ශ්‍රේණිය නිබන්ධනය (බැලීමට පමණි).", pdfUrl: "",
-            content: "<h3>Number Systems</h3><p>Decimal, Binary, Octal සහ Hexadecimal පරිවර්තන පාඩම.</p>"
-        },
-        {
-            grade: "Grade 11", unit: "Grade 11 • View Only", title: "දත්ත සමුදා කළමනාකරණය (DBMS) නිබන්ධනය",
-            desc: "11 ශ්‍රේණිය O/L නිබන්ධනය (බැලීමට පමණි).", pdfUrl: "",
-            content: "<h3>Database Management Systems</h3><p>Tables, Primary Key, Foreign Key සහ Relationships.</p>"
-        }
+        { grade: "Grade 06", title: "පරිගණකයේ කොටස්", desc: "බැලීමට පමණි.", pdfUrl: "", content: "<h3>පරිගණකයේ කොටස්</h3><p>Input, Output සහ Processing උපාංග.</p>" },
+        { grade: "Grade 10", title: "සංඛ්‍යා පද්ධති නිබන්ධනය", desc: "බැලීමට පමණි.", pdfUrl: "", content: "<h3>Number Systems</h3><p>Decimal, Binary, Octal, Hexadecimal.</p>" }
     ];
 
     let allVideos = [
-        { grade: "Grade 10", unit: "Grade 10 Video", title: "Binary to Decimal Conversion - සරලව", duration: "40 Mins", youtubeId: "dQw4w9WgXcQ" },
-        { grade: "Grade 11", unit: "Grade 11 O/L Video", title: "O/L Past Paper Discussion", duration: "55 Mins", youtubeId: "dQw4w9WgXcQ" },
-        { grade: "Grade 08", unit: "Grade 08 Video", title: "Logic Gates Practical Lesson", duration: "35 Mins", youtubeId: "dQw4w9WgXcQ" }
+        { grade: "Grade 10", title: "Binary Conversion Lesson", duration: "40 Mins", youtubeId: "dQw4w9WgXcQ" }
     ];
 
     let allAssignments = [
-        { grade: "Grade 10", tag: "Grade 10 Task", title: "Number System පරිවර්තන අභ්‍යාස 15", deadline: "2026-12-18", link: "#" },
-        { grade: "Grade 11", tag: "Grade 11 Task", title: "ER Diagram නිර්මාණ පැවරුම", deadline: "2026-12-20", link: "#" },
-        { grade: "Grade 08", tag: "Grade 08 Task", title: "MS Word Formatting Assignment", deadline: "2026-12-19", link: "#" }
+        { grade: "Grade 10", title: "Number System අභ්‍යාස", deadline: "2026-12-18", link: "#" }
     ];
 
     const defaultShortNotes = [
         { q: "CPU හි ප්‍රධාන කොටස් 3 මොනවාද?", a: "1. ALU\n2. CU\n3. Memory Registers" },
-        { q: "1 Byte = Bits කීයද?", a: "1 Byte = 8 Bits\n1 KB = 1024 Bytes" },
-        { q: "HTML හි සම්පූර්ණ නම කුමක්ද?", a: "HyperText Markup Language" }
+        { q: "1 Byte = Bits කීයද?", a: "1 Byte = 8 Bits" },
+        { q: "HTML යනු කුමක්ද?", a: "HyperText Markup Language" }
     ];
 
     const quizBank = [
-        { q: "1. පහත ඒවායින් ආදාන උපාංගයක් (Input Device) වන්නේ කුමක්ද?", options: ["Monitor", "Barcode Reader", "Printer", "Speaker"], ans: 1 },
-        { q: "2. දශමය සංඛ්‍යා 10 හි ද්වීමය (Binary) අගය කුමක්ද?", options: ["1010", "1100", "1001", "1110"], ans: 0 },
-        { q: "3. HTML භාවිතා කරන්නේ කුමකටද?", options: ["වෙබ් පිටු නිර්මාණයට", "දත්ත ගබඩා කිරීමට", "වීඩියෝ සැකසීමට", "ගණනය කිරීමට"], ans: 0 }
+        { q: "1. Input Device එකක් වන්නේ කුමක්ද?", options: ["Monitor", "Barcode Reader", "Printer", "Speaker"], ans: 1 },
+        { q: "2. Decimal 10 හි Binary අගය කුමක්ද?", options: ["1010", "1100", "1001", "1110"], ans: 0 }
     ];
 
     let currentTodos = [
@@ -1561,42 +1221,37 @@
     ];
 
     let myStudySchedule = [
-        { day: "සඳුදා (Monday)", time: "04:30 PM - 06:00 PM", topic: "ICT Theory & Short Notes" },
-        { day: "බදාදා (Wednesday)", time: "05:00 PM - 06:30 PM", topic: "Past Paper & MCQ Practice" }
+        { day: "සඳුදා (Monday)", time: "04:30 PM - 06:00 PM", topic: "ICT Theory & Notes" }
     ];
 
-    // Profile Photo Handler (Preserved)
+    // Profile Photo
     function applyProfilePhoto(photoValue, fallbackName) {
-        const imgs = [document.getElementById('heroAvatar')];
+        const imgEl = document.getElementById('heroAvatar');
+        if (!imgEl) return;
         const cleanSrc = (photoValue && String(photoValue).trim()) ? String(photoValue).trim() : 'logo.png';
-
-        imgs.forEach((imgEl) => {
-            if (!imgEl) return;
-            imgEl.onerror = function () {
-                if (imgEl.dataset.triedLogo !== '1') {
-                    imgEl.dataset.triedLogo = '1';
-                    imgEl.src = 'logo.png';
-                } else {
-                    const letter = encodeURIComponent((fallbackName || 'S').trim().charAt(0).toUpperCase() || 'S');
-                    imgEl.onerror = null;
-                    imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="%230b1530"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%2342e8ff" font-family="Arial,sans-serif" font-size="48" font-weight="bold">${letter}</text></svg>`;
-                }
-            };
-            imgEl.dataset.triedLogo = '0';
-            imgEl.src = cleanSrc;
-        });
+        imgEl.onerror = function () {
+            if (imgEl.dataset.triedLogo !== '1') {
+                imgEl.dataset.triedLogo = '1';
+                imgEl.src = 'logo.png';
+            } else {
+                const letter = encodeURIComponent((fallbackName || 'S').trim().charAt(0).toUpperCase() || 'S');
+                imgEl.onerror = null;
+                imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="%230b1530"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%2342e8ff" font-family="Arial,sans-serif" font-size="48" font-weight="bold">${letter}</text></svg>`;
+            }
+        };
+        imgEl.dataset.triedLogo = '0';
+        imgEl.src = cleanSrc;
     }
 
-    // Initial Render (Preserving Student Name & Grade)
+    // Initial UI Setup
     const initName = sessionStudent.name || sessionStudent.studentId;
-    document.getElementById('dashName').innerText = initName;
-    document.getElementById('dashGrade').innerText = studentGradeValue;
-    document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
-    document.getElementById('welcomeHeading').innerText = `Welcome Back, ${initName}!`;
-    document.getElementById('heroGradeTag').innerText = `ශ්‍රේණිය: ${studentGradeValue}`;
+    document.getElementById('dashName').textContent = initName;
+    document.getElementById('dashGrade').textContent = studentGradeValue;
+    document.getElementById('dashStudentId').textContent = 'ID: ' + sessionStudent.studentId;
+    document.getElementById('welcomeHeading').textContent = `Welcome Back, ${initName}!`;
+    document.getElementById('heroGradeTag').textContent = `ශ්‍රේණිය: ${studentGradeValue}`;
     applyProfilePhoto(sessionStudent.photo, initName);
 
-    // Load saved personal study timetable if exists
     const savedStudyPlan = localStorage.getItem('ctech_study_plan_' + sessionStudent.studentId);
     if (savedStudyPlan) {
         try { myStudySchedule = JSON.parse(savedStudyPlan); } catch (e) {}
@@ -1609,44 +1264,221 @@
     renderMyStudyTimetable();
     loadQuizQuestion();
 
-    // Inside-Layout Notifications
+    // ============================================================
+    // 1. ANALOG CLOCK WITH MOVING HANDS (කටු කැරකෙන ඔරලෝසුව)
+    // ============================================================
+    function buildClockNumbers() {
+        const face = document.getElementById('analogClockFace');
+        const radius = 58;
+        const center = 76;
+        for (let num = 1; num <= 12; num++) {
+            const angleRad = ((num * 30) - 90) * (Math.PI / 180);
+            const x = center + radius * Math.cos(angleRad);
+            const y = center + radius * Math.sin(angleRad);
+            const el = document.createElement('div');
+            el.className = 'clock-num';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.textContent = String(num);
+            face.appendChild(el);
+        }
+    }
+
+    function updateAnalogClock() {
+        const now = new Date();
+        const sec = now.getSeconds();
+        const min = now.getMinutes();
+        const hr = now.getHours();
+
+        const secDeg = sec * 6;
+        const minDeg = min * 6 + sec * 0.1;
+        const hrDeg = ((hr % 12) * 30) + (min * 0.5);
+
+        document.getElementById('secondHand').style.transform = `rotate(${secDeg}deg)`;
+        document.getElementById('minuteHand').style.transform = `rotate(${minDeg}deg)`;
+        document.getElementById('hourHand').style.transform = `rotate(${hrDeg}deg)`;
+
+        const h12 = String(hr % 12 || 12).padStart(2, '0');
+        const mm = String(min).padStart(2, '0');
+        const ss = String(sec).padStart(2, '0');
+        const ampm = hr >= 12 ? 'PM' : 'AM';
+        document.getElementById('digitalClockText').textContent = `${h12}:${mm}:${ss} ${ampm}`;
+        document.getElementById('digitalDateText').textContent = now.toLocaleDateString('en-CA');
+    }
+
+    buildClockNumbers();
+    updateAnalogClock();
+    setInterval(updateAnalogClock, 1000);
+
+    // ============================================================
+    // 2. WORKING SMART STUDY TIMER (Start / Pause / Reset)
+    // ============================================================
+    window.selectedTimerMins = 25;
+    window.pomoSeconds = 25 * 60;
+    window.pomoInterval = null;
+
+    function updatePomoDisplay() {
+        const totalSec = Math.max(0, Number(window.pomoSeconds || 0));
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        document.getElementById('pomodoroDisplay').textContent = `${m}:${s}`;
+    }
+
+    window.setTimerMinutes = function (mins, btnEl) {
+        if (window.pomoInterval !== null) {
+            clearInterval(window.pomoInterval);
+            window.pomoInterval = null;
+        }
+        document.getElementById('pomodoroStartBtn').textContent = 'Start';
+        window.selectedTimerMins = mins;
+        window.pomoSeconds = mins * 60;
+        document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        updatePomoDisplay();
+    };
+
+    window.togglePomodoro = function () {
+        const btn = document.getElementById('pomodoroStartBtn');
+        if (window.pomoInterval !== null) {
+            clearInterval(window.pomoInterval);
+            window.pomoInterval = null;
+            btn.textContent = 'Start';
+        } else {
+            if (window.pomoSeconds <= 0) {
+                window.pomoSeconds = window.selectedTimerMins * 60;
+            }
+            btn.textContent = 'Pause';
+            window.pomoInterval = setInterval(() => {
+                if (window.pomoSeconds > 0) {
+                    window.pomoSeconds -= 1;
+                    updatePomoDisplay();
+                } else {
+                    clearInterval(window.pomoInterval);
+                    window.pomoInterval = null;
+                    btn.textContent = 'Start';
+                    alert('🎉 පාඩම් කාලය අවසන්! පොඩි විවේකයක් ගන්න.');
+                }
+            }, 1000);
+        }
+    };
+
+    window.resetPomodoro = function () {
+        if (window.pomoInterval !== null) {
+            clearInterval(window.pomoInterval);
+            window.pomoInterval = null;
+        }
+        window.pomoSeconds = window.selectedTimerMins * 60;
+        document.getElementById('pomodoroStartBtn').textContent = 'Start';
+        updatePomoDisplay();
+    };
+
+    updatePomoDisplay();
+
+    // ============================================================
+    // 3. MINI + FULL CALENDAR RENDERER
+    // ============================================================
+    window.calDate = new Date();
+    const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+
+    function renderCalendars() {
+        const year = window.calDate.getFullYear();
+        const month = window.calDate.getMonth();
+        const label = `${monthNames[month]} ${year}`;
+        document.getElementById('calMonthLabel').textContent = label;
+        document.getElementById('fullCalMonthLabel').textContent = label;
+
+        const firstDayMon = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayObj = new Date();
+        const isCurrentMonth = todayObj.getFullYear() === year && todayObj.getMonth() === month;
+
+        const miniGrid = document.getElementById('calDaysGrid');
+        const fullGrid = document.getElementById('fullCalDaysGrid');
+        miniGrid.innerHTML = '';
+        fullGrid.innerHTML = '';
+
+        for (let i = 0; i < firstDayMon; i++) {
+            const mPad = document.createElement('span');
+            mPad.className = 'cal-day muted';
+            mPad.textContent = '·';
+            miniGrid.appendChild(mPad);
+
+            const fPad = document.createElement('div');
+            fPad.className = 'full-cal-cell muted';
+            fullGrid.appendChild(fPad);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const isToday = isCurrentMonth && todayObj.getDate() === d;
+            const dayOfWeek = new Date(year, month, d).getDay();
+
+            const mDay = document.createElement('span');
+            mDay.className = isToday ? 'cal-day today' : 'cal-day';
+            mDay.textContent = String(d);
+            miniGrid.appendChild(mDay);
+
+            const fCell = document.createElement('div');
+            fCell.className = isToday ? 'full-cal-cell today' : 'full-cal-cell';
+
+            const numSpan = document.createElement('span');
+            numSpan.className = 'cell-num';
+            numSpan.textContent = String(d);
+            fCell.appendChild(numSpan);
+
+            if (dayOfWeek === 6 || dayOfWeek === 0) {
+                const ev = document.createElement('span');
+                ev.className = 'cell-event';
+                ev.textContent = 'ICT Class';
+                fCell.appendChild(ev);
+            }
+            fullGrid.appendChild(fCell);
+        }
+    }
+
+    window.changeCalMonth = function (delta) {
+        window.calDate.setMonth(window.calDate.getMonth() + delta);
+        renderCalendars();
+    };
+
+    renderCalendars();
+
+    // ============================================================
+    // 4. FIREBASE SYNC & GRADE RESOURCES
+    // ============================================================
     let lastNotifText = "";
     let notifHistory = [];
 
     function addInsideNotification(msg) {
         if (!msg || msg === lastNotifText) return;
         lastNotifText = msg;
-
         notifHistory.unshift(msg);
         unreadNotifCount++;
 
         const badge = document.getElementById('notifBadgeCount');
-        badge.innerText = unreadNotifCount;
+        badge.textContent = String(unreadNotifCount);
         badge.classList.add('show');
 
-        document.getElementById('insideNotifLatestText').innerText = msg;
+        document.getElementById('insideNotifLatestText').textContent = msg;
         document.getElementById('insideNotifStrip').classList.add('show');
 
         const listEl = document.getElementById('insideNotifList');
         listEl.innerHTML = '';
         notifHistory.forEach((m, idx) => {
-            listEl.insertAdjacentHTML('beforeend', `
-                <div class="notif-item-row">
-                    <strong>#${notifHistory.length - idx}:</strong> ${m}
-                </div>`);
+            const div = document.createElement('div');
+            div.className = 'notif-item-row';
+            div.innerHTML = `<strong>#${notifHistory.length - idx}:</strong> ${m}`;
+            listEl.appendChild(div);
         });
     }
 
-    function toggleInsideNotifs() {
-        const box = document.getElementById('insideNotifBox');
-        box.classList.toggle('open');
+    window.toggleInsideNotifs = function () {
+        document.getElementById('insideNotifBox').classList.toggle('open');
         unreadNotifCount = 0;
         const badge = document.getElementById('notifBadgeCount');
-        badge.innerText = '0';
+        badge.textContent = '0';
         badge.classList.remove('show');
-    }
+    };
 
-    // Firebase Student Sync
     studentRef.on('value', (snapshot) => {
         const data = snapshot.val();
         if (!data || !data.password || data.status === 'blocked') {
@@ -1662,30 +1494,29 @@
         const dob = data.dob || '-';
         const note = data.note || '';
 
-        document.getElementById('dashName').innerText = fullName;
-        document.getElementById('dashGrade').innerText = studentGradeValue;
-        document.getElementById('dashStudentId').innerText = 'ID: ' + sessionStudent.studentId;
-        document.getElementById('welcomeHeading').innerText = `Welcome Back, ${fullName}!`;
-        document.getElementById('heroGradeTag').innerText = `ශ්‍රේණිය: ${studentGradeValue}`;
+        document.getElementById('dashName').textContent = fullName;
+        document.getElementById('dashGrade').textContent = studentGradeValue;
+        document.getElementById('dashStudentId').textContent = 'ID: ' + sessionStudent.studentId;
+        document.getElementById('welcomeHeading').textContent = `Welcome Back, ${fullName}!`;
+        document.getElementById('heroGradeTag').textContent = `ශ්‍රේණිය: ${studentGradeValue}`;
         applyProfilePhoto(data.photo, fullName);
 
-        document.getElementById('badgeAttendance').innerText = attendance;
-        document.getElementById('badgeMarks').innerText = marks;
-        document.getElementById('badgeFees').innerText = fees;
+        document.getElementById('badgeAttendance').textContent = attendance;
+        document.getElementById('badgeMarks').textContent = marks;
+        document.getElementById('badgeFees').textContent = fees;
 
         if (note) {
-            document.getElementById('teacherNoteText').innerText = note;
+            document.getElementById('teacherNoteText').textContent = note;
             addInsideNotification(note);
         }
 
-        // Profile Tab
-        document.getElementById('profName').innerText = fullName;
-        document.getElementById('profId').innerText = sessionStudent.studentId;
-        document.getElementById('profGrade').innerText = studentGradeValue;
-        document.getElementById('profDob').innerText = dob;
-        document.getElementById('profMarks').innerText = marks;
-        document.getElementById('profAttendance').innerText = attendance;
-        document.getElementById('profFees').innerText = fees;
+        document.getElementById('profName').textContent = fullName;
+        document.getElementById('profId').textContent = sessionStudent.studentId;
+        document.getElementById('profGrade').textContent = studentGradeValue;
+        document.getElementById('profDob').textContent = dob;
+        document.getElementById('profMarks').textContent = marks;
+        document.getElementById('profAttendance').textContent = attendance;
+        document.getElementById('profFees').textContent = fees;
 
         const mods = Array.isArray(data.modules) && data.modules.length ? data.modules : defaultModules;
         renderModules(mods);
@@ -1695,55 +1526,45 @@
             currentTodos = data.todos;
             renderTodos(currentTodos);
         }
-
         if (Array.isArray(data.studySchedule)) {
             myStudySchedule = data.studySchedule;
             renderMyStudyTimetable();
         }
-
         renderGradeFilteredContent();
     });
 
-    // Firebase Global Classroom Resources & Conditional Live Class
     db.ref('classroom_resources').on('value', (snap) => {
         const res = snap.val();
         if (!res) return;
 
-        // Live Class shows ONLY when teacher sets live_active === true
         const liveBanner = document.getElementById('liveClassBanner');
         if (res.live_active === true && res.live_link) {
             liveBanner.classList.add('active');
             document.getElementById('liveJoinLink').href = res.live_link;
-            if (res.live_title) document.getElementById('liveClassTitle').innerText = res.live_title;
-            if (res.live_time) document.getElementById('liveCountdown').innerText = res.live_time;
+            if (res.live_title) document.getElementById('liveClassTitle').textContent = res.live_title;
+            if (res.live_time) document.getElementById('liveCountdown').textContent = res.live_time;
         } else {
             liveBanner.classList.remove('active');
         }
 
-        if (res.broadcast_message) {
-            addInsideNotification(res.broadcast_message);
-        }
-
+        if (res.broadcast_message) addInsideNotification(res.broadcast_message);
         if (Array.isArray(res.papers)) allPapers = res.papers;
         if (Array.isArray(res.tutorials)) allTutorials = res.tutorials;
         if (Array.isArray(res.videos)) allVideos = res.videos;
         if (Array.isArray(res.assignments)) allAssignments = res.assignments;
-
         renderGradeFilteredContent();
     });
 
-    // Grade Filtering Logic
-    function selectGradeFilter(gradeKey, btnEl) {
+    window.selectGradeFilter = function (gradeKey, btnEl) {
         selectedGradeFilter = gradeKey;
         document.querySelectorAll('.grade-chip-btn').forEach(b => b.classList.remove('active'));
         if (btnEl) btnEl.classList.add('active');
         renderGradeFilteredContent();
-    }
+    };
 
     function matchesGrade(itemGrade) {
         const target = selectedGradeFilter === 'MY_GRADE' ? studentGradeValue : selectedGradeFilter;
-        if (target === 'ALL') return true;
-        if (!itemGrade) return true;
+        if (target === 'ALL' || !itemGrade) return true;
         return String(itemGrade).toLowerCase().includes(String(target).toLowerCase()) ||
                String(target).toLowerCase().includes(String(itemGrade).toLowerCase());
     }
@@ -1751,117 +1572,101 @@
     let visibleTutorials = [];
 
     function renderGradeFilteredContent() {
-        const effectiveGradeLabel = selectedGradeFilter === 'MY_GRADE' ? studentGradeValue : selectedGradeFilter;
-        document.getElementById('activeGradeBadge1').innerText = `📥 ${effectiveGradeLabel} Papers`;
-        document.getElementById('videoGradeLabel').innerText = `${effectiveGradeLabel} Videos`;
-        document.getElementById('assignGradeLabel').innerText = `${effectiveGradeLabel} Assignments`;
+        const label = selectedGradeFilter === 'MY_GRADE' ? studentGradeValue : selectedGradeFilter;
+        document.getElementById('activeGradeBadge1').textContent = `📥 ${label} Papers`;
+        document.getElementById('videoGradeLabel').textContent = `${label} Videos`;
+        document.getElementById('assignGradeLabel').textContent = `${label} Assignments`;
 
-        // 1. Papers (Downloadable)
         const papersGrid = document.getElementById('papersGrid');
         const filteredPapers = allPapers.filter(p => matchesGrade(p.grade));
-        papersGrid.innerHTML = '';
-        if (!filteredPapers.length) {
-            papersGrid.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට අදාළ පේපර් තවම ඇතුළත් කර නැත.</p>`;
-        } else {
-            filteredPapers.forEach(p => {
-                papersGrid.insertAdjacentHTML('beforeend', `
-                    <div class="edu-card">
-                        <div>
-                            <span class="edu-tag downloadable">${p.grade || effectiveGradeLabel}</span>
-                            <span class="edu-tag">${p.tag || 'Paper'}</span>
-                            <h4>${p.title}</h4>
-                            <p style="margin-top:6px;">${p.desc || ''}</p>
-                        </div>
-                        <a href="${p.downloadUrl || p.link || '#'}" download target="_blank" class="card-action-btn green-btn">📥 Download Paper</a>
-                    </div>`);
-            });
-        }
+        papersGrid.innerHTML = filteredPapers.length ? '' : `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට පේපර් නොමැත.</p>`;
+        filteredPapers.forEach(p => {
+            papersGrid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag downloadable">${p.grade || label}</span>
+                        <span class="edu-tag">${p.tag || 'Paper'}</span>
+                        <h4>${p.title}</h4>
+                        <p style="margin-top:6px;">${p.desc || ''}</p>
+                    </div>
+                    <a href="${p.downloadUrl || '#'}" download target="_blank" class="card-action-btn green-btn">📥 Download Paper</a>
+                </div>`);
+        });
 
-        // 2. Tutorials / නිබන්ධන (View Only)
         const tutesGrid = document.getElementById('tutorialsGrid');
         visibleTutorials = allTutorials.filter(t => matchesGrade(t.grade));
-        tutesGrid.innerHTML = '';
-        if (!visibleTutorials.length) {
-            tutesGrid.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට අදාළ නිබන්ධන තවම ඇතුළත් කර නැත.</p>`;
-        } else {
-            visibleTutorials.forEach((t, idx) => {
-                tutesGrid.insertAdjacentHTML('beforeend', `
-                    <div class="edu-card">
-                        <div>
-                            <span class="edu-tag view-only">${t.grade || effectiveGradeLabel} • View Only</span>
-                            <h4>${t.title}</h4>
-                            <p style="margin-top:6px;">${t.desc || ''}</p>
-                        </div>
-                        <button type="button" class="card-action-btn" onclick="openTutorialViewer(${idx})">👁️ නිබන්ධනය බලන්න</button>
-                    </div>`);
-            });
-        }
+        tutesGrid.innerHTML = visibleTutorials.length ? '' : `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට නිබන්ධන නොමැත.</p>`;
+        visibleTutorials.forEach((t, idx) => {
+            tutesGrid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag view-only">${t.grade || label} • View Only</span>
+                        <h4>${t.title}</h4>
+                        <p style="margin-top:6px;">${t.desc || ''}</p>
+                    </div>
+                    <button type="button" class="card-action-btn" onclick="openTutorialViewer(${idx})">👁️ නිබන්ධනය බලන්න</button>
+                </div>`);
+        });
 
-        // 3. Videos
         const vidsGrid = document.getElementById('videosGrid');
         const filteredVids = allVideos.filter(v => matchesGrade(v.grade));
-        vidsGrid.innerHTML = '';
-        if (!filteredVids.length) {
-            vidsGrid.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට අදාළ වීඩියෝ තවම ඇතුළත් කර නැත.</p>`;
-        } else {
-            filteredVids.forEach(v => {
-                vidsGrid.insertAdjacentHTML('beforeend', `
-                    <div class="edu-card">
-                        <div>
-                            <span class="edu-tag">${v.grade || effectiveGradeLabel} • ${v.duration || ''}</span>
-                            <h4>${v.title}</h4>
-                        </div>
-                        <button type="button" class="card-action-btn" onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${v.youtubeId || ''}')">▶️ Watch Video</button>
-                    </div>`);
-            });
-        }
+        vidsGrid.innerHTML = filteredVids.length ? '' : `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට වීඩියෝ නොමැත.</p>`;
+        filteredVids.forEach(v => {
+            vidsGrid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag">${v.grade || label} • ${v.duration || ''}</span>
+                        <h4>${v.title}</h4>
+                    </div>
+                    <button type="button" class="card-action-btn" onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${v.youtubeId || ''}')">▶️ Watch Video</button>
+                </div>`);
+        });
 
-        // 4. Assignments
         const assignsGrid = document.getElementById('assignmentsGrid');
         const filteredAssigns = allAssignments.filter(a => matchesGrade(a.grade));
-        assignsGrid.innerHTML = '';
-        if (!filteredAssigns.length) {
-            assignsGrid.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට අදාළ පැවරුම් තවම ඇතුළත් කර නැත.</p>`;
-        } else {
-            filteredAssigns.forEach(a => {
-                assignsGrid.insertAdjacentHTML('beforeend', `
-                    <div class="edu-card">
-                        <div>
-                            <span class="edu-tag" style="color:var(--orange);background:rgba(255,138,61,0.15);">${a.grade || effectiveGradeLabel}</span>
-                            <h4>${a.title}</h4>
-                            <p style="margin-top:6px;">අවසන් දිනය: <strong style="color:#fff;">${a.deadline || '-'}</strong></p>
-                        </div>
-                        <a href="${a.link || '#'}" target="_blank" class="card-action-btn">📤 Open Assignment</a>
-                    </div>`);
-            });
-        }
+        assignsGrid.innerHTML = filteredAssigns.length ? '' : `<p style="color:var(--muted);font-size:0.82rem;">මෙම ශ්‍රේණියට පැවරුම් නොමැත.</p>`;
+        filteredAssigns.forEach(a => {
+            assignsGrid.insertAdjacentHTML('beforeend', `
+                <div class="edu-card">
+                    <div>
+                        <span class="edu-tag" style="color:var(--orange);background:rgba(255,138,61,0.15);">${a.grade || label}</span>
+                        <h4>${a.title}</h4>
+                        <p style="margin-top:6px;">අවසන් දිනය: <strong style="color:#fff;">${a.deadline || '-'}</strong></p>
+                    </div>
+                    <a href="${a.link || '#'}" target="_blank" class="card-action-btn">📤 Open Assignment</a>
+                </div>`);
+        });
     }
 
-    function openTutorialViewer(idx) {
+    window.openTutorialViewer = function (idx) {
         const item = visibleTutorials[idx];
         if (!item) return;
-        document.getElementById('modalTutorialTitle').innerText = item.title;
+        document.getElementById('modalTutorialTitle').textContent = item.title;
         const container = document.getElementById('tutorialViewerContainer');
         if (item.pdfUrl && item.pdfUrl.trim() !== "") {
-            const cleanUrl = item.pdfUrl.includes('#') ? item.pdfUrl : `${item.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`;
-            container.innerHTML = `<iframe src="${cleanUrl}" oncontextmenu="return false;"></iframe>`;
+            const fullPdfUrl = new URL(item.pdfUrl.trim(), window.location.href).href;
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const src = isMobile
+                ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fullPdfUrl)}`
+                : `${fullPdfUrl}#toolbar=0&navpanes=0&scrollbar=0`;
+            container.innerHTML = `<iframe src="${src}" oncontextmenu="return false;"></iframe>`;
         } else {
             container.innerHTML = `<div class="tutorial-text-content">${item.content || 'නිබන්ධන අන්තර්ගතය.'}</div>`;
         }
         document.getElementById('tutorialModal').classList.add('open');
-    }
+    };
 
-    function closeTutorialModal() {
+    window.closeTutorialModal = function () {
         document.getElementById('tutorialViewerContainer').innerHTML = '';
         document.getElementById('tutorialModal').classList.remove('open');
-    }
+    };
 
-    // Student Personal Study Time Table Builder
+    // Study Time Table Builder
     function renderMyStudyTimetable() {
         const tbody = document.getElementById('myStudyTimetableBody');
         tbody.innerHTML = '';
         if (!myStudySchedule.length) {
-            tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">තවම Study Time එකතු කර නැත. ඉහළින් එකතු කරන්න.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">තවම Study Time එකතු කර නැත.</td></tr>`;
             return;
         }
         myStudySchedule.forEach((slot, i) => {
@@ -1875,7 +1680,7 @@
         });
     }
 
-    function addStudySlot() {
+    window.addStudySlot = function () {
         const day = document.getElementById('studyDayInput').value;
         const time = document.getElementById('studyTimeInput').value.trim();
         const topic = document.getElementById('studyTopicInput').value.trim();
@@ -1889,67 +1694,14 @@
         localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
         studentRef.update({ studySchedule: myStudySchedule }).catch(() => {});
         renderMyStudyTimetable();
-    }
+    };
 
-    function deleteStudySlot(index) {
+    window.deleteStudySlot = function (index) {
         myStudySchedule.splice(index, 1);
         localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
         studentRef.update({ studySchedule: myStudySchedule }).catch(() => {});
         renderMyStudyTimetable();
-    }
-
-    // Working Smart Study Timer
-    let selectedTimerMins = 25;
-    let pomoSeconds = 25 * 60;
-    let pomoInterval = null;
-
-    function updatePomoDisplay() {
-        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
-        const s = String(pomoSeconds % 60).padStart(2, '0');
-        document.getElementById('pomodoroDisplay').textContent = `${m}:${s}`;
-    }
-
-    function setTimerMinutes(mins, btnEl) {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        document.getElementById('pomodoroStartBtn').textContent = 'Start';
-        selectedTimerMins = mins;
-        pomoSeconds = mins * 60;
-        document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
-        if (btnEl) btnEl.classList.add('active');
-        updatePomoDisplay();
-    }
-
-    function togglePomodoro() {
-        const btn = document.getElementById('pomodoroStartBtn');
-        if (pomoInterval !== null) {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
-            btn.textContent = 'Start';
-        } else {
-            btn.textContent = 'Pause';
-            pomoInterval = setInterval(() => {
-                if (pomoSeconds > 0) {
-                    pomoSeconds--;
-                    updatePomoDisplay();
-                } else {
-                    clearInterval(pomoInterval);
-                    pomoInterval = null;
-                    btn.textContent = 'Start';
-                    alert('🎉 පාඩම් කාලය අවසන්! පොඩි විවේකයක් ගන්න.');
-                }
-            }, 1000);
-        }
-    }
-
-    function resetPomodoro() {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        pomoSeconds = selectedTimerMins * 60;
-        document.getElementById('pomodoroStartBtn').textContent = 'Start';
-        updatePomoDisplay();
-    }
-    updatePomoDisplay();
+    };
 
     // Modules & Ring
     function renderModules(mods) {
@@ -1966,9 +1718,7 @@
                         <span class="status-name">${m.name}</span>
                         <span class="status-ratio">${ratioLabel}</span>
                     </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width:${widthPct}%;"></div>
-                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${widthPct}%;"></div></div>
                 </div>`);
         });
     }
@@ -1987,7 +1737,7 @@
     function updateOverallRing(pct) {
         const cleanPct = Math.min(100, Math.max(0, Number(pct || 0)));
         document.getElementById('overallDonut').style.setProperty('--pct', `${cleanPct}%`);
-        document.getElementById('overallPctText').innerText = `${cleanPct}%`;
+        document.getElementById('overallPctText').textContent = `${cleanPct}%`;
     }
 
     // Short Notes & Quiz
@@ -1999,7 +1749,7 @@
             div.className = 'flashcard';
             div.onclick = () => div.classList.toggle('flipped');
             div.innerHTML = `
-                <span class="flashcard-hint">🔄 Tap to Flip</span>
+                <span class="flashcard-hint">🔄 Tap</span>
                 <div class="flashcard-q">${c.q}</div>
                 <div class="flashcard-a">${c.a.replace(/\n/g, '<br>')}</div>`;
             grid.appendChild(div);
@@ -2013,14 +1763,14 @@
     function loadQuizQuestion() {
         quizAnswered = false;
         const item = quizBank[currentQuizIdx % quizBank.length];
-        document.getElementById('quizQuestion').innerText = item.q;
-        document.getElementById('quizFeedback').innerText = '';
+        document.getElementById('quizQuestion').textContent = item.q;
+        document.getElementById('quizFeedback').textContent = '';
         const optContainer = document.getElementById('quizOptions');
         optContainer.innerHTML = '';
         item.options.forEach((opt, i) => {
             const btn = document.createElement('button');
             btn.className = 'quiz-option';
-            btn.innerText = opt;
+            btn.textContent = opt;
             btn.onclick = () => checkQuizAnswer(i, btn);
             optContainer.appendChild(btn);
         });
@@ -2034,42 +1784,38 @@
         if (selectedIdx === item.ans) {
             btnEl.classList.add('correct');
             quizScore += 10;
-            document.getElementById('quizScoreBadge').innerText = `Score: ${quizScore}`;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
             document.getElementById('quizFeedback').style.color = 'var(--green)';
-            document.getElementById('quizFeedback').innerText = '🎉 නිවැරදියි!';
+            document.getElementById('quizFeedback').textContent = '🎉 නිවැරදියි!';
         } else {
             btnEl.classList.add('wrong');
             allBtns[item.ans].classList.add('correct');
             document.getElementById('quizFeedback').style.color = '#ff7b98';
-            document.getElementById('quizFeedback').innerText = '❌ වැරදියි!';
+            document.getElementById('quizFeedback').textContent = '❌ වැරදියි!';
         }
     }
 
-    function nextQuizQuestion() {
+    window.nextQuizQuestion = function () {
         currentQuizIdx++;
         loadQuizQuestion();
-    }
+    };
 
     // Video Modal
-    function openVideoModal(title, ytId) {
-        document.getElementById('modalVideoTitle').innerText = title;
+    window.openVideoModal = function (title, ytId) {
+        document.getElementById('modalVideoTitle').textContent = title;
         document.getElementById('modalVideoFrame').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
         document.getElementById('videoModal').classList.add('open');
-    }
+    };
 
-    function closeVideoModal() {
+    window.closeVideoModal = function () {
         document.getElementById('modalVideoFrame').src = '';
         document.getElementById('videoModal').classList.remove('open');
-    }
+    };
 
     // To-Do List
     function renderTodos(list) {
         const container = document.getElementById('todoListContainer');
         container.innerHTML = '';
-        if (!list.length) {
-            container.innerHTML = `<p style="color:var(--muted);font-size:0.82rem;">තවම tasks එකතු කර නැත.</p>`;
-            return;
-        }
         list.forEach((item, idx) => {
             const row = document.createElement('div');
             row.className = `todo-row ${item.done ? 'done' : ''}`;
@@ -2083,7 +1829,7 @@
         });
     }
 
-    function addTodoItem() {
+    window.addTodoItem = function () {
         const input = document.getElementById('newTodoInput');
         const text = input.value.trim();
         if (!text) return;
@@ -2091,88 +1837,33 @@
         input.value = '';
         renderTodos(currentTodos);
         studentRef.update({ todos: currentTodos }).catch(() => {});
-    }
+    };
 
-    function toggleTodoItem(index) {
+    window.toggleTodoItem = function (index) {
         if (!currentTodos[index]) return;
         currentTodos[index].done = !currentTodos[index].done;
         renderTodos(currentTodos);
         studentRef.update({ todos: currentTodos }).catch(() => {});
-    }
+    };
 
-    function deleteTodoItem(index) {
+    window.deleteTodoItem = function (index) {
         currentTodos.splice(index, 1);
         renderTodos(currentTodos);
         studentRef.update({ todos: currentTodos }).catch(() => {});
-    }
+    };
 
-    // Tab Navigation
-    function switchDashTab(tabId, btnEl) {
+    window.switchDashTab = function (tabId) {
         document.querySelectorAll('.subtab-view').forEach((v) => v.classList.remove('active'));
         document.querySelectorAll('.nav-pill-btn, .mob-nav-item').forEach((b) => b.classList.remove('active'));
         document.getElementById(tabId).classList.add('active');
         document.querySelectorAll(`[data-tab="${tabId}"]`).forEach((el) => el.classList.add('active'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    function triggerNavTab(tabId) {
-        switchDashTab(tabId);
-    }
-
-    // Mini + Full Calendar Renderer
-    let calDate = new Date();
-    const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
-
-    function renderCalendars() {
-        const year = calDate.getFullYear();
-        const month = calDate.getMonth();
-        const label = `${monthNames[month]} ${year}`;
-        document.getElementById('calMonthLabel').textContent = label;
-        document.getElementById('fullCalMonthLabel').textContent = label;
-
-        const firstDayMon = (new Date(year, month, 1).getDay() + 6) % 7;
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const todayObj = new Date();
-        const isCurrentMonth = todayObj.getFullYear() === year && todayObj.getMonth() === month;
-
-        const miniGrid = document.getElementById('calDaysGrid');
-        const fullGrid = document.getElementById('fullCalDaysGrid');
-        miniGrid.innerHTML = '';
-        fullGrid.innerHTML = '';
-
-        for (let i = 0; i < firstDayMon; i++) {
-            miniGrid.insertAdjacentHTML('beforeend', `<span class="cal-day muted">·</span>`);
-            fullGrid.insertAdjacentHTML('beforeend', `<div class="full-cal-cell muted"></div>`);
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-            const isToday = isCurrentMonth && todayObj.getDate() === d;
-            const dayOfWeek = new Date(year, month, d).getDay();
-
-            miniGrid.insertAdjacentHTML('beforeend', `<span class="${isToday ? 'cal-day today' : 'cal-day'}">${d}</span>`);
-
-            let eventTag = '';
-            if (dayOfWeek === 6) eventTag = `<span class="cell-event">ICT Class</span>`;
-            if (dayOfWeek === 0) eventTag = `<span class="cell-event">ICT Class</span>`;
-
-            fullGrid.insertAdjacentHTML('beforeend', `
-                <div class="full-cal-cell ${isToday ? 'today' : ''}">
-                    <span class="cell-num">${d}</span>
-                    ${eventTag}
-                </div>`);
-        }
-    }
-
-    function changeCalMonth(delta) {
-        calDate.setMonth(calDate.getMonth() + delta);
-        renderCalendars();
-    }
-    renderCalendars();
-
-    function logoutStudent() {
+    window.logoutStudent = function () {
         sessionStorage.removeItem('ctech_logged_student');
         window.location.href = 'index.html';
-    }
+    };
 </script>
 </body>
 </html>
