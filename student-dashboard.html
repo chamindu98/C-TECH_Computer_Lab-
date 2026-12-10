@@ -761,11 +761,14 @@
                 <div class="name" id="dashName">Student</div>
                 <div class="meta" id="dashGrade">Grade 10</div>
                 <div class="id-badge" id="dashStudentId">ID: --</div>
+                <div id="sidebarWelcomeNote" style="margin-top:8px;font-size:0.75rem;color:#dbeafe;line-height:1.45;">
+                    සාදරයෙන් පිළිගනිමු!
+                </div>
             </div>
 
-            <!-- Live Analog Clock -->
+            <!-- Live Clock (Profile & Welcome පෙන්වීමෙන් පසු) -->
             <div class="analog-clock-card">
-                <div class="clock-title">🕰️ Live Clock</div>
+                <div class="clock-title">🕰️ Live Clock (Real Time)</div>
                 <div class="clock-face" id="analogClockFace">
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
@@ -1306,50 +1309,62 @@
     // ============================================================
     // 1. ANALOG CLOCK WITH MOVING HANDS
     // ============================================================
-    function buildClockNumbers() {
-        const face = document.getElementById('analogClockFace');
-        if (!face || face.querySelector('.clock-num')) return;
-        const radius = 58;
-        const center = 76;
-        for (let num = 1; num <= 12; num++) {
-            const angleRad = ((num * 30) - 90) * (Math.PI / 180);
-            const x = center + radius * Math.cos(angleRad);
-            const y = center + radius * Math.sin(angleRad);
-            const el = document.createElement('div');
-            el.className = 'clock-num';
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            el.textContent = String(num);
-            face.appendChild(el);
+    function getSriLankaTimeParts() {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Colombo',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+        const parts = formatter.formatToParts(now);
+        const map = {};
+        for (const p of parts) {
+            if (p.type !== 'literal') map[p.type] = p.value;
         }
+        return {
+            year: map.year,
+            month: map.month,
+            day: map.day,
+            hr: Number(map.hour || 0),
+            min: Number(map.minute || 0),
+            sec: Number(map.second || 0)
+        };
     }
 
     function updateAnalogClock() {
-        const now = new Date();
-        const sec = now.getSeconds();
-        const min = now.getMinutes();
-        const hr = now.getHours();
+        const { year, month, day, hr, min, sec } = getSriLankaTimeParts();
 
         const secDeg = sec * 6;
         const minDeg = min * 6 + sec * 0.1;
         const hrDeg = ((hr % 12) * 30) + (min * 0.5);
 
-        document.getElementById('secondHand').style.transform = `rotate(${secDeg}deg)`;
-        document.getElementById('minuteHand').style.transform = `rotate(${minDeg}deg)`;
-        document.getElementById('hourHand').style.transform = `rotate(${hrDeg}deg)`;
+        const secEl = document.getElementById('secondHand');
+        const minEl = document.getElementById('minuteHand');
+        const hrEl = document.getElementById('hourHand');
+        const digClockEl = document.getElementById('digitalClockText');
+        const digDateEl = document.getElementById('digitalDateText');
+
+        if (secEl) secEl.style.transform = `rotate(${secDeg}deg)`;
+        if (minEl) minEl.style.transform = `rotate(${minDeg}deg)`;
+        if (hrEl) hrEl.style.transform = `rotate(${hrDeg}deg)`;
 
         const h12 = String(hr % 12 || 12).padStart(2, '0');
         const mm = String(min).padStart(2, '0');
         const ss = String(sec).padStart(2, '0');
         const ampm = hr >= 12 ? 'PM' : 'AM';
-        document.getElementById('digitalClockText').textContent = `${h12}:${mm}:${ss} ${ampm}`;
-        document.getElementById('digitalDateText').textContent = now.toLocaleDateString('en-CA');
+
+        if (digClockEl) digClockEl.textContent = `${h12}:${mm}:${ss} ${ampm}`;
+        if (digDateEl) digDateEl.textContent = `${year}-${month}-${day}`;
     }
 
     buildClockNumbers();
     updateAnalogClock();
     setInterval(updateAnalogClock, 1000);
-
     // ============================================================
     // 2. WORKING SMART STUDY TIMER
     // ============================================================
