@@ -219,6 +219,14 @@
             display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px;
             background: rgba(255,255,255,0.06); font-size: 0.7rem; color: var(--muted); font-family: monospace;
         }
+        .sidebar-note-box {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line-soft);
+            font-size: 0.75rem;
+            color: #dbeafe;
+            line-height: 1.45;
+        }
 
         /* Analog Clock Card */
         .analog-clock-card {
@@ -757,16 +765,17 @@
     <div class="workspace-grid">
         <!-- Left Sidebar -->
         <aside class="left-rail">
+            <!-- Profile & Welcome Note first -->
             <div class="mini-profile-card">
                 <div class="name" id="dashName">Student</div>
                 <div class="meta" id="dashGrade">Grade 10</div>
                 <div class="id-badge" id="dashStudentId">ID: --</div>
-                <div id="sidebarWelcomeNote" style="margin-top:8px;font-size:0.75rem;color:#dbeafe;line-height:1.45;">
-                    සාදරයෙන් පිළිගනිමු!
+                <div class="sidebar-note-box" id="sidebarWelcomeNote">
+                    සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
                 </div>
             </div>
 
-            <!-- Live Clock (Profile & Welcome පෙන්වීමෙන් පසු) -->
+            <!-- Live Clock -->
             <div class="analog-clock-card">
                 <div class="clock-title">🕰️ Live Clock (Real Time)</div>
                 <div class="clock-face" id="analogClockFace">
@@ -852,7 +861,7 @@
                         <div class="hero-welcome-text">
                             <h1 id="welcomeHeading">Welcome Back!</h1>
                             <span class="grade-pill-tag" id="heroGradeTag">ශ්‍රේණිය: Grade 10</span>
-                            <p>ඔබගේ ශ්‍රේණියට අදාළ පේපර්, නිබන්ධන සහ පාඩම් කාලසටහන මෙතැනින් භාවිත කරන්න.</p>
+                            <p id="teacherNoteText">සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.</p>
                         </div>
                     </div>
 
@@ -926,15 +935,6 @@
                         </div>
                         <p class="ring-caption">පාඩම් ප්‍රගතිය</p>
                     </div>
-                </div>
-
-                <div class="panel-section">
-                    <div class="section-heading" style="margin-bottom:8px;">
-                        <span>📢 ගුරුතුමාගේ විශේෂ පණිවිඩය</span>
-                    </div>
-                    <p id="teacherNoteText" style="color:#dbeafe;font-size:0.9rem;line-height:1.7;">
-                        සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.
-                    </p>
                 </div>
             </section>
 
@@ -1264,6 +1264,10 @@
         { day: "සඳුදා (Monday)", time: "04:30 PM - 06:00 PM", topic: "ICT Theory & Notes" }
     ];
 
+    let visibleTutorials = [];
+    let visibleVideos = [];
+
+    // Profile Photo
     function applyProfilePhoto(photoValue, fallbackName) {
         const imgEl = document.getElementById('heroAvatar');
         if (!imgEl) return;
@@ -1282,14 +1286,51 @@
         imgEl.src = safePhoto;
     }
 
-    // Initial UI Setup
-    const initName = sessionStudent.name || sessionStudent.studentId;
-    document.getElementById('dashName').textContent = initName;
-    document.getElementById('dashGrade').textContent = studentGradeValue;
-    document.getElementById('dashStudentId').textContent = 'ID: ' + sessionStudent.studentId;
-    document.getElementById('welcomeHeading').textContent = `Welcome Back, ${initName}!`;
-    document.getElementById('heroGradeTag').textContent = `ශ්‍රේණිය: ${studentGradeValue}`;
-    applyProfilePhoto(sessionStudent.photo, initName);
+    function syncWelcomeAndProfile(data) {
+        const fullName = (data && data.name) ? String(data.name).trim() : String(sessionStudent.studentId);
+        studentGradeValue = (data && data.grade) ? String(data.grade).trim() : (sessionStudent.grade || 'Grade 10');
+        const attendance = (data && (data.attendance || data.attendance_pct)) ? (data.attendance || data.attendance_pct) : '100%';
+        const marks = (data && (data.last_marks || data.marks)) ? (data.last_marks || data.marks) : 'N/A';
+        const fees = (data && (data.fee_status || data.fees)) ? (data.fee_status || data.fees) : 'ගෙවා ඇත ✅';
+        const dob = (data && data.dob) ? data.dob : '-';
+        const welcomeNote = (data && (data.welcome_note || data.note || data.message))
+            ? (data.welcome_note || data.note || data.message)
+            : 'සාදරයෙන් පිළිගනිමු! ඔබගේ පන්ති කටයුතු සාර්ථකව කරගෙන යන්න.';
+        const photoUrl = (data && (data.photo || data.photoURL || data.avatar))
+            ? (data.photo || data.photoURL || data.avatar)
+            : sessionStudent.photo;
+
+        applyProfilePhoto(photoUrl, fullName);
+
+        document.getElementById('dashName').textContent = fullName;
+        document.getElementById('dashGrade').textContent = studentGradeValue;
+        document.getElementById('dashStudentId').textContent = 'ID: ' + sessionStudent.studentId;
+        document.getElementById('welcomeHeading').textContent = `Welcome Back, ${fullName}!`;
+        document.getElementById('heroGradeTag').textContent = `ශ්‍රේණිය: ${studentGradeValue}`;
+
+        document.getElementById('teacherNoteText').textContent = welcomeNote;
+        const sideNoteEl = document.getElementById('sidebarWelcomeNote');
+        if (sideNoteEl) sideNoteEl.textContent = welcomeNote;
+
+        if (data && (data.note || data.welcome_note)) {
+            addInsideNotification(data.note || data.welcome_note);
+        }
+
+        document.getElementById('badgeAttendance').textContent = attendance;
+        document.getElementById('badgeMarks').textContent = marks;
+        document.getElementById('badgeFees').textContent = fees;
+
+        document.getElementById('profName').textContent = fullName;
+        document.getElementById('profId').textContent = sessionStudent.studentId;
+        document.getElementById('profGrade').textContent = studentGradeValue;
+        document.getElementById('profDob').textContent = dob;
+        document.getElementById('profMarks').textContent = marks;
+        document.getElementById('profAttendance').textContent = attendance;
+        document.getElementById('profFees').textContent = fees;
+    }
+
+    // Immediate Profile & Welcome Note render
+    syncWelcomeAndProfile(sessionStudent);
 
     const savedStudyPlan = localStorage.getItem('ctech_study_plan_' + sessionStudent.studentId);
     if (savedStudyPlan) {
@@ -1307,8 +1348,26 @@
     loadQuizQuestion();
 
     // ============================================================
-    // 1. ANALOG CLOCK WITH MOVING HANDS
+    // 1. REAL-TIME ANALOG + DIGITAL CLOCK (Asia/Colombo)
     // ============================================================
+    function buildClockNumbers() {
+        const face = document.getElementById('analogClockFace');
+        if (!face || face.querySelector('.clock-num')) return;
+        const radius = 58;
+        const center = 76;
+        for (let num = 1; num <= 12; num++) {
+            const angleRad = ((num * 30) - 90) * (Math.PI / 180);
+            const x = center + radius * Math.cos(angleRad);
+            const y = center + radius * Math.sin(angleRad);
+            const el = document.createElement('div');
+            el.className = 'clock-num';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.textContent = String(num);
+            face.appendChild(el);
+        }
+    }
+
     function getSriLankaTimeParts() {
         const now = new Date();
         const formatter = new Intl.DateTimeFormat('en-GB', {
@@ -1365,8 +1424,9 @@
     buildClockNumbers();
     updateAnalogClock();
     setInterval(updateAnalogClock, 1000);
+
     // ============================================================
-    // 2. WORKING SMART STUDY TIMER
+    // 2. WORKING SMART STUDY TIMER (Start / Pause / Reset)
     // ============================================================
     window.selectedTimerMins = 25;
     window.pomoSeconds = 25 * 60;
@@ -1433,65 +1493,91 @@
     // 3. MINI + FULL CALENDAR RENDERER
     // ============================================================
     window.calDate = new Date();
-    const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+    const monthNames = [
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+    ];
 
     function renderCalendars() {
+        if (!(window.calDate instanceof Date) || isNaN(window.calDate.getTime())) {
+            window.calDate = new Date();
+        }
+
         const year = window.calDate.getFullYear();
         const month = window.calDate.getMonth();
         const label = `${monthNames[month]} ${year}`;
-        document.getElementById('calMonthLabel').textContent = label;
-        document.getElementById('fullCalMonthLabel').textContent = label;
+
+        const calMonthEl = document.getElementById('calMonthLabel');
+        const fullCalMonthEl = document.getElementById('fullCalMonthLabel');
+        const miniGrid = document.getElementById('calDaysGrid');
+        const fullGrid = document.getElementById('fullCalDaysGrid');
+
+        if (calMonthEl) calMonthEl.textContent = label;
+        if (fullCalMonthEl) fullCalMonthEl.textContent = label;
+        if (!miniGrid && !fullGrid) return;
 
         const firstDayMon = (new Date(year, month, 1).getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const todayObj = new Date();
         const isCurrentMonth = todayObj.getFullYear() === year && todayObj.getMonth() === month;
 
-        const miniGrid = document.getElementById('calDaysGrid');
-        const fullGrid = document.getElementById('fullCalDaysGrid');
-        miniGrid.innerHTML = '';
-        fullGrid.innerHTML = '';
+        if (miniGrid) miniGrid.innerHTML = '';
+        if (fullGrid) fullGrid.innerHTML = '';
+
+        const miniFrag = document.createDocumentFragment();
+        const fullFrag = document.createDocumentFragment();
 
         for (let i = 0; i < firstDayMon; i++) {
-            const mPad = document.createElement('span');
-            mPad.className = 'cal-day muted';
-            mPad.textContent = '·';
-            miniGrid.appendChild(mPad);
-
-            const fPad = document.createElement('div');
-            fPad.className = 'full-cal-cell muted';
-            fullGrid.appendChild(fPad);
+            if (miniGrid) {
+                const mPad = document.createElement('span');
+                mPad.className = 'cal-day muted';
+                mPad.textContent = '·';
+                miniFrag.appendChild(mPad);
+            }
+            if (fullGrid) {
+                const fPad = document.createElement('div');
+                fPad.className = 'full-cal-cell muted';
+                fullFrag.appendChild(fPad);
+            }
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
             const isToday = isCurrentMonth && todayObj.getDate() === d;
             const dayOfWeek = new Date(year, month, d).getDay();
 
-            const mDay = document.createElement('span');
-            mDay.className = isToday ? 'cal-day today' : 'cal-day';
-            mDay.textContent = String(d);
-            miniGrid.appendChild(mDay);
-
-            const fCell = document.createElement('div');
-            fCell.className = isToday ? 'full-cal-cell today' : 'full-cal-cell';
-
-            const numSpan = document.createElement('span');
-            numSpan.className = 'cell-num';
-            numSpan.textContent = String(d);
-            fCell.appendChild(numSpan);
-
-            if (dayOfWeek === 6 || dayOfWeek === 0) {
-                const ev = document.createElement('span');
-                ev.className = 'cell-event';
-                ev.textContent = 'ICT Class';
-                fCell.appendChild(ev);
+            if (miniGrid) {
+                const mDay = document.createElement('span');
+                mDay.className = isToday ? 'cal-day today' : 'cal-day';
+                mDay.textContent = String(d);
+                miniFrag.appendChild(mDay);
             }
-            fullGrid.appendChild(fCell);
+
+            if (fullGrid) {
+                const fCell = document.createElement('div');
+                fCell.className = isToday ? 'full-cal-cell today' : 'full-cal-cell';
+
+                const numSpan = document.createElement('span');
+                numSpan.className = 'cell-num';
+                numSpan.textContent = String(d);
+                fCell.appendChild(numSpan);
+
+                if (dayOfWeek === 6 || dayOfWeek === 0) {
+                    const ev = document.createElement('span');
+                    ev.className = 'cell-event';
+                    ev.textContent = 'ICT Class';
+                    fCell.appendChild(ev);
+                }
+                fullFrag.appendChild(fCell);
+            }
         }
+
+        if (miniGrid) miniGrid.appendChild(miniFrag);
+        if (fullGrid) fullGrid.appendChild(fullFrag);
     }
 
     window.changeCalMonth = function (delta) {
-        window.calDate = new Date(window.calDate.getFullYear(), window.calDate.getMonth() + delta, 1);
+        const step = Number(delta) || 0;
+        window.calDate = new Date(window.calDate.getFullYear(), window.calDate.getMonth() + step, 1);
         renderCalendars();
     };
 
@@ -1540,42 +1626,13 @@
 
     studentRef.on('value', (snapshot) => {
         const data = snapshot.val();
-        if (!data || !data.password || data.status === 'blocked') {
+        if (!data) return;
+        if (data.status === 'blocked') {
             logoutStudent();
             return;
         }
 
-        const fullName = data.name || sessionStudent.studentId;
-        studentGradeValue = data.grade || sessionStudent.grade || 'Grade 10';
-        const attendance = data.attendance || '100%';
-        const marks = data.last_marks || 'N/A';
-        const fees = data.fee_status || 'ගෙවා ඇත ✅';
-        const dob = data.dob || '-';
-        const note = data.note || '';
-
-        document.getElementById('dashName').textContent = fullName;
-        document.getElementById('dashGrade').textContent = studentGradeValue;
-        document.getElementById('dashStudentId').textContent = 'ID: ' + sessionStudent.studentId;
-        document.getElementById('welcomeHeading').textContent = `Welcome Back, ${fullName}!`;
-        document.getElementById('heroGradeTag').textContent = `ශ්‍රේණිය: ${studentGradeValue}`;
-        applyProfilePhoto(data.photo, fullName);
-
-        document.getElementById('badgeAttendance').textContent = attendance;
-        document.getElementById('badgeMarks').textContent = marks;
-        document.getElementById('badgeFees').textContent = fees;
-
-        if (note) {
-            document.getElementById('teacherNoteText').textContent = note;
-            addInsideNotification(note);
-        }
-
-        document.getElementById('profName').textContent = fullName;
-        document.getElementById('profId').textContent = sessionStudent.studentId;
-        document.getElementById('profGrade').textContent = studentGradeValue;
-        document.getElementById('profDob').textContent = dob;
-        document.getElementById('profMarks').textContent = marks;
-        document.getElementById('profAttendance').textContent = attendance;
-        document.getElementById('profFees').textContent = fees;
+        syncWelcomeAndProfile(data);
 
         const rawMods = toArray(data.modules);
         const mods = rawMods.length ? rawMods : defaultModules;
@@ -1592,6 +1649,8 @@
             renderMyStudyTimetable();
         }
         renderGradeFilteredContent();
+    }, (err) => {
+        console.error('Student DB sync error:', err);
     });
 
     db.ref('classroom_resources').on('value', (snap) => {
@@ -1615,6 +1674,8 @@
         if (res.videos !== undefined) allVideos = toArray(res.videos);
         if (res.assignments !== undefined) allAssignments = toArray(res.assignments);
         renderGradeFilteredContent();
+    }, (err) => {
+        console.error('Classroom resources sync error:', err);
     });
 
     window.selectGradeFilter = function (gradeKey, btnEl) {
@@ -1630,9 +1691,6 @@
         return String(itemGrade).toLowerCase().includes(String(target).toLowerCase()) ||
                String(target).toLowerCase().includes(String(itemGrade).toLowerCase());
     }
-
-    let visibleTutorials = [];
-    let visibleVideos = [];
 
     function renderGradeFilteredContent() {
         const label = selectedGradeFilter === 'MY_GRADE' ? studentGradeValue : selectedGradeFilter;
