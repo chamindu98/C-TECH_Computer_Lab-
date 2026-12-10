@@ -32,11 +32,7 @@
             --radius-md: 14px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             min-height: 100vh;
@@ -60,7 +56,6 @@
             overflow: hidden;
         }
 
-        /* Top Bar */
         .topbar {
             display: flex;
             align-items: center;
@@ -85,12 +80,7 @@
             text-decoration: none;
         }
 
-        .nav-pills {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
+        .nav-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .nav-pill-btn {
             padding: 8px 13px;
@@ -104,7 +94,6 @@
             cursor: pointer;
             transition: 0.2s ease;
         }
-
         .nav-pill-btn:hover { color: #fff; border-color: rgba(66, 232, 255, 0.45); }
         .nav-pill-btn.active {
             background: linear-gradient(135deg, var(--cyan), #7af2ff);
@@ -157,7 +146,17 @@
         }
         .logout-btn:hover { background: #ff4757; color: #fff; }
 
-        /* Inside Notification Bar & Box */
+        .sync-status-bar {
+            display: none;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 71, 87, 0.14);
+            border: 1px solid rgba(255, 71, 87, 0.45);
+            color: #ffb3bf;
+            font-size: 0.8rem;
+        }
+        .sync-status-bar.show { display: block; }
+
         .inside-notif-strip {
             display: none;
             align-items: center;
@@ -189,14 +188,12 @@
             line-height: 1.5;
         }
 
-        /* Workspace Grid */
         .workspace-grid {
             display: grid;
             grid-template-columns: 295px minmax(0, 1fr);
             min-height: 760px;
         }
 
-        /* Left Sidebar */
         .left-rail {
             padding: 18px 15px;
             border-right: 1px solid var(--line);
@@ -220,274 +217,84 @@
             background: rgba(255,255,255,0.06); font-size: 0.7rem; color: var(--muted); font-family: monospace;
         }
         .sidebar-note-box {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid var(--line-soft);
-            font-size: 0.75rem;
-            color: #dbeafe;
-            line-height: 1.45;
+            margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft);
+            font-size: 0.75rem; color: #dbeafe; line-height: 1.45;
         }
 
-        /* Analog Clock Card */
         .analog-clock-card {
             background: linear-gradient(145deg, rgba(13, 25, 56, 0.95), rgba(8, 15, 36, 0.98));
             border: 1px solid rgba(66, 232, 255, 0.35);
             border-radius: var(--radius-lg);
             padding: 16px 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
         }
-
-        .clock-title {
-            font-size: 0.76rem;
-            font-weight: 800;
-            color: var(--cyan);
-            margin-bottom: 10px;
-        }
-
+        .clock-title { font-size: 0.76rem; font-weight: 800; color: var(--cyan); margin-bottom: 10px; }
         .clock-face {
-            position: relative;
-            width: 152px;
-            height: 152px;
-            border-radius: 50%;
-            background:
-                radial-gradient(circle, rgba(16, 32, 70, 0.95) 62%, rgba(6, 12, 28, 1) 100%);
+            position: relative; width: 152px; height: 152px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 32, 70, 0.95) 62%, rgba(6, 12, 28, 1) 100%);
             border: 3px solid var(--cyan);
-            box-shadow:
-                0 0 24px rgba(66, 232, 255, 0.22),
-                inset 0 0 18px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 0 24px rgba(66, 232, 255, 0.22), inset 0 0 18px rgba(0, 0, 0, 0.75);
         }
-
         .clock-num {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            margin-left: -12px;
-            margin-top: -12px;
-            line-height: 24px;
-            text-align: center;
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: #e2e8f0;
+            position: absolute; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px;
+            line-height: 24px; text-align: center; font-size: 0.75rem; font-weight: 800; color: #e2e8f0;
         }
-
-        .hand {
-            position: absolute;
-            left: 50%;
-            bottom: 50%;
-            transform-origin: 50% 100%;
-            border-radius: 999px;
-        }
-
-        .hour-hand {
-            width: 4.5px;
-            height: 38px;
-            margin-left: -2.25px;
-            background: #ffffff;
-            z-index: 3;
-        }
-
-        .minute-hand {
-            width: 3px;
-            height: 54px;
-            margin-left: -1.5px;
-            background: var(--cyan);
-            z-index: 4;
-        }
-
-        .second-hand {
-            width: 1.8px;
-            height: 62px;
-            margin-left: -0.9px;
-            background: var(--red);
-            z-index: 5;
-        }
-
+        .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 999px; }
+        .hour-hand { width: 4.5px; height: 38px; margin-left: -2.25px; background: #ffffff; z-index: 3; }
+        .minute-hand { width: 3px; height: 54px; margin-left: -1.5px; background: var(--cyan); z-index: 4; }
+        .second-hand { width: 1.8px; height: 62px; margin-left: -0.9px; background: var(--red); z-index: 5; }
         .clock-center-pin {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 10px;
-            height: 10px;
-            margin-left: -5px;
-            margin-top: -5px;
-            border-radius: 50%;
-            background: var(--cyan);
-            border: 2px solid #050816;
-            z-index: 6;
+            position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+            margin-left: -5px; margin-top: -5px; border-radius: 50%;
+            background: var(--cyan); border: 2px solid #050816; z-index: 6;
         }
+        .digital-clock-readout { margin-top: 11px; font-family: monospace; font-size: 1.05rem; font-weight: 900; color: #fff; letter-spacing: 1px; }
+        .digital-date-readout { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-        .digital-clock-readout {
-            margin-top: 11px;
-            font-family: monospace;
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: #fff;
-            letter-spacing: 1px;
-        }
-
-        .digital-date-readout {
-            font-size: 0.72rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        /* Study Timer Card */
         .study-timer-card {
             background: linear-gradient(145deg, rgba(15, 29, 64, 0.94), rgba(24, 14, 52, 0.9));
             border: 1px solid rgba(155, 92, 255, 0.45);
-            border-radius: var(--radius-lg);
-            padding: 15px 12px;
-            text-align: center;
+            border-radius: var(--radius-lg); padding: 15px 12px; text-align: center;
         }
-
         .timer-label { font-size: 0.78rem; color: var(--cyan); font-weight: 800; }
-        .timer-display {
-            font-size: 2rem;
-            font-weight: 900;
-            font-family: monospace;
-            color: #fff;
-            margin: 6px 0;
-        }
-
-        .timer-presets {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
+        .timer-display { font-size: 2rem; font-weight: 900; font-family: monospace; color: #fff; margin: 6px 0; }
+        .timer-presets { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
         .preset-chip {
-            padding: 4px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--line-soft);
-            background: rgba(255,255,255,0.06);
-            color: var(--muted);
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
+            padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-soft);
+            background: rgba(255,255,255,0.06); color: var(--muted); font-size: 0.72rem; font-weight: 800; cursor: pointer;
         }
-        .preset-chip.active {
-            background: rgba(66, 232, 255, 0.22);
-            color: var(--cyan);
-            border-color: var(--cyan);
-        }
-
-        .timer-controls {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .timer-btn {
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: none;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .preset-chip.active { background: rgba(66, 232, 255, 0.22); color: var(--cyan); border-color: var(--cyan); }
+        .timer-controls { display: flex; justify-content: center; gap: 8px; }
+        .timer-btn { padding: 8px 16px; border-radius: 10px; border: none; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
         .timer-btn.start { background: var(--green); color: #03101a; }
         .timer-btn.reset { background: rgba(255,255,255,0.14); color: #fff; }
 
-        /* Mini Calendar */
-        .mini-cal-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 13px;
-        }
-
-        .cal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
+        .mini-cal-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 13px; }
+        .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.78rem; font-weight: 800; color: #fff; }
         .cal-nav-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            border: 1px solid var(--line-soft);
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--cyan);
-            cursor: pointer;
-            font-weight: 900;
-            font-size: 0.9rem;
+            width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-soft);
+            background: rgba(255, 255, 255, 0.08); color: var(--cyan); cursor: pointer; font-weight: 900; font-size: 0.9rem;
         }
-
-        .cal-weekdays, .cal-days {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            text-align: center;
-        }
-
-        .cal-weekdays span {
-            font-size: 0.68rem;
-            color: var(--cyan);
-            font-weight: 800;
-            padding-bottom: 4px;
-        }
-
-        .cal-day {
-            font-size: 0.75rem;
-            padding: 6px 0;
-            border-radius: 7px;
-            color: #e2e8f0;
-            font-weight: 700;
-            background: rgba(255,255,255,0.02);
-        }
+        .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-weekdays span { font-size: 0.68rem; color: var(--cyan); font-weight: 800; padding-bottom: 4px; }
+        .cal-day { font-size: 0.75rem; padding: 6px 0; border-radius: 7px; color: #e2e8f0; font-weight: 700; background: rgba(255,255,255,0.02); }
         .cal-day.muted { opacity: 0.2; background: none; }
-        .cal-day.today {
-            background: linear-gradient(135deg, var(--cyan), var(--blue));
-            color: #03101a;
-            font-weight: 900;
-        }
+        .cal-day.today { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #03101a; font-weight: 900; }
 
-        /* Main Canvas */
-        .main-canvas {
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+        .main-canvas { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
 
-        /* Hero Welcome + Large Profile Photo */
         .hero-welcome-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 18px;
-            padding: 20px 22px;
-            border-radius: var(--radius-lg);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+            padding: 20px 22px; border-radius: var(--radius-lg);
             background: linear-gradient(135deg, rgba(16, 31, 67, 0.92), rgba(22, 15, 52, 0.88));
             border: 1px solid var(--line);
         }
-
         .hero-left-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-
         .hero-avatar-ring {
-            position: relative;
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--cyan), var(--violet), var(--orange));
-            flex-shrink: 0;
+            position: relative; width: 96px; height: 96px; border-radius: 50%; padding: 4px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet), var(--orange)); flex-shrink: 0;
         }
-        .hero-avatar-ring img {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b1329; display: block;
-        }
-
+        .hero-avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b1329; display: block; }
         .hero-welcome-text h1 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); font-weight: 900; color: #fff; }
         .grade-pill-tag {
             display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
@@ -503,33 +310,20 @@
         }
         .q-badge strong { color: var(--cyan); }
 
-        /* Live Class Banner */
         .live-class-banner {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-            padding: 16px 20px;
-            border-radius: var(--radius-lg);
+            display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+            padding: 16px 20px; border-radius: var(--radius-lg);
             background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(155, 92, 255, 0.22), rgba(13, 24, 52, 0.95));
             border: 1px solid rgba(255, 78, 205, 0.5);
         }
         .live-class-banner.active { display: flex; }
-
         .join-live-btn {
             padding: 10px 20px; border-radius: 999px; border: none;
             background: linear-gradient(135deg, #ff4757, #ff4ecd); color: #fff;
             font-family: inherit; font-size: 0.84rem; font-weight: 800; text-decoration: none;
         }
 
-        /* Quick Tools Grid */
-        .quick-tools-grid {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 10px;
-        }
-
+        .quick-tools-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
         .tool-shortcut-card {
             background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
             padding: 13px 10px; text-align: center; cursor: pointer; transition: 0.2s ease;
@@ -539,30 +333,20 @@
         .tool-title { font-size: 0.8rem; font-weight: 800; color: #fff; }
         .tool-desc { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 
-        /* Panel Section */
-        .panel-section {
-            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px;
-        }
-
+        .panel-section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; }
         .section-heading {
             font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 14px;
             display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
         }
 
-        /* Status Bars */
-        .status-grid {
-            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-        }
-        .status-tile {
-            background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 12px 14px;
-        }
+        .status-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .status-tile { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 12px 14px; }
         .status-top { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 0.78rem; }
         .status-name { font-weight: 700; color: #e2e8f0; }
         .status-ratio { font-family: monospace; font-size: 0.75rem; color: var(--green); font-weight: 700; }
         .progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(85, 242, 164, 0.12); overflow: hidden; }
         .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, var(--green)); }
 
-        /* Bottom Grid */
         .bottom-split { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 18px; }
         .todo-box-inner { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 15px; }
         .todo-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
@@ -583,7 +367,6 @@
             background: rgba(4, 9, 22, 0.92); color: #fff; font-family: inherit; font-size: 0.83rem; outline: none;
         }
         .todo-input { flex: 1; }
-
         .add-pill-btn {
             padding: 9px 16px; border-radius: 10px; border: none;
             background: linear-gradient(135deg, var(--violet), var(--blue)); color: #fff;
@@ -646,7 +429,6 @@
         .flashcard.flipped .flashcard-q { display: none; }
         .flashcard.flipped .flashcard-a { display: block; }
 
-        /* Full Calendar */
         .full-cal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
         .full-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
         .full-cal-dayname {
@@ -662,14 +444,12 @@
         .cell-num { font-size: 0.82rem; font-weight: 800; color: #fff; }
         .cell-event { font-size: 0.65rem; padding: 2px 5px; border-radius: 4px; background: rgba(155, 92, 255, 0.25); color: #e9d5ff; margin-top: 3px; }
 
-        /* Study Time Table Builder */
         .study-builder-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
         .timetable-wrap { overflow-x: auto; }
         .smart-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
         .smart-table th, .smart-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line-soft); }
         .smart-table th { background: rgba(66, 232, 255, 0.08); color: var(--cyan); font-weight: 800; }
 
-        /* Modals */
         .modal-backdrop {
             position: fixed; inset: 0; background: rgba(2, 5, 14, 0.88); backdrop-filter: blur(8px);
             display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
@@ -697,7 +477,6 @@
         .quiz-option.correct { background: rgba(85, 242, 164, 0.2); border-color: var(--green); color: var(--green); }
         .quiz-option.wrong { background: rgba(255, 71, 87, 0.2); border-color: var(--red); color: #ff7b98; }
 
-        /* Mobile Bottom Nav */
         .mobile-bottom-nav {
             display: none; position: fixed; bottom: 0; left: 0; right: 0;
             background: rgba(6, 12, 28, 0.97); backdrop-filter: blur(18px);
@@ -763,9 +542,7 @@
     </header>
 
     <div class="workspace-grid">
-        <!-- Left Sidebar -->
         <aside class="left-rail">
-            <!-- Profile & Welcome Note first -->
             <div class="mini-profile-card">
                 <div class="name" id="dashName">Student</div>
                 <div class="meta" id="dashGrade">Grade 10</div>
@@ -775,7 +552,6 @@
                 </div>
             </div>
 
-            <!-- Live Clock -->
             <div class="analog-clock-card">
                 <div class="clock-title">🕰️ Live Clock (Real Time)</div>
                 <div class="clock-face" id="analogClockFace">
@@ -788,7 +564,6 @@
                 <div class="digital-date-readout" id="digitalDateText"></div>
             </div>
 
-            <!-- Working Smart Study Timer -->
             <div class="study-timer-card">
                 <div class="timer-label">⏱️ Smart Study Timer</div>
                 <div class="timer-display" id="pomodoroDisplay">25:00</div>
@@ -803,7 +578,6 @@
                 </div>
             </div>
 
-            <!-- Working Mini Calendar -->
             <div class="mini-cal-card">
                 <div class="cal-header">
                     <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
@@ -817,10 +591,9 @@
             </div>
         </aside>
 
-        <!-- Right Main Workspace -->
         <main class="main-canvas">
+            <div class="sync-status-bar" id="syncStatusBar"></div>
 
-            <!-- Inside-Layout Notification Strip & Drawer -->
             <div class="inside-notif-strip" id="insideNotifStrip">
                 <div>
                     <strong style="color:var(--cyan);font-size:0.82rem;">🔔 නව පණිවිඩයක්:</strong>
@@ -839,7 +612,6 @@
                 </div>
             </div>
 
-            <!-- Conditional Live Class Banner -->
             <div class="live-class-banner" id="liveClassBanner">
                 <div>
                     <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,71,87,0.25);color:#ff7b98;font-size:0.72rem;font-weight:800;margin-bottom:4px;">● LIVE CLASS</span>
@@ -1093,12 +865,10 @@
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
 </div>
 
-<!-- Mobile Bottom Nav -->
 <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="mob-nav-item active" data-tab="overviewTab" onclick="switchDashTab('overviewTab', this)">
         <span class="ico">🏠</span><span>Home</span>
@@ -1120,7 +890,6 @@
     </button>
 </nav>
 
-<!-- Video Modal -->
 <div class="modal-backdrop" id="videoModal">
     <div class="modal-box">
         <div class="modal-top">
@@ -1133,7 +902,6 @@
     </div>
 </div>
 
-<!-- View-Only Tutorial Reader Modal -->
 <div class="modal-backdrop" id="tutorialModal" oncontextmenu="return false;">
     <div class="modal-box">
         <div class="modal-top">
@@ -1177,7 +945,14 @@
         return [];
     }
 
-    // Safe Session Check
+    function showSyncWarning(msg) {
+        const bar = document.getElementById('syncStatusBar');
+        if (!bar) return;
+        bar.textContent = msg;
+        bar.classList.add('show');
+    }
+
+    // Session Check with safe fallback for standalone testing
     let sessionStudent = null;
     try {
         const rawSession = sessionStorage.getItem('ctech_logged_student');
@@ -1190,24 +965,33 @@
 
     const validIdPattern = /^[^.#$[\]/]+$/;
     if (!sessionStudent || !sessionStudent.studentId || !validIdPattern.test(String(sessionStudent.studentId))) {
-        sessionStorage.removeItem('ctech_logged_student');
-        window.location.href = 'index.html';
+        sessionStudent = { studentId: 'DEMO-01', name: 'Sample Student', grade: 'Grade 10' };
+        showSyncWarning('⚠️ Login session හමු නොවූ බැවින් Preview Mode ක්‍රියාත්මක වේ. සැබෑ student data සඳහා index.html හරහා log වන්න.');
     }
 
-    // Firebase Init
+    // Firebase Init (include databaseURL for RTDB reliability)
     const firebaseConfig = {
         apiKey: "AIzaSyAtfTwhOmDOLAxxTdXQKwaMNthLMpRgBjQ",
         authDomain: "ctech-counter.firebaseapp.com",
+        databaseURL: "https://ctech-counter-default-rtdb.firebaseio.com",
         projectId: "ctech-counter",
         storageBucket: "ctech-counter.firebasestorage.app",
         messagingSenderId: "892307263196",
         appId: "1:892307263196:web:bf443261191503be652e19"
     };
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
+
+    let db = null;
+    let studentRef = null;
+    try {
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.database();
+        studentRef = db.ref('students/' + String(sessionStudent.studentId));
+    } catch (e) {
+        console.error('Firebase init error:', e);
+        showSyncWarning('⚠️ Firebase සම්බන්ධතාවයේ ගැටලුවක් ඇත. Local storage මගින් වැඩ කරයි.');
     }
-    const db = firebase.database();
-    const studentRef = db.ref('students/' + String(sessionStudent.studentId));
 
     let studentGradeValue = sessionStudent.grade || 'Grade 10';
     let selectedGradeFilter = 'MY_GRADE';
@@ -1267,7 +1051,6 @@
     let visibleTutorials = [];
     let visibleVideos = [];
 
-    // Profile Photo
     function applyProfilePhoto(photoValue, fallbackName) {
         const imgEl = document.getElementById('heroAvatar');
         if (!imgEl) return;
@@ -1329,8 +1112,15 @@
         document.getElementById('profFees').textContent = fees;
     }
 
-    // Immediate Profile & Welcome Note render
     syncWelcomeAndProfile(sessionStudent);
+
+    const savedTodos = localStorage.getItem('ctech_todos_' + sessionStudent.studentId);
+    if (savedTodos) {
+        try {
+            const parsedTodos = JSON.parse(savedTodos);
+            if (Array.isArray(parsedTodos)) currentTodos = parsedTodos;
+        } catch (e) {}
+    }
 
     const savedStudyPlan = localStorage.getItem('ctech_study_plan_' + sessionStudent.studentId);
     if (savedStudyPlan) {
@@ -1347,9 +1137,7 @@
     renderMyStudyTimetable();
     loadQuizQuestion();
 
-    // ============================================================
-    // 1. REAL-TIME ANALOG + DIGITAL CLOCK (Asia/Colombo)
-    // ============================================================
+    // 1. Real-Time Analog + Digital Clock
     function buildClockNumbers() {
         const face = document.getElementById('analogClockFace');
         if (!face || face.querySelector('.clock-num')) return;
@@ -1372,12 +1160,8 @@
         const now = new Date();
         const formatter = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Asia/Colombo',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
             hour12: false
         });
         const parts = formatter.formatToParts(now);
@@ -1386,18 +1170,13 @@
             if (p.type !== 'literal') map[p.type] = p.value;
         }
         return {
-            year: map.year,
-            month: map.month,
-            day: map.day,
-            hr: Number(map.hour || 0),
-            min: Number(map.minute || 0),
-            sec: Number(map.second || 0)
+            year: map.year, month: map.month, day: map.day,
+            hr: Number(map.hour || 0), min: Number(map.minute || 0), sec: Number(map.second || 0)
         };
     }
 
     function updateAnalogClock() {
         const { year, month, day, hr, min, sec } = getSriLankaTimeParts();
-
         const secDeg = sec * 6;
         const minDeg = min * 6 + sec * 0.1;
         const hrDeg = ((hr % 12) * 30) + (min * 0.5);
@@ -1425,9 +1204,7 @@
     updateAnalogClock();
     setInterval(updateAnalogClock, 1000);
 
-    // ============================================================
-    // 2. WORKING SMART STUDY TIMER (Start / Pause / Reset)
-    // ============================================================
+    // 2. Smart Study Timer
     window.selectedTimerMins = 25;
     window.pomoSeconds = 25 * 60;
     window.pomoInterval = null;
@@ -1489,9 +1266,7 @@
 
     updatePomoDisplay();
 
-    // ============================================================
-    // 3. MINI + FULL CALENDAR RENDERER
-    // ============================================================
+    // 3. Mini + Full Calendar
     window.calDate = new Date();
     const monthNames = [
         "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
@@ -1502,7 +1277,6 @@
         if (!(window.calDate instanceof Date) || isNaN(window.calDate.getTime())) {
             window.calDate = new Date();
         }
-
         const year = window.calDate.getFullYear();
         const month = window.calDate.getMonth();
         const label = `${monthNames[month]} ${year}`;
@@ -1583,9 +1357,7 @@
 
     renderCalendars();
 
-    // ============================================================
-    // 4. FIREBASE SYNC & GRADE RESOURCES
-    // ============================================================
+    // 4. Firebase Sync
     let lastNotifText = "";
     let notifHistory = [];
 
@@ -1624,59 +1396,63 @@
         badge.classList.remove('show');
     };
 
-    studentRef.on('value', (snapshot) => {
-        const data = snapshot.val();
-        if (!data) return;
-        if (data.status === 'blocked') {
-            logoutStudent();
-            return;
-        }
+    if (studentRef && db) {
+        studentRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            if (data.status === 'blocked') {
+                logoutStudent();
+                return;
+            }
 
-        syncWelcomeAndProfile(data);
+            syncWelcomeAndProfile(data);
 
-        const rawMods = toArray(data.modules);
-        const mods = rawMods.length ? rawMods : defaultModules;
-        renderModules(mods);
-        updateOverallRing(calculateOverallPercent(data, mods));
+            const rawMods = toArray(data.modules);
+            const mods = rawMods.length ? rawMods : defaultModules;
+            renderModules(mods);
+            updateOverallRing(calculateOverallPercent(data, mods));
 
-        if (data.todos !== undefined) {
-            currentTodos = toArray(data.todos);
-            renderTodos(currentTodos);
-        }
-        if (data.studySchedule !== undefined) {
-            myStudySchedule = toArray(data.studySchedule);
-            localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
-            renderMyStudyTimetable();
-        }
-        renderGradeFilteredContent();
-    }, (err) => {
-        console.error('Student DB sync error:', err);
-    });
+            if (data.todos !== undefined) {
+                currentTodos = toArray(data.todos);
+                localStorage.setItem('ctech_todos_' + sessionStudent.studentId, JSON.stringify(currentTodos));
+                renderTodos(currentTodos);
+            }
+            if (data.studySchedule !== undefined) {
+                myStudySchedule = toArray(data.studySchedule);
+                localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
+                renderMyStudyTimetable();
+            }
+            renderGradeFilteredContent();
+        }, (err) => {
+            console.error('Student DB sync error:', err);
+            showSyncWarning('⚠️ Database sync error: ' + (err.message || 'Permission denied'));
+        });
 
-    db.ref('classroom_resources').on('value', (snap) => {
-        const res = snap.val();
-        if (!res) return;
+        db.ref('classroom_resources').on('value', (snap) => {
+            const res = snap.val();
+            if (!res) return;
 
-        const liveBanner = document.getElementById('liveClassBanner');
-        const safeLiveLink = sanitizeUrl(res.live_link);
-        if (res.live_active === true && safeLiveLink) {
-            liveBanner.classList.add('active');
-            document.getElementById('liveJoinLink').href = safeLiveLink;
-            if (res.live_title) document.getElementById('liveClassTitle').textContent = res.live_title;
-            if (res.live_time) document.getElementById('liveCountdown').textContent = res.live_time;
-        } else {
-            liveBanner.classList.remove('active');
-        }
+            const liveBanner = document.getElementById('liveClassBanner');
+            const safeLiveLink = sanitizeUrl(res.live_link);
+            if (res.live_active === true && safeLiveLink) {
+                liveBanner.classList.add('active');
+                document.getElementById('liveJoinLink').href = safeLiveLink;
+                if (res.live_title) document.getElementById('liveClassTitle').textContent = res.live_title;
+                if (res.live_time) document.getElementById('liveCountdown').textContent = res.live_time;
+            } else {
+                liveBanner.classList.remove('active');
+            }
 
-        if (res.broadcast_message) addInsideNotification(res.broadcast_message);
-        if (res.papers !== undefined) allPapers = toArray(res.papers);
-        if (res.tutorials !== undefined) allTutorials = toArray(res.tutorials);
-        if (res.videos !== undefined) allVideos = toArray(res.videos);
-        if (res.assignments !== undefined) allAssignments = toArray(res.assignments);
-        renderGradeFilteredContent();
-    }, (err) => {
-        console.error('Classroom resources sync error:', err);
-    });
+            if (res.broadcast_message) addInsideNotification(res.broadcast_message);
+            if (res.papers !== undefined) allPapers = toArray(res.papers);
+            if (res.tutorials !== undefined) allTutorials = toArray(res.tutorials);
+            if (res.videos !== undefined) allVideos = toArray(res.videos);
+            if (res.assignments !== undefined) allAssignments = toArray(res.assignments);
+            renderGradeFilteredContent();
+        }, (err) => {
+            console.error('Classroom resources sync error:', err);
+        });
+    }
 
     window.selectGradeFilter = function (gradeKey, btnEl) {
         selectedGradeFilter = gradeKey;
@@ -1794,7 +1570,6 @@
         document.getElementById('tutorialModal').classList.remove('open');
     };
 
-    // Study Time Table Builder
     function renderMyStudyTimetable() {
         const tbody = document.getElementById('myStudyTimetableBody');
         tbody.innerHTML = '';
@@ -1813,6 +1588,13 @@
         });
     }
 
+    function persistStudySchedule() {
+        localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
+        if (studentRef) {
+            studentRef.update({ studySchedule: myStudySchedule }).catch(() => {});
+        }
+    }
+
     window.addStudySlot = function () {
         const day = document.getElementById('studyDayInput').value;
         const time = document.getElementById('studyTimeInput').value.trim();
@@ -1824,19 +1606,16 @@
         myStudySchedule.push({ day, time, topic });
         document.getElementById('studyTimeInput').value = '';
         document.getElementById('studyTopicInput').value = '';
-        localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
-        studentRef.update({ studySchedule: myStudySchedule }).catch(() => {});
+        persistStudySchedule();
         renderMyStudyTimetable();
     };
 
     window.deleteStudySlot = function (index) {
         myStudySchedule.splice(index, 1);
-        localStorage.setItem('ctech_study_plan_' + sessionStudent.studentId, JSON.stringify(myStudySchedule));
-        studentRef.update({ studySchedule: myStudySchedule }).catch(() => {});
+        persistStudySchedule();
         renderMyStudyTimetable();
     };
 
-    // Modules & Ring
     function renderModules(mods) {
         const grid = document.getElementById('statusGrid');
         grid.innerHTML = '';
@@ -1873,7 +1652,6 @@
         document.getElementById('overallPctText').textContent = `${cleanPct}%`;
     }
 
-    // Short Notes & Quiz
     function renderShortNotes(cards) {
         const grid = document.getElementById('shortNotesGrid');
         grid.innerHTML = '';
@@ -1934,7 +1712,6 @@
         loadQuizQuestion();
     };
 
-    // Video Modal
     window.openVideoByIndex = function (idx) {
         const vid = visibleVideos[idx];
         if (!vid) return;
@@ -1952,7 +1729,6 @@
         document.getElementById('videoModal').classList.remove('open');
     };
 
-    // To-Do List
     function renderTodos(list) {
         const container = document.getElementById('todoListContainer');
         container.innerHTML = '';
@@ -1969,6 +1745,13 @@
         });
     }
 
+    function persistTodos() {
+        localStorage.setItem('ctech_todos_' + sessionStudent.studentId, JSON.stringify(currentTodos));
+        if (studentRef) {
+            studentRef.update({ todos: currentTodos }).catch(() => {});
+        }
+    }
+
     window.addTodoItem = function () {
         const input = document.getElementById('newTodoInput');
         const text = input.value.trim();
@@ -1976,20 +1759,20 @@
         currentTodos.push({ text, done: false });
         input.value = '';
         renderTodos(currentTodos);
-        studentRef.update({ todos: currentTodos }).catch(() => {});
+        persistTodos();
     };
 
     window.toggleTodoItem = function (index) {
         if (!currentTodos[index]) return;
         currentTodos[index].done = !currentTodos[index].done;
         renderTodos(currentTodos);
-        studentRef.update({ todos: currentTodos }).catch(() => {});
+        persistTodos();
     };
 
     window.deleteTodoItem = function (index) {
         currentTodos.splice(index, 1);
         renderTodos(currentTodos);
-        studentRef.update({ todos: currentTodos }).catch(() => {});
+        persistTodos();
     };
 
     window.switchDashTab = function (tabId) {
