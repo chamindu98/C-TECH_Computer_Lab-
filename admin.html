@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C-TECH Admin Panel - Student Management</title>
-    
+    <title>C-TECH Admin Panel - Student & Classroom Management</title>
+
     <!-- Google Fonts & Firebase SDKs -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
@@ -15,7 +15,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
         }
 
         body {
@@ -30,7 +30,7 @@
 
         .admin-wrapper {
             width: 100%;
-            max-width: 1150px;
+            max-width: 1200px;
         }
 
         .admin-card {
@@ -61,30 +61,36 @@
         .tabs-header {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             border-bottom: 2px solid #334155;
             margin-bottom: 20px;
+            padding-bottom: 8px;
         }
 
         .tab-btn {
             flex: 1;
-            min-width: 180px;
-            padding: 12px;
-            background: rgba(15, 23, 42, 0.6);
-            border: none;
+            min-width: 155px;
+            padding: 11px 10px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
             color: #94a3b8;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            transition: all 0.3s ease;
+            border-radius: 10px;
+            transition: all 0.25s ease;
             text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            border-color: #00d2d3;
         }
 
         .tab-btn.active {
             background: #00d2d3;
             color: #0f172a;
+            border-color: #00d2d3;
         }
 
         .tab-content {
@@ -103,6 +109,27 @@
             font-size: 13px;
             color: #cbd5e1;
             margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .sub-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .sub-box-title {
+            color: #00d2d3;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .form-grid {
@@ -112,7 +139,7 @@
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .form-group.full-width {
@@ -127,68 +154,86 @@
             font-weight: 500;
         }
 
-        .form-group input, 
+        .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 12px;
+            padding: 11px 12px;
             background: #0f172a;
             border: 1px solid #334155;
             border-radius: 8px;
             color: #ffffff;
-            font-size: 14px;
+            font-size: 13.5px;
             outline: none;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
-        .form-group input:focus, 
+        .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             border-color: #00d2d3;
-            box-shadow: 0 0 8px rgba(0, 210, 211, 0.3);
+            box-shadow: 0 0 8px rgba(0, 210, 211, 0.25);
         }
 
         .btn-group-row {
             display: flex;
             gap: 10px;
-            margin-top: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
         }
 
         .save-btn {
             flex: 1;
-            padding: 14px;
+            min-width: 180px;
+            padding: 12px 16px;
             background: #ff4757;
             color: #ffffff;
             border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s ease, transform 0.1s ease;
+            transition: background 0.25s ease, transform 0.1s ease;
         }
 
         .save-btn:hover { background: #ff6b81; }
-        .save-btn:active { transform: scale(0.98); }
+        .save-btn:active { transform: scale(0.99); }
+
+        .btn-cyan { background: #00d2d3; color: #0f172a; }
+        .btn-cyan:hover { background: #38e8e9; }
+
+        .btn-purple { background: #9b5cff; color: #ffffff; }
+        .btn-purple:hover { background: #ad75ff; }
+
+        .btn-green { background: #2ed573; color: #0f172a; }
+        .btn-green:hover { background: #48e589; }
 
         .clear-btn {
-            padding: 14px 20px;
+            padding: 12px 18px;
             background: #334155;
             color: #cbd5e1;
             border: none;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.25s;
         }
         .clear-btn:hover { background: #475569; color: #fff; }
 
         #statusMessage {
+            position: sticky;
+            bottom: 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 14px;
             margin-top: 15px;
             text-align: center;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             min-height: 20px;
+            z-index: 50;
         }
 
         .table-header-bar {
@@ -202,7 +247,7 @@
 
         .table-title {
             color: #00d2d3;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
         }
 
@@ -231,15 +276,17 @@
         .data-table th {
             background: #0f172a;
             color: #00d2d3;
-            padding: 12px;
-            font-size: 13px;
+            padding: 11px 12px;
+            font-size: 12.5px;
             border-bottom: 2px solid #334155;
+            white-space: nowrap;
         }
 
         .data-table td {
-            padding: 12px;
+            padding: 11px 12px;
             border-bottom: 1px solid #334155;
             font-size: 13px;
+            vertical-align: middle;
         }
 
         .badge-total {
@@ -259,6 +306,15 @@
             font-weight: 600;
         }
 
+        .badge-grade {
+            background: rgba(155, 92, 255, 0.2);
+            color: #d8b4fe;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
         .badge-none {
             color: #94a3b8;
             font-size: 12px;
@@ -272,6 +328,55 @@
         .status-blocked {
             color: #ff4757;
             font-weight: 600;
+        }
+
+        .live-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .live-on {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff6b81;
+            border: 1px solid #ff4757;
+        }
+
+        .live-off {
+            background: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid #475569;
+        }
+
+        .live-preview-box {
+            margin-top: 16px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .live-embed-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 10px;
+            background: #000;
+        }
+
+        .live-embed-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
 
         .action-cell {
@@ -289,7 +394,7 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: 0.25s;
         }
         .btn-edit:hover { background: #00d2d3; color: #0f172a; }
 
@@ -302,7 +407,7 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: 0.25s;
         }
         .btn-block:hover { background: #ffa502; color: #0f172a; }
 
@@ -315,7 +420,7 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: 0.25s;
         }
         .btn-delete:hover { background: #ff4757; color: #fff; }
 
@@ -326,7 +431,7 @@
             color: #94a3b8;
             font-size: 13px;
             text-decoration: none;
-            transition: color 0.3s;
+            transition: color 0.25s;
         }
 
         .back-link:hover { color: #00d2d3; }
@@ -337,13 +442,15 @@
     <div class="admin-wrapper">
         <div class="admin-card">
             <h2>🎓 C-TECH Admin Panel</h2>
-            <div class="admin-subtitle">Student Profile, Birthday Wish, Exam Results & Login Password Management</div>
-            
+            <div class="admin-subtitle">Student Profile, Exam Results, Passwords, Classroom Resources & Live Class</div>
+
             <!-- 🗂️ Navigation Tabs -->
             <div class="tabs-header">
-                <button id="btn-birthdayTab" class="tab-btn active" onclick="switchTab('birthdayTab')">🎉 Birthday Wish Panel</button>
-                <button id="btn-examTab" class="tab-btn" onclick="switchTab('examTab')">📊 Exam Results Panel</button>
-                <button id="btn-passwordTab" class="tab-btn" onclick="switchTab('passwordTab')">🔑 Student Login Password</button>
+                <button id="btn-birthdayTab" class="tab-btn active" onclick="switchTab('birthdayTab')">🎉 Birthday Wish</button>
+                <button id="btn-examTab" class="tab-btn" onclick="switchTab('examTab')">📊 Exam Results</button>
+                <button id="btn-passwordTab" class="tab-btn" onclick="switchTab('passwordTab')">🔑 Login Password</button>
+                <button id="btn-resourcesTab" class="tab-btn" onclick="switchTab('resourcesTab')">📚 Resources</button>
+                <button id="btn-liveTab" class="tab-btn" onclick="switchTab('liveTab')">🔴 Live Class</button>
             </div>
 
             <!-- 📝 TAB 1: Birthday Wish Panel -->
@@ -375,7 +482,7 @@
                             <textarea id="b_studentWish" rows="3" placeholder="SMART ICT පන්තියෙන් ඔබට සුබ උපන්දිනයක් වේවා!"></textarea>
                         </div>
                     </div>
-                    <button type="submit" class="save-btn" style="margin-top: 15px;">💾 Birthday Data Save කරන්න</button>
+                    <button type="submit" class="save-btn" style="margin-top: 10px;">💾 Birthday Data Save කරන්න</button>
                 </form>
 
                 <!-- 📊 Birthday Live Table -->
@@ -427,7 +534,7 @@
 
                         <div class="form-group">
                             <label for="student-photo-filename">ඡායාරූප Link / File Name:</label>
-                            <input type="text" id="student-photo-filename" placeholder="wathsara.jpeg" class="form-control">
+                            <input type="text" id="student-photo-filename" placeholder="wathsara.jpeg">
                         </div>
 
                         <div class="form-group full-width">
@@ -436,7 +543,7 @@
                             <small style="color: #94a3b8; font-size: 11px;">* පසුගිය වාර විභාගවල ලබාගත් මුළු ලකුණු කොමා (,) මගින් වෙන් කර යොදන්න.</small>
                         </div>
                     </div>
-                    <button type="submit" class="save-btn" style="background: #00d2d3; color: #0f172a; margin-top: 15px;">📊 Exam Results Save කරන්න</button>
+                    <button type="submit" class="save-btn btn-cyan" style="margin-top: 10px;">📊 Exam Results Save කරන්න</button>
                 </form>
 
                 <!-- 📊 Exam Results Live Table -->
@@ -528,7 +635,7 @@
                     </div>
 
                     <div class="btn-group-row">
-                        <button type="submit" id="passSubmitBtn" class="save-btn" style="background: #9b5cff;">🔑 Student Record එකට Password Add කරන්න</button>
+                        <button type="submit" id="passSubmitBtn" class="save-btn btn-purple">🔑 Student Record එකට Password Add කරන්න</button>
                         <button type="button" class="clear-btn" onclick="resetPasswordForm()">🔄 Clear</button>
                     </div>
                 </form>
@@ -560,6 +667,234 @@
                 </div>
             </div>
 
+            <!-- 📝 TAB 4: Classroom Resources Manager (Papers, View-Only Tutorials, Videos, Assignments) -->
+            <div id="resourcesTab" class="tab-content">
+                <div class="info-banner">
+                    📚 මෙහි එකතු කරන <strong>Papers</strong>, <strong>නිබන්ධන (View-Only)</strong>, <strong>Videos</strong> සහ <strong>Assignments</strong> Firebase හි <code>classroom_resources</code> වෙත save වේ. GitHub repository එකේ ඇති files වල path එක (උදා: <code>papers/g10-p1.pdf</code>) හෝ සම්පූර්ණ URL එක යෙදිය හැක.
+                </div>
+
+                <!-- 4A. Add Downloadable Exam Paper -->
+                <div class="sub-box">
+                    <div class="sub-box-title">📄 1. ප්‍රශ්න පත්‍රයක් (Downloadable Paper) එකතු කරන්න</div>
+                    <form onsubmit="addClassroomPaper(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="res_paper_grade">ශ්‍රේණිය *</label>
+                                <select id="res_paper_grade" required>
+                                    <option value="Grade 06">Grade 06</option>
+                                    <option value="Grade 07">Grade 07</option>
+                                    <option value="Grade 08">Grade 08</option>
+                                    <option value="Grade 09">Grade 09</option>
+                                    <option value="Grade 10" selected>Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_paper_tag">Badge / Tag</label>
+                                <input type="text" id="res_paper_tag" placeholder="උදා: Term Test / Unit 02">
+                            </div>
+                            <div class="form-group">
+                                <label for="res_paper_title">ප්‍රශ්න පත්‍රයේ නම *</label>
+                                <input type="text" id="res_paper_title" placeholder="10 ශ්‍රේණිය ICT ප්‍රශ්න පත්‍රය" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_paper_url">GitHub Path / PDF Link *</label>
+                                <input type="text" id="res_paper_url" placeholder="papers/grade10/paper1.pdf හෝ https://..." required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="res_paper_desc">කෙටි විස්තරය</label>
+                                <input type="text" id="res_paper_desc" placeholder="ප්‍රශ්න පත්‍රය පිළිබඳ විස්තරයක්">
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn btn-green">➕ Paper එකතු කරන්න</button>
+                    </form>
+                </div>
+
+                <!-- 4B. Add View-Only Tutorial (නිබන්ධනය) -->
+                <div class="sub-box">
+                    <div class="sub-box-title">📖 2. පන්ති නිබන්ධනයක් (View-Only Tutorial) එකතු කරන්න</div>
+                    <form onsubmit="addClassroomTutorial(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="res_tute_grade">ශ්‍රේණිය *</label>
+                                <select id="res_tute_grade" required>
+                                    <option value="Grade 06">Grade 06</option>
+                                    <option value="Grade 07">Grade 07</option>
+                                    <option value="Grade 08">Grade 08</option>
+                                    <option value="Grade 09">Grade 09</option>
+                                    <option value="Grade 10" selected>Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_tute_title">නිබන්ධනයේ මාතෘකාව *</label>
+                                <input type="text" id="res_tute_title" placeholder="සංඛ්‍යා පද්ධති නිබන්ධනය" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_tute_pdf">GitHub PDF Path / Link (PDF ඇත්නම්)</label>
+                                <input type="text" id="res_tute_pdf" placeholder="tutorials/g10-numbers.pdf හෝ URL">
+                            </div>
+                            <div class="form-group">
+                                <label for="res_tute_desc">කෙටි විස්තරය</label>
+                                <input type="text" id="res_tute_desc" placeholder="බැලීමට පමණි (View Only)">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="res_tute_html">සටහන් / HTML අන්තර්ගතය (PDF නොමැති නම් හෝ අමතරව)</label>
+                                <textarea id="res_tute_html" rows="3" placeholder="<h3>පාඩමේ සාරාංශය</h3><p>මෙහි පාඩම් සටහන් ලියන්න...</p>"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn btn-purple">➕ නිබන්ධනය එකතු කරන්න</button>
+                    </form>
+                </div>
+
+                <!-- 4C. Add Recorded Class Video & Assignment -->
+                <div class="form-grid">
+                    <div class="sub-box" style="margin-bottom:0;">
+                        <div class="sub-box-title">🎥 3. පටිගත කළ වීඩියෝවක්</div>
+                        <form onsubmit="addClassroomVideo(event)">
+                            <div class="form-group">
+                                <label for="res_vid_grade">ශ්‍රේණිය *</label>
+                                <select id="res_vid_grade" required>
+                                    <option value="Grade 06">Grade 06</option>
+                                    <option value="Grade 07">Grade 07</option>
+                                    <option value="Grade 08">Grade 08</option>
+                                    <option value="Grade 09">Grade 09</option>
+                                    <option value="Grade 10" selected>Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_vid_title">වීඩියෝ මාතෘකාව *</label>
+                                <input type="text" id="res_vid_title" placeholder="Logic Gates Lesson" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_vid_yt">YouTube Link හෝ Video ID *</label>
+                                <input type="text" id="res_vid_yt" placeholder="https://youtu.be/... හෝ Video ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_vid_dur">කාලය (Duration)</label>
+                                <input type="text" id="res_vid_dur" placeholder="45 Mins">
+                            </div>
+                            <button type="submit" class="save-btn btn-cyan">➕ Video එකතු කරන්න</button>
+                        </form>
+                    </div>
+
+                    <div class="sub-box" style="margin-bottom:0;">
+                        <div class="sub-box-title">📝 4. පැවරුමක් (Assignment)</div>
+                        <form onsubmit="addClassroomAssignment(event)">
+                            <div class="form-group">
+                                <label for="res_asg_grade">ශ්‍රේණිය *</label>
+                                <select id="res_asg_grade" required>
+                                    <option value="Grade 06">Grade 06</option>
+                                    <option value="Grade 07">Grade 07</option>
+                                    <option value="Grade 08">Grade 08</option>
+                                    <option value="Grade 09">Grade 09</option>
+                                    <option value="Grade 10" selected>Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_asg_title">පැවරුමේ නම *</label>
+                                <input type="text" id="res_asg_title" placeholder="Unit 02 Workbook Task" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_asg_deadline">අවසන් දිනය</label>
+                                <input type="date" id="res_asg_deadline">
+                            </div>
+                            <div class="form-group">
+                                <label for="res_asg_link">Form / Drive / GitHub Link *</label>
+                                <input type="text" id="res_asg_link" placeholder="https://..." required>
+                            </div>
+                            <button type="submit" class="save-btn">➕ Assignment එකතු කරන්න</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Live Saved Resources Table -->
+                <div style="margin-top: 28px;">
+                    <div class="table-title" style="margin-bottom: 12px;">📋 දැනට Save කර ඇති Resources</div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Grade</th>
+                                    <th>Title</th>
+                                    <th>Link / Info</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resourcesTableBody">
+                                <tr><td colspan="5" style="text-align:center;color:#94a3b8;">දත්ත Load වෙමින් පවතී... ⏳</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📝 TAB 5: Live Class Video Link & Broadcast Manager -->
+            <div id="liveTab" class="tab-content">
+                <div class="sub-box">
+                    <div class="sub-box-title">
+                        <span>🔴 Live පන්තියේ වීඩියෝ ලින්ක් එක කළමනාකරණය</span>
+                        <span id="adminLiveBadge" class="live-status-pill live-off">⚪ LIVE OFF</span>
+                    </div>
+
+                    <form onsubmit="saveLiveClassSettings(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="live_active_select">Live Class තත්ත්වය *</label>
+                                <select id="live_active_select" onchange="updateLivePreview()">
+                                    <option value="true">🔴 LIVE ON (සිසුන්ට Dashboard එකේ පෙන්වයි)</option>
+                                    <option value="false">⚪ LIVE OFF (සිසුන්ට සඟවයි)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="live_title_input">Live පන්තියේ මාතෘකාව *</label>
+                                <input type="text" id="live_title_input" placeholder="උදා: Grade 10 ICT - Logic Gates Live Class" required oninput="updateLivePreview()">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="live_time_label">වේලාව / Status Badge</label>
+                                <input type="text" id="live_time_label" placeholder="උදා: LIVE NOW • 07:00 PM" oninput="updateLivePreview()">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="live_video_link">Live වීඩියෝ Link එක (YouTube Live / Zoom / Google Meet / Stream URL) *</label>
+                                <input type="url" id="live_video_link" placeholder="https://www.youtube.com/watch?v=... හෝ https://meet.google.com/..." required oninput="updateLivePreview()">
+                                <small style="color:#94a3b8;font-size:11.5px;">* YouTube link එකක් ඇතුළත් කළ විට Admin Panel එකේ Preview එකද පහතින් දිස්වන අතර, Student Dashboard හි Join Live බොත්තම සක්‍රිය වේ.</small>
+                            </div>
+                        </div>
+
+                        <div class="btn-group-row">
+                            <button type="submit" class="save-btn">🔴 Live Class Settings Save කරන්න</button>
+                            <button type="button" class="clear-btn" onclick="quickToggleLive(false)">⏹️ Live Off කරන්න</button>
+                        </div>
+                    </form>
+
+                    <!-- Live Video Preview Box -->
+                    <div class="live-preview-box">
+                        <div style="font-size:13px;font-weight:700;color:#00d2d3;">👁️ Live Link Preview (YouTube)</div>
+                        <div id="livePreviewContainer" style="margin-top:8px;color:#94a3b8;font-size:12.5px;">
+                            YouTube URL එකක් ඇතුළත් කළ විට Video Preview මෙහි දිස්වේ.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Broadcast Notification -->
+                <div class="sub-box">
+                    <div class="sub-box-title">📢 සියලුම සිසුන්ට පණිවිඩයක් (Broadcast Notification) යවන්න</div>
+                    <form onsubmit="saveBroadcastMessage(event)">
+                        <div class="form-group">
+                            <label for="broadcast_msg_input">පණිවිඩය</label>
+                            <input type="text" id="broadcast_msg_input" placeholder="උදා: අද රාත්‍රී 7.30ට විශේෂ Revision පන්තියක් පැවැත්වේ." required>
+                        </div>
+                        <button type="submit" class="save-btn btn-cyan">📢 Notification යවන්න</button>
+                    </form>
+                </div>
+            </div>
+
             <div id="statusMessage"></div>
             <a href="index.html" class="back-link">← ආපසු Main Web Site එකට</a>
         </div>
@@ -568,7 +903,7 @@
     <script>
         // 🔒 1. Admin Page Passcode Protection
         const adminPassword = prompt("Admin Panel එකට පිවිසීමට Passcode එක ඇතුළත් කරන්න:");
-        if (adminPassword !== "1234") { 
+        if (adminPassword !== "1234") {
             alert("කණගාටුයි! මුරපදය වැරදියි.");
             window.location.href = "index.html";
         }
@@ -583,6 +918,7 @@
         }
 
         const db = firebase.database();
+        const classroomRef = db.ref('classroom_resources');
 
         // 🗂️ 3. Switch Tabs Logic
         function switchTab(tabId) {
@@ -591,11 +927,19 @@
 
             document.getElementById(tabId).classList.add('active');
             document.getElementById('btn-' + tabId).classList.add('active');
-            
-            document.getElementById('statusMessage').innerText = "";
         }
 
-        // 💾 Save Birthday Data -> Strictly to 'students' Node (preserves existing password if present)
+        function showStatus(text, color) {
+            const statusMsg = document.getElementById('statusMessage');
+            statusMsg.style.color = color;
+            statusMsg.innerText = text;
+            clearTimeout(window._statusTimer);
+            window._statusTimer = setTimeout(() => { statusMsg.innerText = ""; }, 4000);
+        }
+
+        // ============================================================
+        // EXISTING: BIRTHDAY, EXAM & PASSWORD LOGIC
+        // ============================================================
         function saveBirthdayData(e) {
             e.preventDefault();
             const studentId = document.getElementById('b_studentId').value.trim().toUpperCase();
@@ -615,16 +959,13 @@
             });
         }
 
-        // 💾 Save Exam Data -> Strictly to 'grade11_results' Node
         function saveExamData(e) {
             e.preventDefault();
             const studentId = document.getElementById('e_studentId').value.trim().toUpperCase();
             const p1 = Number(document.getElementById('e_paper1').value || 0);
             const p2 = Number(document.getElementById('e_paper2').value || 0);
             const totalCurrent = p1 + p2;
-
             const photoFilename = document.getElementById("student-photo-filename").value;
-
             const historyInput = document.getElementById('e_studentHistory').value.trim();
             let historyArray = historyInput !== "" ? historyInput.split(',').map(n => Number(n.trim())) : [];
             historyArray.push(totalCurrent);
@@ -646,7 +987,6 @@
             });
         }
 
-        // 🔑 Add / Update Password on Existing Birthday Student Record ('students/{id}')
         let cachedStudents = {};
 
         function autofillStudentInfo() {
@@ -686,11 +1026,8 @@
             };
 
             const typedName = document.getElementById('p_studentName').value.trim();
-            if (typedName) {
-                updatePayload.name = typedName;
-            } else if (!existingStudent || !existingStudent.name) {
-                updatePayload.name = studentId;
-            }
+            if (typedName) updatePayload.name = typedName;
+            else if (!existingStudent || !existingStudent.name) updatePayload.name = studentId;
 
             db.ref('students/' + studentId).update(updatePayload, (error) => {
                 if (error) showStatus("❌ අසාර්ථකයි: " + error.message, "#ff4757");
@@ -701,14 +1038,6 @@
             });
         }
 
-        function showStatus(text, color) {
-            const statusMsg = document.getElementById('statusMessage');
-            statusMsg.style.color = color;
-            statusMsg.innerText = text;
-            setTimeout(() => { statusMsg.innerText = ""; }, 3500);
-        }
-
-        // 🎂 1 & 🔑 3. Fetch Realtime Data from 'students' Node
         db.ref('students').on('value', (snapshot) => {
             cachedStudents = snapshot.exists() ? snapshot.val() : {};
             renderBirthdayTable(cachedStudents);
@@ -719,7 +1048,6 @@
             const tbody = document.getElementById("birthdayTableBody");
             tbody.innerHTML = "";
             const keys = Object.keys(dataObj);
-
             if (keys.length > 0) {
                 keys.forEach(key => {
                     const st = dataObj[key];
@@ -744,25 +1072,19 @@
             const keys = Object.keys(dataObj);
             document.getElementById("totalPassStudentsCount").innerText = keys.length;
             tbody.innerHTML = "";
-
             if (keys.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8;">'students' node එකේ ශිෂ්‍ය දත්ත නොමැත.</td></tr>`;
                 return;
             }
-
             keys.forEach(key => {
                 const st = dataObj[key];
                 const id = st.index || key;
                 const hasPass = Boolean(st.password);
                 const isBlocked = st.status === 'blocked';
-
                 let statusHtml = `<span class="badge-none">Password නැත</span>`;
                 if (hasPass) {
-                    statusHtml = isBlocked
-                        ? `<span class="status-blocked">Blocked ⛔</span>`
-                        : `<span class="status-active">Login Ready ✅</span>`;
+                    statusHtml = isBlocked ? `<span class="status-blocked">Blocked ⛔</span>` : `<span class="status-active">Login Ready ✅</span>`;
                 }
-
                 tbody.innerHTML += `
                     <tr>
                         <td><strong style="color:#00d2d3;">${id}</strong></td>
@@ -785,7 +1107,6 @@
         function loadStudentForPassword(studentId) {
             const st = cachedStudents[studentId];
             if (!st) return;
-
             document.getElementById('p_studentId').value = studentId;
             document.getElementById('p_studentName').value = st.name || '';
             document.getElementById('p_password').value = st.password || '';
@@ -794,7 +1115,6 @@
             document.getElementById('p_marks').value = st.last_marks || '';
             document.getElementById('p_fees').value = st.fee_status || 'ගෙවා ඇත ✅';
             document.getElementById('p_note').value = st.note || '';
-
             document.getElementById('passSubmitBtn').innerText = `🔑 '${studentId}' Password Update කරන්න`;
             document.getElementById('p_password').focus();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -812,7 +1132,7 @@
         }
 
         function removeStudentPassword(studentId) {
-            if (confirm(`'${studentId}' ශිෂ්‍යයාගේ Login Password එක ඉවත් කිරීමට අවශ්‍යද? (Birthday දත්ත මැකෙන්නේ නැත)`)) {
+            if (confirm(`'${studentId}' ශිෂ්‍යයාගේ Login Password එක ඉවත් කිරීමට අවශ්‍යද?`)) {
                 db.ref('students/' + studentId).update({ password: null });
             }
         }
@@ -829,11 +1149,9 @@
             renderPasswordTable(filtered);
         }
 
-        // 📊 2. Fetch Realtime Data from 'grade11_results' Node (Exam Results)
         db.ref('grade11_results').on('value', (snapshot) => {
             const tbody = document.getElementById("examTableBody");
             tbody.innerHTML = "";
-
             if (snapshot.exists()) {
                 const data = snapshot.val();
                 for (let key in data) {
@@ -855,7 +1173,6 @@
             }
         });
 
-        // 🗑️ Delete Handlers
         function deleteBirthday(id) {
             if (confirm(`${id} Birthday දත්ත 'students' node එකෙන් ඉවත් කිරීමට තහවුරු කරන්න?`)) {
                 db.ref('students/' + id).remove();
@@ -866,6 +1183,253 @@
             if (confirm(`${id} Exam දත්ත 'grade11_results' node එකෙන් ඉවත් කිරීමට තහවුරු කරන්න?`)) {
                 db.ref('grade11_results/' + id).remove();
             }
+        }
+
+        // ============================================================
+        // NEW: CLASSROOM RESOURCES & LIVE CLASS LOGIC
+        // ============================================================
+        let currentResources = {
+            papers: [],
+            tutorials: [],
+            videos: [],
+            assignments: []
+        };
+
+        function extractYouTubeId(input) {
+            if (!input) return "";
+            const str = String(input).trim();
+            const match = str.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (match && match[1]) return match[1];
+            if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+            return "";
+        }
+
+        classroomRef.on('value', (snap) => {
+            const data = snap.val() || {};
+            currentResources.papers = Array.isArray(data.papers) ? data.papers : [];
+            currentResources.tutorials = Array.isArray(data.tutorials) ? data.tutorials : [];
+            currentResources.videos = Array.isArray(data.videos) ? data.videos : [];
+            currentResources.assignments = Array.isArray(data.assignments) ? data.assignments : [];
+
+            renderResourcesTable();
+
+            // Sync Live Class Form & Badge
+            const isLive = data.live_active === true;
+            document.getElementById('live_active_select').value = isLive ? "true" : "false";
+            if (data.live_title) document.getElementById('live_title_input').value = data.live_title;
+            if (data.live_time) document.getElementById('live_time_label').value = data.live_time;
+            if (data.live_link) document.getElementById('live_video_link').value = data.live_link;
+
+            const badge = document.getElementById('adminLiveBadge');
+            if (isLive) {
+                badge.className = "live-status-pill live-on";
+                badge.innerText = "🔴 LIVE ON";
+            } else {
+                badge.className = "live-status-pill live-off";
+                badge.innerText = "⚪ LIVE OFF";
+            }
+            updateLivePreview();
+        });
+
+        function addClassroomPaper(e) {
+            e.preventDefault();
+            const newItem = {
+                grade: document.getElementById('res_paper_grade').value,
+                tag: document.getElementById('res_paper_tag').value.trim() || 'Exam Paper',
+                title: document.getElementById('res_paper_title').value.trim(),
+                desc: document.getElementById('res_paper_desc').value.trim() || 'ප්‍රශ්න පත්‍රය',
+                downloadUrl: document.getElementById('res_paper_url').value.trim()
+            };
+            currentResources.papers.push(newItem);
+            classroomRef.update({ papers: currentResources.papers }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else {
+                    showStatus("📄 Paper එක සාර්ථකව එකතු වුණා!", "#2ed573");
+                    e.target.reset();
+                }
+            });
+        }
+
+        function addClassroomTutorial(e) {
+            e.preventDefault();
+            const newItem = {
+                grade: document.getElementById('res_tute_grade').value,
+                unit: `${document.getElementById('res_tute_grade').value} • View Only`,
+                title: document.getElementById('res_tute_title').value.trim(),
+                desc: document.getElementById('res_tute_desc').value.trim() || 'බැලීමට පමණි (View Only)',
+                pdfUrl: document.getElementById('res_tute_pdf').value.trim(),
+                content: document.getElementById('res_tute_html').value.trim()
+            };
+            currentResources.tutorials.push(newItem);
+            classroomRef.update({ tutorials: currentResources.tutorials }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else {
+                    showStatus("📖 නිබන්ධනය සාර්ථකව එකතු වුණා!", "#2ed573");
+                    e.target.reset();
+                }
+            });
+        }
+
+        function addClassroomVideo(e) {
+            e.preventDefault();
+            const rawLink = document.getElementById('res_vid_yt').value.trim();
+            const ytId = extractYouTubeId(rawLink) || rawLink;
+            const newItem = {
+                grade: document.getElementById('res_vid_grade').value,
+                unit: `${document.getElementById('res_vid_grade').value} Video`,
+                title: document.getElementById('res_vid_title').value.trim(),
+                duration: document.getElementById('res_vid_dur').value.trim() || 'Lesson',
+                youtubeId: ytId
+            };
+            currentResources.videos.push(newItem);
+            classroomRef.update({ videos: currentResources.videos }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else {
+                    showStatus("🎥 Class Video එක සාර්ථකව එකතු වුණා!", "#2ed573");
+                    e.target.reset();
+                }
+            });
+        }
+
+        function addClassroomAssignment(e) {
+            e.preventDefault();
+            const newItem = {
+                grade: document.getElementById('res_asg_grade').value,
+                tag: `${document.getElementById('res_asg_grade').value} Task`,
+                title: document.getElementById('res_asg_title').value.trim(),
+                deadline: document.getElementById('res_asg_deadline').value || '-',
+                link: document.getElementById('res_asg_link').value.trim()
+            };
+            currentResources.assignments.push(newItem);
+            classroomRef.update({ assignments: currentResources.assignments }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else {
+                    showStatus("📝 Assignment එක සාර්ථකව එකතු වුණා!", "#2ed573");
+                    e.target.reset();
+                }
+            });
+        }
+
+        function deleteResourceItem(type, index) {
+            if (!confirm("මෙම Resource එක ඉවත් කිරීමට අවශ්‍යද?")) return;
+            currentResources[type].splice(index, 1);
+            classroomRef.update({ [type]: currentResources[type] }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else showStatus("🗑️ Resource එක ඉවත් කරන ලදී.", "#ffa502");
+            });
+        }
+
+        function renderResourcesTable() {
+            const tbody = document.getElementById('resourcesTableBody');
+            tbody.innerHTML = "";
+            let totalRows = 0;
+
+            currentResources.papers.forEach((p, idx) => {
+                totalRows++;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge-pass">Paper</span></td>
+                        <td><span class="badge-grade">${p.grade || '-'}</span></td>
+                        <td><strong>${p.title}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${p.downloadUrl || '-'}</td>
+                        <td><button class="btn-delete" onclick="deleteResourceItem('papers', ${idx})">Delete</button></td>
+                    </tr>`;
+            });
+
+            currentResources.tutorials.forEach((t, idx) => {
+                totalRows++;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge-grade">Tutorial</span></td>
+                        <td><span class="badge-grade">${t.grade || '-'}</span></td>
+                        <td><strong>${t.title}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${t.pdfUrl || 'Text/HTML Note'}</td>
+                        <td><button class="btn-delete" onclick="deleteResourceItem('tutorials', ${idx})">Delete</button></td>
+                    </tr>`;
+            });
+
+            currentResources.videos.forEach((v, idx) => {
+                totalRows++;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge-total">Video</span></td>
+                        <td><span class="badge-grade">${v.grade || '-'}</span></td>
+                        <td><strong>${v.title}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">ID: ${v.youtubeId || '-'}</td>
+                        <td><button class="btn-delete" onclick="deleteResourceItem('videos', ${idx})">Delete</button></td>
+                    </tr>`;
+            });
+
+            currentResources.assignments.forEach((a, idx) => {
+                totalRows++;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge-pass" style="color:#ffa502;background:rgba(255,165,2,0.15);">Assignment</span></td>
+                        <td><span class="badge-grade">${a.grade || '-'}</span></td>
+                        <td><strong>${a.title}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">Due: ${a.deadline || '-'}</td>
+                        <td><button class="btn-delete" onclick="deleteResourceItem('assignments', ${idx})">Delete</button></td>
+                    </tr>`;
+            });
+
+            if (totalRows === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">තවම Resources එකතු කර නැත.</td></tr>`;
+            }
+        }
+
+        // Live Class Settings
+        function saveLiveClassSettings(e) {
+            e.preventDefault();
+            const isLive = document.getElementById('live_active_select').value === "true";
+            const title = document.getElementById('live_title_input').value.trim();
+            const timeLabel = document.getElementById('live_time_label').value.trim() || "LIVE NOW";
+            const link = document.getElementById('live_video_link').value.trim();
+
+            classroomRef.update({
+                live_active: isLive,
+                live_title: title,
+                live_time: timeLabel,
+                live_link: link
+            }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else showStatus(isLive ? "🔴 Live Class සක්‍රිය කර Save වුණා!" : "⚪ Live Class OFF ලෙස Save වුණා!", "#2ed573");
+            });
+        }
+
+        function quickToggleLive(state) {
+            classroomRef.update({ live_active: Boolean(state) }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else showStatus(state ? "🔴 Live Class ON!" : "⚪ Live Class OFF කරන ලදී.", "#2ed573");
+            });
+        }
+
+        function updateLivePreview() {
+            const urlVal = document.getElementById('live_video_link').value.trim();
+            const ytId = extractYouTubeId(urlVal);
+            const previewBox = document.getElementById('livePreviewContainer');
+
+            if (ytId) {
+                previewBox.innerHTML = `
+                    <div class="live-embed-wrap">
+                        <iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen></iframe>
+                    </div>`;
+            } else if (urlVal) {
+                previewBox.innerHTML = `🔗 Live Link: <a href="${urlVal}" target="_blank" style="color:#00d2d3;">${urlVal}</a>`;
+            } else {
+                previewBox.innerHTML = `YouTube URL එකක් ඇතුළත් කළ විට Video Preview මෙහි දිස්වේ.`;
+            }
+        }
+
+        function saveBroadcastMessage(e) {
+            e.preventDefault();
+            const msg = document.getElementById('broadcast_msg_input').value.trim();
+            classroomRef.update({ broadcast_message: msg }, (err) => {
+                if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+                else {
+                    showStatus("📢 Broadcast පණිවිඩය සිසුන්ට යවන ලදී!", "#2ed573");
+                    e.target.reset();
+                }
+            });
         }
     </script>
 </body>
