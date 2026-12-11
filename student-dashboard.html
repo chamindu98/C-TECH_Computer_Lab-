@@ -7,17 +7,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <style>
         :root {
             --bg: #070c1b;
             --card: #101933;
-            --card-2: #152142;
+            --card-2: #162246;
             --line: rgba(66, 232, 255, 0.22);
             --cyan: #42e8ff;
             --violet: #8b5cf6;
             --green: #34d399;
             --orange: #fb923c;
-            --red: #fb7185;
+            --rose: #fb7185;
             --text: #f8fafc;
             --muted: #94a3b8;
         }
@@ -26,25 +28,29 @@
 
         body {
             font-family: "Noto Sans Sinhala", "Poppins", sans-serif;
-            background: linear-gradient(160deg, #050814, var(--bg) 60%, #0b132b);
+            background:
+                radial-gradient(circle at 15% 8%, rgba(66, 232, 255, 0.12), transparent 32%),
+                radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 34%),
+                linear-gradient(160deg, #050814, var(--bg) 60%, #0b132b);
             color: var(--text);
             min-height: 100vh;
             padding: 16px;
         }
 
         .app-wrap {
-            max-width: 1060px;
+            max-width: 1080px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        /* Top Bar */
+        /* Top Header */
         .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 10px;
             background: var(--card);
             border: 1px solid var(--line);
@@ -54,9 +60,35 @@
 
         .brand {
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--cyan);
             text-decoration: none;
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .d-nav-btn {
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: var(--muted);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .d-nav-btn:hover { color: #fff; border-color: var(--line); }
+        .d-nav-btn.active {
+            background: linear-gradient(135deg, var(--violet), #4f46e5);
+            color: #fff;
+            border-color: transparent;
         }
 
         .top-btns { display: flex; gap: 8px; }
@@ -66,7 +98,7 @@
             border-radius: 10px;
             padding: 7px 12px;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
@@ -74,6 +106,18 @@
 
         .btn-soft { background: rgba(255,255,255,0.05); color: var(--text); }
         .btn-logout { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.35); }
+
+        /* Broadcast Notice */
+        .notice-strip {
+            display: none;
+            background: rgba(66, 232, 255, 0.1);
+            border-left: 4px solid var(--cyan);
+            border-radius: 12px;
+            padding: 11px 15px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+        }
+        .notice-strip.show { display: block; }
 
         /* Live Class Banner */
         .live-banner {
@@ -87,7 +131,6 @@
             border-radius: 20px;
             padding: 16px 20px;
         }
-
         .live-banner.show { display: flex; }
 
         .live-badge {
@@ -96,7 +139,7 @@
             font-weight: 800;
             padding: 2px 9px;
             border-radius: 999px;
-            background: rgba(244, 63, 94, 0.25);
+            background: rgba(244, 63, 94, 0.28);
             color: #fda4af;
             margin-bottom: 4px;
         }
@@ -147,21 +190,37 @@
             display: block;
         }
 
-        .welcome-info h1 { font-size: 1.35rem; font-weight: 800; }
+        .welcome-info h1 { font-size: 1.32rem; font-weight: 800; }
+
+        .badges-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
         .grade-badge {
-            display: inline-block;
-            margin-top: 4px;
-            padding: 2px 10px;
+            padding: 3px 11px;
             border-radius: 999px;
             font-size: 0.75rem;
-            font-weight: 700;
-            background: rgba(66, 232, 255, 0.14);
+            font-weight: 800;
+            background: rgba(66, 232, 255, 0.16);
             color: var(--cyan);
+            border: 1px solid rgba(66, 232, 255, 0.35);
+        }
+
+        .fee-badge {
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: rgba(139, 92, 246, 0.18);
+            color: #ddd6fe;
         }
 
         .greeting-msg {
             margin-top: 8px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #e2e8f0;
             line-height: 1.6;
         }
@@ -184,30 +243,48 @@
             gap: 12px;
         }
 
-        .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-        .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 3px; }
+        .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+        .stat-val { font-size: 1.22rem; font-weight: 800; margin-top: 3px; }
         .stat-val.green { color: var(--green); }
         .stat-val.cyan { color: var(--cyan); }
-        .stat-ico { font-size: 1.7rem; }
+        .stat-ico { font-size: 1.65rem; }
 
-        /* Grade Filter */
+        /* Grade Filter Bar */
+        .filter-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
         .filter-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
+            gap: 7px;
         }
 
         .chip {
             border: 1px solid var(--line);
-            background: var(--card);
+            background: var(--card-2);
             color: var(--muted);
-            padding: 6px 13px;
+            padding: 6px 12px;
             border-radius: 999px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .chip.active {
@@ -216,33 +293,7 @@
             border-color: var(--cyan);
         }
 
-        /* Main Section Tabs */
-        .main-tabs {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .tab-btn {
-            background: var(--card);
-            border: 1px solid var(--line);
-            color: var(--muted);
-            padding: 11px 8px;
-            border-radius: 14px;
-            font-family: inherit;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--violet), #4f46e5);
-            color: #fff;
-            border-color: transparent;
-        }
-
-        /* Content Panels */
+        /* Panels */
         .panel {
             display: none;
             background: var(--card);
@@ -250,19 +301,35 @@
             border-radius: 20px;
             padding: 18px;
         }
-
         .panel.active { display: block; }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
 
         .panel-title {
             font-size: 1rem;
             font-weight: 800;
-            margin-bottom: 14px;
             color: var(--cyan);
+        }
+
+        .active-grade-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.14);
+            color: var(--green);
         }
 
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
             gap: 14px;
         }
 
@@ -328,7 +395,6 @@
             font-size: 0.84rem;
             line-height: 1.6;
         }
-
         .note-card.open .note-ans { display: block; }
 
         /* Modal */
@@ -340,9 +406,8 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            z-index: 100;
+            z-index: 200;
         }
-
         .modal.open { display: flex; }
 
         .modal-card {
@@ -401,23 +466,80 @@
 
         .empty-msg { color: var(--muted); font-size: 0.85rem; }
 
-        @media (max-width: 680px) {
-            body { padding: 10px; }
+        /* Mobile Bottom Navigation Bar */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 10px 10px 82px 10px; }
+            .desktop-nav { display: none; }
             .welcome-card { flex-direction: column; text-align: center; padding: 16px; }
+            .badges-inline { justify-content: center; }
             .stats-row { grid-template-columns: 1fr; }
-            .main-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+            .mobile-bottom-nav {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: rgba(11, 18, 39, 0.97);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--line);
+                padding: 6px 4px;
+                z-index: 150;
+                box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+            }
+
+            .mob-btn {
+                background: none;
+                border: none;
+                color: var(--muted);
+                font-family: inherit;
+                font-size: 0.68rem;
+                font-weight: 700;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                padding: 5px 2px;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .mob-btn .ico { font-size: 1.15rem; line-height: 1.1; }
+            .mob-btn.active {
+                color: var(--cyan);
+                background: rgba(66, 232, 255, 0.12);
+            }
         }
     </style>
 </head>
 <body>
 <div class="app-wrap">
-    <!-- Header -->
+    <!-- Top Header -->
     <div class="top-bar">
         <a href="index.html" class="brand">⚡ C-TECH SMART ICT</a>
+
+        <div class="desktop-nav">
+            <button type="button" class="d-nav-btn active" data-tab="papersPanel" onclick="openTab('papersPanel')">📄 පේපර්</button>
+            <button type="button" class="d-nav-btn" data-tab="notesPanel" onclick="openTab('notesPanel')">📝 නෝට්</button>
+            <button type="button" class="d-nav-btn" data-tab="tutesPanel" onclick="openTab('tutesPanel')">📖 ටියුට්</button>
+            <button type="button" class="d-nav-btn" data-tab="videosPanel" onclick="openTab('videosPanel')">🎥 Video</button>
+            <button type="button" class="d-nav-btn" data-tab="assignPanel" onclick="openTab('assignPanel')">✍️ Assignment</button>
+        </div>
+
         <div class="top-btns">
             <a href="index.html" class="btn-soft">Home</a>
             <button type="button" class="btn-logout" onclick="logoutStudent()">Logout</button>
         </div>
+    </div>
+
+    <!-- Broadcast Notification -->
+    <div class="notice-strip" id="noticeStrip">
+        📢 <span id="noticeText"></span>
     </div>
 
     <!-- Live Class Banner + Join Button -->
@@ -430,14 +552,17 @@
         <a href="#" target="_blank" rel="noopener noreferrer" id="liveJoinBtn" class="join-btn">🔴 Join Live Class</a>
     </div>
 
-    <!-- Photo, Name & Welcome Greeting -->
+    <!-- Photo, Name, Grade & Welcome Greeting -->
     <div class="welcome-card">
         <div class="avatar-box">
             <img id="studentPhoto" src="logo.png" alt="Student Photo">
         </div>
         <div class="welcome-info">
             <h1 id="studentName">ආයුබෝවන්!</h1>
-            <span class="grade-badge" id="studentGrade">Grade 10</span>
+            <div class="badges-inline">
+                <span class="grade-badge" id="studentGrade">Grade 10</span>
+                <span class="fee-badge" id="studentFees">ගාස්තු: --</span>
+            </div>
             <p class="greeting-msg" id="welcomeGreeting">
                 සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.
             </p>
@@ -462,57 +587,85 @@
         </div>
     </div>
 
-    <!-- Grade Filter -->
-    <div class="filter-row" id="gradeFilterRow">
-        <button type="button" class="chip active" onclick="setGradeFilter('MY', this)">මගේ ශ්‍රේණිය</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 06', this)">Grade 06</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 07', this)">Grade 07</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 08', this)">Grade 08</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 09', this)">Grade 09</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 10', this)">Grade 10</button>
-        <button type="button" class="chip" onclick="setGradeFilter('Grade 11', this)">Grade 11</button>
-        <button type="button" class="chip" onclick="setGradeFilter('ALL', this)">සියල්ල</button>
-    </div>
-
-    <!-- 5 Essential Tabs -->
-    <div class="main-tabs">
-        <button type="button" class="tab-btn active" onclick="openTab('papersPanel', this)">📄 පේපර්</button>
-        <button type="button" class="tab-btn" onclick="openTab('notesPanel', this)">📝 නෝට්</button>
-        <button type="button" class="tab-btn" onclick="openTab('tutesPanel', this)">📖 ටියුට්</button>
-        <button type="button" class="tab-btn" onclick="openTab('videosPanel', this)">🎥 Class Video</button>
-        <button type="button" class="tab-btn" onclick="openTab('assignPanel', this)">✍️ Assignment</button>
+    <!-- Auto-Selected Grade Filter -->
+    <div class="filter-card">
+        <span class="filter-label">🎓 ශ්‍රේණිය (Auto Selected):</span>
+        <div class="filter-row" id="gradeFilterRow">
+            <button type="button" class="chip active" data-grade="AUTO" onclick="setGradeFilter('AUTO', this)">මගේ ශ්‍රේණිය</button>
+            <button type="button" class="chip" data-grade="Grade 06" onclick="setGradeFilter('Grade 06', this)">Grade 06</button>
+            <button type="button" class="chip" data-grade="Grade 07" onclick="setGradeFilter('Grade 07', this)">Grade 07</button>
+            <button type="button" class="chip" data-grade="Grade 08" onclick="setGradeFilter('Grade 08', this)">Grade 08</button>
+            <button type="button" class="chip" data-grade="Grade 09" onclick="setGradeFilter('Grade 09', this)">Grade 09</button>
+            <button type="button" class="chip" data-grade="Grade 10" onclick="setGradeFilter('Grade 10', this)">Grade 10</button>
+            <button type="button" class="chip" data-grade="Grade 11" onclick="setGradeFilter('Grade 11', this)">Grade 11</button>
+            <button type="button" class="chip" data-grade="ALL" onclick="setGradeFilter('ALL', this)">සියල්ල</button>
+        </div>
     </div>
 
     <!-- 1. Papers -->
     <section id="papersPanel" class="panel active">
-        <div class="panel-title">📄 ප්‍රශ්න පත්‍ර (Papers)</div>
+        <div class="panel-head">
+            <div class="panel-title">📄 ප්‍රශ්න පත්‍ර (Papers)</div>
+            <span class="active-grade-pill" id="pillPapers">Grade</span>
+        </div>
         <div class="grid-cards" id="papersList"></div>
     </section>
 
     <!-- 2. Notes -->
     <section id="notesPanel" class="panel">
-        <div class="panel-title">📝 කෙටි සටහන් (Notes - Tap කර පිළිතුර බලන්න)</div>
+        <div class="panel-head">
+            <div class="panel-title">📝 කෙටි සටහන් (Notes - Tap කර පිළිතුර බලන්න)</div>
+            <span class="active-grade-pill" id="pillNotes">Grade</span>
+        </div>
         <div class="grid-cards" id="notesList"></div>
     </section>
 
     <!-- 3. Tutes -->
     <section id="tutesPanel" class="panel">
-        <div class="panel-title">📖 නිබන්ධන (Tutorials)</div>
+        <div class="panel-head">
+            <div class="panel-title">📖 නිබන්ධන (Tutorials)</div>
+            <span class="active-grade-pill" id="pillTutes">Grade</span>
+        </div>
         <div class="grid-cards" id="tutesList"></div>
     </section>
 
     <!-- 4. Class Videos -->
     <section id="videosPanel" class="panel">
-        <div class="panel-title">🎥 පන්ති වීඩියෝ (Class Videos)</div>
+        <div class="panel-head">
+            <div class="panel-title">🎥 පන්ති වීඩියෝ (Class Videos)</div>
+            <span class="active-grade-pill" id="pillVideos">Grade</span>
+        </div>
         <div class="grid-cards" id="videosList"></div>
     </section>
 
     <!-- 5. Assignments -->
     <section id="assignPanel" class="panel">
-        <div class="panel-title">✍️ පැවරුම් (Assignments)</div>
+        <div class="panel-head">
+            <div class="panel-title">✍️ පැවරුම් (Assignments)</div>
+            <span class="active-grade-pill" id="pillAssign">Grade</span>
+        </div>
         <div class="grid-cards" id="assignList"></div>
     </section>
 </div>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mob-btn active" data-tab="papersPanel" onclick="openTab('papersPanel')">
+        <span class="ico">📄</span><span>පේපර්</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="notesPanel" onclick="openTab('notesPanel')">
+        <span class="ico">📝</span><span>නෝට්</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="tutesPanel" onclick="openTab('tutesPanel')">
+        <span class="ico">📖</span><span>ටියුට්</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="videosPanel" onclick="openTab('videosPanel')">
+        <span class="ico">🎥</span><span>Video</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="assignPanel" onclick="openTab('assignPanel')">
+        <span class="ico">✍️</span><span>Tasks</span>
+    </button>
+</nav>
 
 <!-- Video / Tute Modal -->
 <div class="modal" id="viewerModal">
@@ -525,17 +678,9 @@
     </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
     const firebaseConfig = {
-        apiKey: "AIzaSyAtfTwhOmDOLAxxTdXQKwaMNthLMpRgBjQ",
-        authDomain: "ctech-counter.firebaseapp.com",
-        databaseURL: "https://ctech-counter-default-rtdb.firebaseio.com",
-        projectId: "ctech-counter",
-        storageBucket: "ctech-counter.firebasestorage.app",
-        messagingSenderId: "892307263196",
-        appId: "1:892307263196:web:bf443261191503be652e19"
+        databaseURL: "https://ctech-counter-default-rtdb.firebaseio.com/"
     };
 
     if (!firebase.apps.length) {
@@ -550,40 +695,28 @@
 
     if (!sessionStudent || !sessionStudent.studentId) {
         sessionStudent = {
-            studentId: 'DEMO-STUDENT',
+            studentId: 'DEMO-01',
             name: 'දරුවාගේ නම',
             grade: 'Grade 10',
             photo: 'logo.png',
-            welcome_note: 'සාදරයෙන් පිළිගනිමු! ඔබගේ පාඩම් පහසුවෙන් මෙතැනින් බලන්න.',
-            marks: '88 / 100',
-            attendance: '95%'
+            note: 'සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.',
+            last_marks: '--',
+            attendance: '100%',
+            fee_status: 'ගෙවා ඇත ✅'
         };
     }
 
-    let currentGrade = sessionStudent.grade || 'Grade 10';
-    let filterMode = 'MY';
+    let autoStudentGrade = sessionStudent.grade || 'Grade 10';
+    let filterMode = 'AUTO';
 
-    let papers = [
-        { grade: 'Grade 10', title: 'Number Systems Paper', desc: 'ප්‍රශ්න පත්‍රය බාගත කරන්න.', url: '#' },
-        { grade: 'Grade 08', title: 'Logic Gates Worksheet', desc: '8 ශ්‍රේණිය පේපර් එක.', url: '#' }
-    ];
-
+    let papers = [];
     let notes = [
         { grade: 'Grade 10', title: 'CPU කොටස් මොනවාද?', ans: 'ALU (Arithmetic & Logic Unit), CU (Control Unit) සහ Memory Registers.' },
-        { grade: 'Grade 10', title: '1 Byte = Bits කීයද?', ans: '1 Byte = Bits 8 කි.' }
+        { grade: 'Grade 08', title: 'AND Gate Output = 1 වන්නේ කවදාද?', ans: 'Inputs දෙකම 1 වූ විට පමණි.' }
     ];
-
-    let tutes = [
-        { grade: 'Grade 10', title: 'සංඛ්‍යා පද්ධති නිබන්ධනය', desc: 'පාඩම් නිබන්ධනය කියවන්න.', pdfUrl: '', text: 'Decimal, Binary, Octal සහ Hexadecimal පරිවර්තන පිළිබඳ සටහන.' }
-    ];
-
-    let videos = [
-        { grade: 'Grade 10', title: 'Binary Conversion Class', desc: 'පන්ති වීඩියෝව නරඹන්න.', ytId: 'dQw4w9WgXcQ' }
-    ];
-
-    let assignments = [
-        { grade: 'Grade 10', title: '1 වන පාඩමේ පැවරුම', due: '2026-12-20', url: '#' }
-    ];
+    let tutes = [];
+    let videos = [];
+    let assignments = [];
 
     function esc(str) {
         return String(str ?? '').replace(/[&<>"']/g, m => ({
@@ -606,70 +739,106 @@
         return [];
     }
 
-    function applyStudentHeader(data) {
+    function syncGradeChipsWithAutoGrade() {
+        if (filterMode !== 'AUTO') return;
+        const myChip = document.querySelector('#gradeFilterRow .chip[data-grade="AUTO"]');
+        if (myChip) {
+            myChip.textContent = `මගේ ශ්‍රේණිය (${autoStudentGrade})`;
+        }
+    }
+
+    function applyStudentData(data) {
         const name = (data && data.name) ? data.name : sessionStudent.name;
-        currentGrade = (data && data.grade) ? data.grade : (sessionStudent.grade || 'Grade 10');
-        const greeting = (data && (data.welcome_note || data.note))
-            ? (data.welcome_note || data.note)
-            : (sessionStudent.welcome_note || 'සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.');
+        const dbGrade = (data && data.grade) ? String(data.grade).trim() : '';
+        if (dbGrade) {
+            autoStudentGrade = dbGrade;
+        }
+
+        const greeting = (data && (data.note || data.welcome_note))
+            ? (data.note || data.welcome_note)
+            : (sessionStudent.note || 'සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.');
+
         const photo = (data && data.photo) ? data.photo : (sessionStudent.photo || 'logo.png');
-
-        const marksRaw = (data && (data.marks ?? data.last_marks)) ?? sessionStudent.marks;
-        const attRaw = (data && (data.attendance ?? data.attendance_pct)) ?? sessionStudent.attendance;
-
-        const marksText = (marksRaw !== undefined && marksRaw !== null && String(marksRaw).trim() !== '')
-            ? String(marksRaw)
-            : '--';
-        const attText = (attRaw !== undefined && attRaw !== null && String(attRaw).trim() !== '')
-            ? String(attRaw)
-            : '--%';
+        const marksVal = (data && (data.last_marks ?? data.marks)) ?? sessionStudent.last_marks;
+        const attVal = (data && (data.attendance ?? data.attendance_pct)) ?? sessionStudent.attendance;
+        const feeVal = (data && data.fee_status) ? data.fee_status : (sessionStudent.fee_status || '--');
 
         document.getElementById('studentName').textContent = `ආයුබෝවන්, ${name}!`;
-        document.getElementById('studentGrade').textContent = currentGrade;
+        document.getElementById('studentGrade').textContent = autoStudentGrade;
+        document.getElementById('studentFees').textContent = `ගාස්තු: ${feeVal}`;
         document.getElementById('welcomeGreeting').textContent = greeting;
-        document.getElementById('statMarks').textContent = marksText;
-        document.getElementById('statAttendance').textContent = attText;
+
+        document.getElementById('statMarks').textContent =
+            (marksVal !== undefined && marksVal !== null && String(marksVal).trim() !== '') ? String(marksVal) : '--';
+        document.getElementById('statAttendance').textContent =
+            (attVal !== undefined && attVal !== null && String(attVal).trim() !== '') ? String(attVal) : '--%';
 
         const img = document.getElementById('studentPhoto');
         img.onerror = () => { img.onerror = null; img.src = 'logo.png'; };
         img.src = safeLink(photo) || photo || 'logo.png';
+
+        syncGradeChipsWithAutoGrade();
     }
 
     function applyLiveClass(res) {
         const banner = document.getElementById('liveBanner');
         const joinBtn = document.getElementById('liveJoinBtn');
-        const link = safeLink(res && (res.live_link || res.liveLink || res.live_url));
-        const isActive = Boolean(res && (res.live_active === true || res.live_active === 'true'));
+        const link = safeLink(res && res.live_link);
+        const isActive = Boolean(res && res.live_active === true);
 
         if (isActive && link) {
             banner.classList.add('show');
             joinBtn.href = link;
-            document.getElementById('liveTitle').textContent = (res && res.live_title) ? res.live_title : 'ICT Online Live Class';
-            document.getElementById('liveMeta').textContent = (res && res.live_time) ? res.live_time : 'පන්තිය දැන් සජීවීව පැවැත්වේ';
+            document.getElementById('liveTitle').textContent = res.live_title || 'ICT Online Live Class';
+            document.getElementById('liveMeta').textContent = res.live_time || 'පන්තිය දැන් සජීවීව පැවැත්වේ';
         } else {
             banner.classList.remove('show');
             joinBtn.href = '#';
         }
+
+        const noticeStrip = document.getElementById('noticeStrip');
+        if (res && res.broadcast_message && String(res.broadcast_message).trim()) {
+            document.getElementById('noticeText').textContent = res.broadcast_message;
+            noticeStrip.classList.add('show');
+        } else {
+            noticeStrip.classList.remove('show');
+        }
     }
 
     function matchGrade(itemGrade) {
-        const target = filterMode === 'MY' ? currentGrade : filterMode;
+        const target = filterMode === 'AUTO' ? autoStudentGrade : filterMode;
         if (target === 'ALL' || !itemGrade) return true;
-        return String(itemGrade).toLowerCase().includes(String(target).toLowerCase()) ||
-               String(target).toLowerCase().includes(String(itemGrade).toLowerCase());
+        return String(itemGrade).toLowerCase().trim() === String(target).toLowerCase().trim() ||
+               String(itemGrade).toLowerCase().includes(String(target).toLowerCase());
     }
 
     function renderAll() {
+        const activeLabel = filterMode === 'AUTO' ? autoStudentGrade : filterMode;
+        ['pillPapers', 'pillNotes', 'pillTutes', 'pillVideos', 'pillAssign'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = activeLabel;
+        });
+
+        // 1. Papers
         const pBox = document.getElementById('papersList');
         const pItems = papers.filter(x => matchGrade(x.grade));
         pBox.innerHTML = pItems.length ? pItems.map(x => {
-            const href = safeLink(x.url);
+            const href = safeLink(x.downloadUrl || x.url);
             const btn = href
                 ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="action-btn green">📥 Download Paper</a>`
-                : `<button type="button" class="action-btn green" onclick="alert('Link එක තවම එක් කර නැත.')">📥 Download Paper</button>`;
-            return `<div class="item-card"><div><span class="tag">${esc(x.grade || '')}</span><h3>${esc(x.title)}</h3><p>${esc(x.desc || '')}</p></div>${btn}</div>`;
-        }).join('') : `<p class="empty-msg">පේපර් නොමැත.</p>`;
+                : `<button type="button" class="action-btn green" onclick="alert('Download link තවම එක් කර නැත.')">📥 Download Paper</button>`;
+            return `
+                <div class="item-card">
+                    <div>
+                        <span class="tag">${esc(x.grade || '')} • ${esc(x.tag || 'Paper')}</span>
+                        <h3>${esc(x.title)}</h3>
+                        <p>${esc(x.desc || '')}</p>
+                    </div>
+                    ${btn}
+                </div>`;
+        }).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා පේපර් නොමැත.</p>`;
 
+        // 2. Notes
         const nBox = document.getElementById('notesList');
         const nItems = notes.filter(x => matchGrade(x.grade));
         nBox.innerHTML = nItems.length ? nItems.map(x => `
@@ -678,57 +847,80 @@
                 <h3>${esc(x.title)}</h3>
                 <div class="note-ans">${esc(x.ans)}</div>
             </div>
-        `).join('') : `<p class="empty-msg">නෝට් නොමැත.</p>`;
+        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා නෝට් නොමැත.</p>`;
 
+        // 3. Tutes
         const tBox = document.getElementById('tutesList');
         const tItems = tutes.filter(x => matchGrade(x.grade));
         tBox.innerHTML = tItems.length ? tItems.map((x, idx) => `
             <div class="item-card">
-                <div><span class="tag">${esc(x.grade || '')} • Tute</span><h3>${esc(x.title)}</h3><p>${esc(x.desc || '')}</p></div>
-                <button type="button" class="action-btn" onclick="openTute(${idx})">📖 ටියුට් එක බලන්න</button>
+                <div>
+                    <span class="tag">${esc(x.grade || '')} • View Only</span>
+                    <h3>${esc(x.title)}</h3>
+                    <p>${esc(x.desc || '')}</p>
+                </div>
+                <button type="button" class="action-btn" onclick="openTute(${idx})">📖 නිබන්ධනය බලන්න</button>
             </div>
-        `).join('') : `<p class="empty-msg">ටියුට් නොමැත.</p>`;
+        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා නිබන්ධන නොමැත.</p>`;
         window._tutes = tItems;
 
+        // 4. Videos
         const vBox = document.getElementById('videosList');
         const vItems = videos.filter(x => matchGrade(x.grade));
         vBox.innerHTML = vItems.length ? vItems.map((x, idx) => `
             <div class="item-card">
-                <div><span class="tag">${esc(x.grade || '')} • Video</span><h3>${esc(x.title)}</h3><p>${esc(x.desc || '')}</p></div>
+                <div>
+                    <span class="tag">${esc(x.grade || '')} • ${esc(x.duration || 'Video')}</span>
+                    <h3>${esc(x.title)}</h3>
+                </div>
                 <button type="button" class="action-btn" onclick="openVideo(${idx})">▶️ Watch Video</button>
             </div>
-        `).join('') : `<p class="empty-msg">වීඩියෝ නොමැත.</p>`;
+        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා වීඩියෝ නොමැත.</p>`;
         window._videos = vItems;
 
+        // 5. Assignments
         const aBox = document.getElementById('assignList');
         const aItems = assignments.filter(x => matchGrade(x.grade));
         aBox.innerHTML = aItems.length ? aItems.map(x => {
-            const href = safeLink(x.url);
+            const href = safeLink(x.link || x.url);
             const btn = href
                 ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="action-btn orange">✍️ Assignment විවෘත කරන්න</a>`
-                : `<button type="button" class="action-btn orange" onclick="alert('Assignment link එක තවම එක් කර නැත.')">✍️ Assignment විවෘත කරන්න</button>`;
-            return `<div class="item-card"><div><span class="tag">${esc(x.grade || '')} • Due: ${esc(x.due || '-')}</span><h3>${esc(x.title)}</h3></div>${btn}</div>`;
-        }).join('') : `<p class="empty-msg">පැවරුම් නොමැත.</p>`;
+                : `<button type="button" class="action-btn orange" onclick="alert('Assignment link තවම එක් කර නැත.')">✍️ Assignment විවෘත කරන්න</button>`;
+            return `
+                <div class="item-card">
+                    <div>
+                        <span class="tag">${esc(x.grade || '')} • Due: ${esc(x.deadline || '-')}</span>
+                        <h3>${esc(x.title)}</h3>
+                    </div>
+                    ${btn}
+                </div>`;
+        }).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා පැවරුම් නොමැත.</p>`;
     }
 
     window.setGradeFilter = function (mode, btn) {
         filterMode = mode;
         document.querySelectorAll('#gradeFilterRow .chip').forEach(c => c.classList.remove('active'));
         if (btn) btn.classList.add('active');
+        syncGradeChipsWithAutoGrade();
         renderAll();
     };
 
-    window.openTab = function (panelId, btn) {
+    window.openTab = function (panelId) {
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(panelId).classList.add('active');
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.d-nav-btn, .mob-btn').forEach(b => b.classList.remove('active'));
+
+        const target = document.getElementById(panelId);
+        if (target) target.classList.add('active');
+        document.querySelectorAll(`[data-tab="${panelId}"]`).forEach(el => el.classList.add('active'));
     };
 
     window.openVideo = function (idx) {
         const v = (window._videos || [])[idx];
         if (!v) return;
-        const id = String(v.ytId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        const raw = String(v.youtubeId || '').trim();
+        const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        const id = (match ? match[1] : raw).replace(/[^a-zA-Z0-9_-]/g, '');
+
         document.getElementById('modalTitle').textContent = v.title || 'Class Video';
         document.getElementById('modalBody').innerHTML = id
             ? `<div class="video-box"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1" allowfullscreen></iframe></div>`
@@ -744,7 +936,11 @@
         if (pdf) {
             document.getElementById('modalBody').innerHTML = `<div class="video-box" style="padding-bottom:75%;"><iframe src="${esc(pdf)}#toolbar=0"></iframe></div>`;
         } else {
-            document.getElementById('modalBody').innerHTML = `<div class="tute-reader">${esc(t.text || t.desc || 'නිබන්ධන සටහන')}</div>`;
+            const div = document.createElement('div');
+            div.className = 'tute-reader';
+            div.textContent = t.content ? String(t.content).replace(/<[^>]*>/g, ' ') : (t.desc || 'නිබන්ධන සටහන');
+            document.getElementById('modalBody').innerHTML = '';
+            document.getElementById('modalBody').appendChild(div);
         }
         document.getElementById('viewerModal').classList.add('open');
     };
@@ -759,19 +955,25 @@
         window.location.href = 'index.html';
     };
 
-    applyStudentHeader(sessionStudent);
+    // Initial Render
+    applyStudentData(sessionStudent);
     renderAll();
 
+    // 1. Sync Student Grade, Name, Photo, Marks, Attendance & Note from Firebase
     if (/^[^.#$[\]/]+$/.test(String(sessionStudent.studentId))) {
-        db.ref('students/' + sessionStudent.studentId).on('value', snap => {
+        db.ref('students/' + String(sessionStudent.studentId).toUpperCase()).on('value', snap => {
             const d = snap.val();
-            if (d) {
-                applyStudentHeader(d);
-                renderAll();
+            if (!d) return;
+            if (d.status === 'blocked') {
+                logoutStudent();
+                return;
             }
+            applyStudentData(d);
+            renderAll();
         });
     }
 
+    // 2. Sync All Classroom Resources & Live Class from Admin Panel
     db.ref('classroom_resources').on('value', snap => {
         const r = snap.val();
         if (!r) return;
