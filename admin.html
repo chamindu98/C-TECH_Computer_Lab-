@@ -931,11 +931,16 @@
 
     <script>
         // 🔒 1. Admin Page Passcode Protection
-        const adminPassword = prompt("Admin Panel එකට පිවිසීමට Passcode එක ඇතුළත් කරන්න:");
-        if (adminPassword !== "1234") {
-            alert("කණගාටුයි! මුරපදය වැරදියි.");
-            window.location.href = "index.html";
-        }
+       
+        if (sessionStorage.getItem("ctech_admin_auth") !== "ok") {
+            const adminPassword = prompt("Admin Panel එකට පිවිසීමට Passcode එක ඇතුළත් කරන්න:");
+            if (adminPassword === "1234") {
+                sessionStorage.setItem("ctech_admin_auth", "ok");
+            } else {
+                alert("කණගාටුයි! මුරපදය වැරදියි.");
+                window.location.href = "index.html";
+    }
+}
 
         // 🔥 2. Firebase Config
         const firebaseConfig = {
