@@ -779,6 +779,35 @@
                         </form>
                     </div>
 
+                    <!-- 4D. Add Short Note (Flashcard) -->
+                <div class="sub-box" style="margin-top: 20px;">
+                    <div class="sub-box-title">💡 5. කෙටි සටහනක් (Short Note) එකතු කරන්න</div>
+                    <form onsubmit="addClassroomNote(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="res_note_grade">ශ්‍රේණිය *</label>
+                                <select id="res_note_grade" required>
+                                    <option value="Grade 06">Grade 06</option>
+                                    <option value="Grade 07">Grade 07</option>
+                                    <option value="Grade 08">Grade 08</option>
+                                    <option value="Grade 09">Grade 09</option>
+                                    <option value="Grade 10" selected>Grade 10</option>
+                                    <option value="Grade 11">Grade 11</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res_note_title">ප්‍රශ්නය / මාතෘකාව *</label>
+                                <input type="text" id="res_note_title" placeholder="උදා: CPU හි ප්‍රධාන කොටස් මොනවාද?" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="res_note_ans">පිළිතුර / කෙටි සටහන *</label>
+                                <textarea id="res_note_ans" rows="2" placeholder="උදා: ALU, CU සහ Memory Registers" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn btn-purple">➕ Note එකතු කරන්න</button>
+                    </form>
+                </div>
+
                     <div class="sub-box" style="margin-bottom:0;">
                         <div class="sub-box-title">📝 4. පැවරුමක් (Assignment)</div>
                         <form onsubmit="addClassroomAssignment(event)">
@@ -1192,7 +1221,8 @@
             papers: [],
             tutorials: [],
             videos: [],
-            assignments: []
+            assignments: [],
+            notes: []
         };
 
         function extractYouTubeId(input) {
@@ -1210,10 +1240,10 @@
             currentResources.tutorials = Array.isArray(data.tutorials) ? data.tutorials : [];
             currentResources.videos = Array.isArray(data.videos) ? data.videos : [];
             currentResources.assignments = Array.isArray(data.assignments) ? data.assignments : [];
+            currentResources.notes = Array.isArray(data.notes) ? data.notes : [];
 
             renderResourcesTable();
 
-            // Sync Live Class Form & Badge
             const isLive = data.live_active === true;
             document.getElementById('live_active_select').value = isLive ? "true" : "false";
             if (data.live_title) document.getElementById('live_title_input').value = data.live_title;
@@ -1231,25 +1261,23 @@
             updateLivePreview();
         });
 
-        function addClassroomPaper(e) {
+        function addClassroomNote(e) {
             e.preventDefault();
             const newItem = {
-                grade: document.getElementById('res_paper_grade').value,
-                tag: document.getElementById('res_paper_tag').value.trim() || 'Exam Paper',
-                title: document.getElementById('res_paper_title').value.trim(),
-                desc: document.getElementById('res_paper_desc').value.trim() || 'ප්‍රශ්න පත්‍රය',
-                downloadUrl: document.getElementById('res_paper_url').value.trim()
+                grade: document.getElementById('res_note_grade').value,
+                title: document.getElementById('res_note_title').value.trim(),
+                ans: document.getElementById('res_note_ans').value.trim()
             };
-            currentResources.papers.push(newItem);
-            classroomRef.update({ papers: currentResources.papers }, (err) => {
+            currentResources.notes.push(newItem);
+            classroomRef.update({ notes: currentResources.notes }, (err) => {
                 if (err) showStatus("❌ Error: " + err.message, "#ff4757");
                 else {
-                    showStatus("📄 Paper එක සාර්ථකව එකතු වුණා!", "#2ed573");
+                    showStatus("💡 Note එක සාර්ථකව එකතු වුණා!", "#2ed573");
                     e.target.reset();
                 }
             });
         }
-
+        
         function addClassroomTutorial(e) {
             e.preventDefault();
             const newItem = {
@@ -1369,6 +1397,18 @@
                         <td><strong>${a.title}</strong></td>
                         <td style="font-size:12px;color:#94a3b8;">Due: ${a.deadline || '-'}</td>
                         <td><button class="btn-delete" onclick="deleteResourceItem('assignments', ${idx})">Delete</button></td>
+                    </tr>`;
+            });
+
+            currentResources.notes.forEach((n, idx) => {
+                totalRows++;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge-grade">Note</span></td>
+                        <td><span class="badge-grade">${n.grade || '-'}</span></td>
+                        <td><strong>${n.title}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${n.ans || '-'}</td>
+                        <td><button class="btn-delete" onclick="deleteResourceItem('notes', ${idx})">Delete</button></td>
                     </tr>`;
             });
 
