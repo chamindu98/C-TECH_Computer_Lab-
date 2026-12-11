@@ -1266,6 +1266,25 @@
             updateLivePreview();
         });
 
+        function addClassroomPaper(e) {
+    e.preventDefault();
+    const newItem = {
+        grade: document.getElementById('res_paper_grade').value,
+        tag: document.getElementById('res_paper_tag').value.trim() || 'Exam Paper',
+        title: document.getElementById('res_paper_title').value.trim(),
+        desc: document.getElementById('res_paper_desc').value.trim() || 'ප්‍රශ්න පත්‍රය',
+        downloadUrl: document.getElementById('res_paper_url').value.trim()
+    };
+    currentResources.papers.push(newItem);
+    classroomRef.update({ papers: currentResources.papers }, (err) => {
+        if (err) showStatus("❌ Error: " + err.message, "#ff4757");
+        else {
+            showStatus("📄 Paper එක සාර්ථකව එකතු වුණා!", "#2ed573");
+            e.target.reset();
+        }
+    });
+}
+
         function addClassroomNote(e) {
             e.preventDefault();
             const newItem = {
