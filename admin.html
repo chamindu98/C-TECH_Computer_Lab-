@@ -156,6 +156,13 @@
             box-shadow: 0 0 8px rgba(0, 210, 211, 0.25);
         }
 
+        .field-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
         .btn-group-row {
             display: flex;
             gap: 10px;
@@ -385,6 +392,14 @@
         }
         .btn-delete:hover { background: #ff4757; color: #fff; }
 
+        .res-link {
+            color: #00d2d3;
+            text-decoration: none;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        .res-link:hover { text-decoration: underline; }
+
         .back-link {
             display: block;
             text-align: center;
@@ -608,7 +623,7 @@
             <!-- TAB 4: Resources -->
             <div id="resourcesTab" class="tab-content">
                 <div class="info-banner">
-                    📚 මෙහි එකතු කරන <strong>Papers</strong>, <strong>නිබන්ධන</strong>, <strong>Videos</strong>, <strong>Assignments</strong> සහ <strong>Notes</strong> Firebase හි <code>classroom_resources</code> වෙත save වේ.
+                    📚 GitHub repo එකට upload කළ file එකේ <strong>File Name</strong> එක (උදා: <code>paper1.pdf</code>) දැම්මම, ස්වයංක්‍රීයව Download path එක හැදී Firebase හි <code>classroom_resources</code> වෙත save වේ.
                 </div>
 
                 <!-- 4A. Paper -->
@@ -636,8 +651,9 @@
                                 <input type="text" id="res_paper_title" placeholder="10 ශ්‍රේණිය ICT ප්‍රශ්න පත්‍රය" required>
                             </div>
                             <div class="form-group">
-                                <label for="res_paper_url">GitHub Path / PDF Link *</label>
-                                <input type="text" id="res_paper_url" placeholder="papers/grade10/paper1.pdf හෝ https://..." required>
+                                <label for="res_paper_url">GitHub File Name *</label>
+                                <input type="text" id="res_paper_url" placeholder="උදා: paper1.pdf" required oninput="updatePaperPathPreview()">
+                                <small id="paperPathPreview" class="field-hint">Download Link: papers/...</small>
                             </div>
                             <div class="form-group full-width">
                                 <label for="res_paper_desc">කෙටි විස්තරය</label>
@@ -669,8 +685,8 @@
                                 <input type="text" id="res_tute_title" placeholder="සංඛ්‍යා පද්ධති නිබන්ධනය" required>
                             </div>
                             <div class="form-group">
-                                <label for="res_tute_pdf">GitHub PDF Path / Link (PDF ඇත්නම්)</label>
-                                <input type="text" id="res_tute_pdf" placeholder="tutorials/g10-numbers.pdf හෝ URL">
+                                <label for="res_tute_pdf">GitHub PDF File Name (PDF ඇත්නම්)</label>
+                                <input type="text" id="res_tute_pdf" placeholder="උදා: g10-numbers.pdf">
                             </div>
                             <div class="form-group">
                                 <label for="res_tute_desc">කෙටි විස්තරය</label>
@@ -740,8 +756,8 @@
                                 <input type="date" id="res_asg_deadline">
                             </div>
                             <div class="form-group">
-                                <label for="res_asg_link">Form / Drive / GitHub Link *</label>
-                                <input type="text" id="res_asg_link" placeholder="https://..." required>
+                                <label for="res_asg_link">GitHub File Name / Link *</label>
+                                <input type="text" id="res_asg_link" placeholder="assignment1.pdf හෝ https://..." required>
                             </div>
                             <button type="submit" class="save-btn">➕ Assignment එකතු කරන්න</button>
                         </form>
@@ -787,7 +803,7 @@
                                     <th>Type</th>
                                     <th>Grade</th>
                                     <th>Title</th>
-                                    <th>Link / Info</th>
+                                    <th>Download / File</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -862,7 +878,10 @@
     </div>
 
     <script>
-        // 1. Session-based Admin Passcode Check (Reload වුණත් ආයෙම prompt එන්නේ නැහැ)
+        // GitHub repo එකේ files තියෙන folder එක (root එකේම නම් "" ලෙස තබන්න)
+        const GITHUB_RESOURCE_FOLDER = "papers";
+
+        // 1. Session-based Admin Passcode Check
         if (sessionStorage.getItem("ctech_admin_auth") !== "ok") {
             const adminPassword = prompt("Admin Panel එකට පිවිසීමට Passcode එක ඇතුළත් කරන්න:");
             if (adminPassword === "1234") {
@@ -907,6 +926,29 @@
             if (Array.isArray(val)) return val.filter(Boolean);
             if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
             return [];
+        }
+
+        // File name එකක් දැම්මම GitHub repo path එකට හරවන function එක
+        function buildGithubDownloadPath(rawInput, folderName) {
+            const cleaned = (rawInput || "").trim().replace(/^\/+/, "");
+            if (!cleaned) return "";
+            if (/^https?:\/\//i.test(cleaned) || cleaned.includes("/")) {
+                return cleaned;
+            }
+            const cleanFolder = (folderName || "").trim().replace(/^\/+|\/+$/g, "");
+            return cleanFolder ? `${cleanFolder}/${cleaned}` : cleaned;
+        }
+
+        function updatePaperPathPreview() {
+            const rawVal = document.getElementById('res_paper_url').value;
+            const previewEl = document.getElementById('paperPathPreview');
+            if (!previewEl) return;
+            if (!rawVal.trim()) {
+                const prefix = GITHUB_RESOURCE_FOLDER ? `${GITHUB_RESOURCE_FOLDER}/` : "";
+                previewEl.innerText = `Download Link: ${prefix}...`;
+                return;
+            }
+            previewEl.innerText = `Download Link: ${buildGithubDownloadPath(rawVal, GITHUB_RESOURCE_FOLDER)}`;
         }
 
         // Birthday & Password
@@ -1215,31 +1257,40 @@
 
         function addClassroomPaper(e) {
             e.preventDefault();
+            const rawInput = document.getElementById('res_paper_url').value.trim();
+            const downloadUrl = buildGithubDownloadPath(rawInput, GITHUB_RESOURCE_FOLDER);
+            const fileName = downloadUrl.split("/").pop().split("?")[0];
+
             const newItem = {
                 grade: document.getElementById('res_paper_grade').value,
                 tag: document.getElementById('res_paper_tag').value.trim() || 'Exam Paper',
                 title: document.getElementById('res_paper_title').value.trim(),
                 desc: document.getElementById('res_paper_desc').value.trim() || 'ප්‍රශ්න පත්‍රය',
-                downloadUrl: document.getElementById('res_paper_url').value.trim()
+                fileName: fileName,
+                downloadUrl: downloadUrl
             };
             currentResources.papers.push(newItem);
             classroomRef.update({ papers: currentResources.papers }, (err) => {
                 if (err) showStatus("❌ Error: " + err.message, "#ff4757");
                 else {
-                    showStatus("📄 Paper එක සාර්ථකව එකතු වුණා!", "#2ed573");
+                    showStatus(`📄 '${fileName}' (${downloadUrl}) Save වුණා!`, "#2ed573");
                     e.target.reset();
+                    updatePaperPathPreview();
                 }
             });
         }
 
         function addClassroomTutorial(e) {
             e.preventDefault();
+            const rawPdf = document.getElementById('res_tute_pdf').value.trim();
+            const pdfUrl = buildGithubDownloadPath(rawPdf, "tutorials");
+
             const newItem = {
                 grade: document.getElementById('res_tute_grade').value,
                 unit: `${document.getElementById('res_tute_grade').value} • View Only`,
                 title: document.getElementById('res_tute_title').value.trim(),
                 desc: document.getElementById('res_tute_desc').value.trim() || 'බැලීමට පමණි (View Only)',
-                pdfUrl: document.getElementById('res_tute_pdf').value.trim(),
+                pdfUrl: pdfUrl,
                 content: document.getElementById('res_tute_html').value.trim()
             };
             currentResources.tutorials.push(newItem);
@@ -1275,12 +1326,15 @@
 
         function addClassroomAssignment(e) {
             e.preventDefault();
+            const rawLink = document.getElementById('res_asg_link').value.trim();
+            const link = buildGithubDownloadPath(rawLink, "assignments");
+
             const newItem = {
                 grade: document.getElementById('res_asg_grade').value,
                 tag: `${document.getElementById('res_asg_grade').value} Task`,
                 title: document.getElementById('res_asg_title').value.trim(),
                 deadline: document.getElementById('res_asg_deadline').value || '-',
-                link: document.getElementById('res_asg_link').value.trim()
+                link: link
             };
             currentResources.assignments.push(newItem);
             classroomRef.update({ assignments: currentResources.assignments }, (err) => {
@@ -1326,12 +1380,14 @@
 
             currentResources.papers.forEach((p, idx) => {
                 totalRows++;
+                const url = p.downloadUrl || '#';
+                const fileName = p.fileName || url.split('/').pop() || 'download';
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-pass">Paper</span></td>
                         <td><span class="badge-grade">${p.grade || '-'}</span></td>
                         <td><strong>${p.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">${p.downloadUrl || '-'}</td>
+                        <td><a href="${url}" download="${fileName}" target="_blank" class="res-link">⬇️ ${url}</a></td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('papers', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1367,7 +1423,7 @@
                         <td><span class="badge-pass" style="color:#ffa502;background:rgba(255,165,2,0.15);">Assignment</span></td>
                         <td><span class="badge-grade">${a.grade || '-'}</span></td>
                         <td><strong>${a.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">Due: ${a.deadline || '-'}</td>
+                        <td style="font-size:12px;color:#94a3b8;">${a.link || '-'} (Due: ${a.deadline || '-'})</td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('assignments', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1444,6 +1500,8 @@
                 }
             });
         }
+
+        updatePaperPathPreview();
     </script>
 </body>
 </html>
