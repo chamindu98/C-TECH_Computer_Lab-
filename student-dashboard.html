@@ -2,1062 +2,1034 @@
 <html lang="si">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Hub | C-TECH SMART ICT</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>C-TECH Smart ICT Student Portal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
     <style>
         :root {
-            --bg: #070c1b;
-            --card: #101933;
-            --card-2: #162246;
-            --line: rgba(66, 232, 255, 0.22);
-            --cyan: #42e8ff;
-            --violet: #8b5cf6;
-            --green: #34d399;
-            --orange: #fb923c;
-            --rose: #fb7185;
-            --text: #f8fafc;
-            --muted: #94a3b8;
+            --bg-dark: #060b14;
+            --card-bg: rgba(13, 22, 38, 0.92);
+            --card-soft: #17253d;
+            --border-color: rgba(56, 189, 248, 0.25);
+            --accent-cyan: #2dd4bf;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --accent-red: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
         body {
-            font-family: "Noto Sans Sinhala", "Poppins", sans-serif;
             background:
-                radial-gradient(circle at 15% 8%, rgba(66, 232, 255, 0.12), transparent 32%),
-                radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 34%),
-                linear-gradient(160deg, #050814, var(--bg) 60%, #0b132b);
-            color: var(--text);
+                radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 45%),
+                var(--bg-dark);
+            color: var(--text-main);
             min-height: 100vh;
+            padding-bottom: 92px;
+        }
+
+        /* Dashboard App */
+        #dashboardApp {
+            display: block;
+            max-width: 1120px;
+            margin: 0 auto;
             padding: 16px;
         }
 
-        .app-wrap {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Top Header */
         .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: var(--card);
-            border: 1px solid var(--line);
+            gap: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 12px 18px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
         }
 
-        .brand {
+        .brand-title {
+            font-size: 1.08rem;
             font-weight: 800;
-            font-size: 0.96rem;
-            color: var(--cyan);
-            text-decoration: none;
+            color: var(--accent-cyan);
         }
 
-       .desktop-nav {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+        .locked-grade-pill {
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid var(--accent-purple);
+            color: #f3e8ff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
 
-.d-nav-btn {
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    background: rgba(15, 23, 42, 0.85);
-    color: #e2e8f0;
-    padding: 12px 18px;
-    min-height: 48px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 0.92rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.d-nav-btn:hover {
-    transform: translateY(-2px);
-    border-color: var(--cyan);
-    box-shadow: 0 6px 18px rgba(66, 232, 255, 0.2);
-}
-
-.d-nav-btn[data-tab="papersPanel"].active {
-    background: linear-gradient(135deg, #0ea5e9, #10b981);
-    color: #04101c;
-    border-color: #34d399;
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
-}
-
-.d-nav-btn[data-tab="notesPanel"].active {
-    background: linear-gradient(135deg, #8b5cf6, #a855f7);
-    color: #ffffff;
-    border-color: #d8b4fe;
-    box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
-}
-
-.d-nav-btn[data-tab="tutesPanel"].active {
-    background: linear-gradient(135deg, #2563eb, #06b6d4);
-    color: #ffffff;
-    border-color: #67e8f9;
-    box-shadow: 0 0 18px rgba(6, 182, 212, 0.45);
-}
-
-.d-nav-btn[data-tab="videosPanel"].active {
-    background: linear-gradient(135deg, #f43f5e, #ec4899);
-    color: #ffffff;
-    border-color: #fda4af;
-    box-shadow: 0 0 18px rgba(244, 63, 94, 0.45);
-}
-
-.d-nav-btn[data-tab="assignPanel"].active {
-    background: linear-gradient(135deg, #f97316, #facc15);
-    color: #111827;
-    border-color: #fde047;
-    box-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
-}
-
-        .top-btns { display: flex; gap: 8px; }
-
-        .btn-soft, .btn-logout {
-            border: 1px solid var(--line);
+        .logout-btn {
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid var(--accent-red);
+            color: #fda4af;
+            padding: 8px 14px;
             border-radius: 10px;
-            padding: 7px 12px;
-            font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
-            text-decoration: none;
         }
 
-        .btn-soft { background: rgba(255,255,255,0.05); color: var(--text); }
-        .btn-logout { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.35); }
-
-        /* Broadcast Notice */
-        .notice-strip {
-            display: none;
-            background: rgba(66, 232, 255, 0.1);
-            border-left: 4px solid var(--cyan);
-            border-radius: 12px;
-            padding: 11px 15px;
-            font-size: 0.84rem;
-            color: #e2e8f0;
+        /* Exclusive ICT Class Welcome Note */
+        .ict-welcome-card {
+            position: relative;
+            background: linear-gradient(125deg, rgba(45, 212, 191, 0.16), rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.16));
+            border: 1px solid rgba(94, 234, 212, 0.42);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
         }
-        .notice-strip.show { display: block; }
 
-        /* Live Class Banner */
-        .live-banner {
-            display: none;
+        .ict-welcome-top {
+            display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(139, 92, 246, 0.24), var(--card-2));
-            border: 1px solid rgba(251, 113, 133, 0.55);
-            border-radius: 20px;
-            padding: 16px 20px;
-        }
-        .live-banner.show { display: flex; }
-
-        .live-badge {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: rgba(244, 63, 94, 0.28);
-            color: #fda4af;
-            margin-bottom: 4px;
+            gap: 10px;
+            margin-bottom: 8px;
         }
 
-        .live-title { font-size: 1.05rem; font-weight: 800; }
-        .live-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-
-        .join-btn {
+        .ict-exclusive-tag {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 10px 18px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: #fff;
+            background: rgba(45, 212, 191, 0.18);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            color: #99f6e4;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
             font-weight: 800;
-            font-size: 0.85rem;
-            text-decoration: none;
-            box-shadow: 0 8px 22px rgba(244, 63, 94, 0.35);
         }
 
-        /* Student Hero + Welcome Greeting */
-        .welcome-card {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            background: linear-gradient(135deg, rgba(16, 25, 51, 0.96), rgba(30, 22, 66, 0.92));
-            border: 1px solid var(--line);
-            border-radius: 22px;
+        .welcome-dismiss-btn {
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #cbd5e1;
+            border-radius: 8px;
+            padding: 3px 9px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .ict-welcome-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .ict-welcome-text {
+            font-size: 0.87rem;
+            color: #dbeafe;
+            line-height: 1.65;
+        }
+
+        .broadcast-banner {
+            display: none;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(45, 212, 191, 0.16));
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: #fde68a;
+        }
+
+        .birthday-wish-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.24));
+            border: 1px solid rgba(244, 114, 182, 0.55);
+            color: #fce7f3;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
             padding: 20px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .avatar-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
 
         .avatar-box {
-            width: 84px;
-            height: 84px;
+            width: 92px;
+            height: 92px;
             border-radius: 50%;
-            padding: 3px;
-            background: linear-gradient(135deg, var(--cyan), var(--violet));
-            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid rgba(45, 212, 191, 0.55);
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff;
         }
 
         .avatar-box img {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
             object-fit: cover;
-            background: #091024;
-            display: block;
         }
 
-        .welcome-info h1 { font-size: 1.32rem; font-weight: 800; }
-
-        .badges-inline {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 6px;
-        }
-
-        .grade-badge {
-            padding: 3px 11px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            background: rgba(66, 232, 255, 0.16);
-            color: var(--cyan);
-            border: 1px solid rgba(66, 232, 255, 0.35);
-        }
-
-        .fee-badge {
-            padding: 3px 11px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            background: rgba(139, 92, 246, 0.18);
-            color: #ddd6fe;
-        }
-
-        .greeting-msg {
-            margin-top: 8px;
-            font-size: 0.88rem;
+        .photo-upload-btn {
+            background: var(--card-soft);
+            border: 1px solid #3b4f6e;
             color: #e2e8f0;
-            line-height: 1.6;
-        }
-
-        /* Marks & Attendance Strip */
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .stat-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 15px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
-        .stat-val { font-size: 1.22rem; font-weight: 800; margin-top: 3px; }
-        .stat-val.green { color: var(--green); }
-        .stat-val.cyan { color: var(--cyan); }
-        .stat-ico { font-size: 1.65rem; }
-
-        /* Grade Filter Bar */
-        .filter-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .filter-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--cyan);
-        }
-
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .chip {
-            border: 1px solid var(--line);
-            background: var(--card-2);
-            color: var(--muted);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-family: inherit;
+            padding: 7px 11px;
+            border-radius: 10px;
             font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
+            text-align: center;
         }
 
-        .chip.active {
-            background: var(--cyan);
-            color: #04101c;
-            border-color: var(--cyan);
+        .photo-upload-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
         }
 
-        /* Panels */
-        .panel {
-            display: none;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 18px;
+        .photo-status {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            max-width: 175px;
+            text-align: center;
+            line-height: 1.35;
         }
-        .panel.active { display: block; }
 
-        .panel-head {
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .stat-box {
+            background: #080f1c;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .stat-val {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 2px;
+        }
+
+        /* Big Touch-Friendly Resource Launcher Buttons */
+        .quick-launch-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .big-res-btn {
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 18px 12px;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
+            min-height: 92px;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.15s ease;
+        }
+
+        .big-res-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        .big-res-btn.active-tab {
+            outline: 3px solid #ffffff;
+        }
+
+        .res-papers {
+            background: linear-gradient(135deg, #0ea5e9, #10b981);
+            color: #04101c;
+            border-color: #34d399;
+            box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+        }
+
+        .res-papers:hover {
+            box-shadow: 0 8px 24px rgba(52, 211, 153, 0.55);
+        }
+
+        .res-notes {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            color: #ffffff;
+            border-color: #d8b4fe;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+        }
+
+        .res-notes:hover {
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.55);
+        }
+
+        .res-tutorials { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .res-videos { background: linear-gradient(135deg, #06b6d4, #0369a1); }
+        .res-assignments { background: linear-gradient(135deg, #f59e0b, #b45309); }
+
+        .big-res-btn span.icon {
+            font-size: 1.5rem;
+        }
+
+        /* Section Cards */
+        .section-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        .section-heading {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
             margin-bottom: 14px;
         }
 
-        .panel-title {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--cyan);
-        }
-
-        .active-grade-pill {
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(52, 211, 153, 0.14);
-            color: var(--green);
-        }
-
-        .grid-cards {
+        .cards-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 14px;
         }
 
         .item-card {
-            background: var(--card-2);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px;
+            background: #080f1c;
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
             padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .tag {
+        .item-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .item-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .action-link-btn {
             display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: rgba(66,232,255,0.14);
-            color: var(--cyan);
-            margin-bottom: 6px;
-        }
-
-        .item-card h3 { font-size: 0.95rem; font-weight: 700; }
-        .item-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-top: 4px; }
-
-        .action-btn {
-            display: block;
-            width: 100%;
             text-align: center;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: none;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
             text-decoration: none;
-            background: rgba(66, 232, 255, 0.16);
-            color: var(--cyan);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            background: var(--accent-cyan);
+            color: #042f2e;
         }
 
-        .action-btn.green { background: rgba(52, 211, 153, 0.18); color: var(--green); }
-        .action-btn.orange { background: rgba(251, 146, 60, 0.18); color: var(--orange); }
+        .note-answer {
+            background: rgba(168, 85, 247, 0.14);
+            border-left: 3px solid #a855f7;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            color: #e9d5ff;
+        }
 
-        /* Note Card */
-        .note-card {
-            background: var(--card-2);
-            border: 1px solid rgba(139, 92, 246, 0.35);
+        .live-box {
+            background: #080f1c;
+            border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 16px;
-            cursor: pointer;
+            margin-bottom: 18px;
         }
 
-        .note-ans {
-            display: none;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            color: var(--green);
-            font-size: 0.84rem;
-            line-height: 1.6;
+        .empty-msg {
+            color: var(--text-muted);
+            font-size: 0.86rem;
         }
-        .note-card.open .note-ans { display: block; }
 
-        /* Modal */
-        .modal {
+        /* Bottom Navigation Bar */
+        .bottom-nav {
             position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 17, 0.88);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 200;
-        }
-        .modal.open { display: flex; }
-
-        .modal-card {
-            width: 100%;
-            max-width: 760px;
-            background: var(--card);
-            border: 1px solid var(--cyan);
-            border-radius: 18px;
-            padding: 16px;
-        }
-
-        .modal-head {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 18, 32, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
+            justify-content: space-around;
+            padding: 8px 6px;
+            z-index: 100;
         }
 
-        .close-btn {
-            background: rgba(244,63,94,0.2);
-            color: #fda4af;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 12px;
+        .nav-item {
+            flex: 1;
+            max-width: 140px;
+            background: transparent;
+            border: 1.5px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.74rem;
             font-weight: 700;
+            padding: 8px 4px;
+            border-radius: 12px;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
         }
 
-        .video-box {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #000;
+        #nav-papers.active {
+            background: linear-gradient(135deg, #0ea5e9, #10b981);
+            border-color: #34d399;
+            color: #04101c;
+            font-weight: 800;
+            box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
+            transform: translateY(-2px);
         }
 
-        .video-box iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
+        #nav-notes.active {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            border-color: #d8b4fe;
+            color: #ffffff;
+            font-weight: 800;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+            transform: translateY(-2px);
         }
 
-        .tute-reader {
-            max-height: 65vh;
-            overflow-y: auto;
-            background: #0b1226;
-            border-radius: 12px;
-            padding: 18px;
-            line-height: 1.8;
-            font-size: 0.9rem;
+        #nav-tutorials.active,
+        #nav-videos.active,
+        #nav-assignments.active {
+            background: rgba(45, 212, 191, 0.16);
+            color: var(--accent-cyan);
         }
 
-        .empty-msg { color: var(--muted); font-size: 0.85rem; }
-
-        /* Mobile Bottom Navigation Bar */
-        .mobile-bottom-nav {
-            display: none;
+        @media (max-width: 820px) {
+            .quick-launch-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
         }
-
-        @media (max-width: 760px) {
-    body { padding: 10px 10px 104px 10px; }
-    .desktop-nav { display: none; }
-    .welcome-card { flex-direction: column; text-align: center; padding: 16px; }
-    .badges-inline { justify-content: center; }
-    .stats-row { grid-template-columns: 1fr; }
-
-    .mobile-bottom-nav {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 5px;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: rgba(8, 14, 32, 0.98);
-        backdrop-filter: blur(14px);
-        border-top: 1.5px solid rgba(66, 232, 255, 0.3);
-        padding: 9px 6px calc(9px + env(safe-area-inset-bottom));
-        z-index: 150;
-        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.65);
-    }
-
-    .mob-btn {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1.5px solid rgba(255, 255, 255, 0.09);
-        color: #cbd5e1;
-        font-family: inherit;
-        font-size: 0.78rem;
-        font-weight: 800;
-        min-height: 62px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 7px 3px;
-        border-radius: 13px;
-        cursor: pointer;
-        transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .mob-btn .ico {
-        font-size: 1.5rem;
-        line-height: 1.05;
-    }
-
-    .mob-btn.active {
-        transform: translateY(-2px);
-        color: #ffffff;
-    }
-
-    .mob-btn[data-tab="papersPanel"].active {
-        background: rgba(52, 211, 153, 0.22);
-        border-color: #34d399;
-        color: #6ee7b7;
-    }
-
-    .mob-btn[data-tab="notesPanel"].active {
-        background: rgba(168, 85, 247, 0.24);
-        border-color: #c084fc;
-        color: #e9d5ff;
-    }
-
-    .mob-btn[data-tab="tutesPanel"].active {
-        background: rgba(66, 232, 255, 0.22);
-        border-color: #42e8ff;
-        color: #a5f3fc;
-    }
-
-    .mob-btn[data-tab="videosPanel"].active {
-        background: rgba(244, 63, 94, 0.24);
-        border-color: #fb7185;
-        color: #fecdd3;
-    }
-
-    .mob-btn[data-tab="assignPanel"].active {
-        background: rgba(251, 146, 60, 0.24);
-        border-color: #fb923c;
-        color: #fed7aa;
-    }
-}
     </style>
 </head>
 <body>
-<div class="app-wrap">
-    <!-- Top Header -->
-    <div class="top-bar">
-        <a href="index.html" class="brand">⚡ C-TECH SMART ICT</a>
 
-        <div class="desktop-nav">
-            <button type="button" class="d-nav-btn active" data-tab="papersPanel" onclick="openTab('papersPanel')">📄 පේපර්</button>
-            <button type="button" class="d-nav-btn" data-tab="notesPanel" onclick="openTab('notesPanel')">📝 නෝට්</button>
-            <button type="button" class="d-nav-btn" data-tab="tutesPanel" onclick="openTab('tutesPanel')">📖 ටියුට්</button>
-            <button type="button" class="d-nav-btn" data-tab="videosPanel" onclick="openTab('videosPanel')">🎥 Video</button>
-            <button type="button" class="d-nav-btn" data-tab="assignPanel" onclick="openTab('assignPanel')">✍️ Assignment</button>
+    <!-- Main Dashboard -->
+    <div id="dashboardApp">
+        <div class="top-bar">
+            <div class="brand-title">💻 C-TECH Smart ICT Classroom</div>
+            <div id="lockedGradeBadge" class="locked-grade-pill">🔒 Grade: -</div>
+            <button type="button" class="logout-btn" onclick="logoutStudent()">Logout</button>
         </div>
 
-        <div class="top-btns">
-            <a href="index.html" class="btn-soft">Home</a>
-            <button type="button" class="btn-logout" onclick="logoutStudent()">Logout</button>
-        </div>
-    </div>
-
-    <!-- Broadcast Notification -->
-    <div class="notice-strip" id="noticeStrip">
-        📢 <span id="noticeText"></span>
-    </div>
-
-    <!-- Live Class Banner + Join Button -->
-    <div class="live-banner" id="liveBanner">
-        <div>
-            <span class="live-badge">● LIVE CLASS NOW</span>
-            <div class="live-title" id="liveTitle">ICT Online Live Class</div>
-            <div class="live-meta" id="liveMeta">පන්තිය දැන් සජීවීව පැවැත්වේ</div>
-        </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" id="liveJoinBtn" class="join-btn">🔴 Join Live Class</a>
-    </div>
-
-    <!-- Photo, Name, Grade & Welcome Greeting -->
-    <div class="welcome-card">
-        <div class="avatar-box">
-            <img id="studentPhoto" src="logo.png" alt="Student Photo">
-        </div>
-        <div class="welcome-info">
-            <h1 id="studentName">ආයුබෝවන්!</h1>
-            <div class="badges-inline">
-                <span class="grade-badge" id="studentGrade">Grade 10</span>
-                <span class="fee-badge" id="studentFees">ගාස්තු: --</span>
+        <!-- Exclusive ICT Class Welcome Note -->
+        <div id="ictWelcomeCard" class="ict-welcome-card">
+            <div class="ict-welcome-top">
+                <span class="ict-exclusive-tag">💻 ICT පන්තියේ සිසුන්ට පමණක් වෙන්වූ Portal එකයි</span>
+                <button type="button" class="welcome-dismiss-btn" onclick="dismissWelcomeCard()">සඟවන්න</button>
             </div>
-            <p class="greeting-msg" id="welcomeGreeting">
-                සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.
-            </p>
+            <div id="ictWelcomeTitle" class="ict-welcome-title">ආයුබෝවන්!</div>
+            <div id="ictWelcomeText" class="ict-welcome-text">
+                මෙම Digital Portal එක සකස් කර ඇත්තේ අපගේ <strong>ICT පන්තියේ</strong> දරුවන්ට තමන්ගේ ශ්‍රේණියට අදාළ Papers, Tutorials, Videos, Assignments සහ Short Notes එකම තැනකින් පහසුවෙන් ලබා ගැනීමටයි. Smart විදියට ඉගෙනගෙන ICT වලින් ඉහළම දස්කම් පෙන්වමු!
+            </div>
         </div>
-    </div>
 
-    <!-- Marks & Attendance -->
-    <div class="stats-row">
-        <div class="stat-card">
+        <div id="broadcastBanner" class="broadcast-banner"></div>
+
+        <!-- Student Profile Card -->
+        <div class="profile-card">
+            <div class="avatar-column">
+                <div id="studentAvatarBox" class="avatar-box">ST</div>
+                <label for="studentPhotoInput" class="photo-upload-btn">
+                    📷 Photo වෙනස් කරන්න (&lt; 1MB)
+                </label>
+                <input type="file" id="studentPhotoInput" accept="image/*" style="display:none;"
+                       onchange="handleStudentPhotoUpload(this)">
+                <div id="photoUploadStatus" class="photo-status">කැමති photo එකක් තෝරන්න (Auto resize වේ)</div>
+            </div>
+
             <div>
-                <div class="stat-label">📝 ලකුණු (Marks)</div>
-                <div class="stat-val green" id="statMarks">--</div>
+                <h2 id="studentNameDisplay" style="font-size: 1.25rem; font-weight: 800;">ආයුබෝවන්!</h2>
+                <div id="studentIdDisplay" style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 700; margin-top: 2px;">ID: -</div>
+
+                <div id="birthdayWishBox" class="birthday-wish-box"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">ශ්‍රේණිය (Locked)</div>
+                        <div id="statGrade" class="stat-val">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Attendance</div>
+                        <div id="statAttendance" class="stat-val">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Last Marks</div>
+                        <div id="statMarks" class="stat-val">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Class Fees</div>
+                        <div id="statFees" class="stat-val">-</div>
+                    </div>
+                </div>
+
+                <div id="studentNoteBox" style="margin-top: 12px; font-size: 0.84rem; color: #cbd5e1;"></div>
             </div>
-            <span class="stat-ico">🏆</span>
         </div>
-        <div class="stat-card">
-            <div>
-                <div class="stat-label">📊 පැමිණීම (Attendance)</div>
-                <div class="stat-val cyan" id="statAttendance">--%</div>
+
+        <!-- Live Class Box -->
+        <div id="liveClassSection" class="live-box" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="color:#fb7185;">🔴 LIVE CLASS NOW: <span id="liveTitleText"></span></strong>
+                <span id="liveTimeText" style="font-size:0.78rem; color:#fde68a;"></span>
             </div>
-            <span class="stat-ico">📅</span>
+            <div id="liveActionArea" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Big Resource Buttons -->
+        <div class="quick-launch-grid">
+            <button type="button" id="bigBtn-papers" class="big-res-btn res-papers active-tab" onclick="openSection('papers')">
+                <span class="icon">📄</span>
+                <span>Papers</span>
+            </button>
+            <button type="button" id="bigBtn-tutorials" class="big-res-btn res-tutorials" onclick="openSection('tutorials')">
+                <span class="icon">📖</span>
+                <span>Tutorials</span>
+            </button>
+            <button type="button" id="bigBtn-videos" class="big-res-btn res-videos" onclick="openSection('videos')">
+                <span class="icon">🎥</span>
+                <span>Videos</span>
+            </button>
+            <button type="button" id="bigBtn-assignments" class="big-res-btn res-assignments" onclick="openSection('assignments')">
+                <span class="icon">📝</span>
+                <span>Assignments</span>
+            </button>
+            <button type="button" id="bigBtn-notes" class="big-res-btn res-notes" onclick="openSection('notes')">
+                <span class="icon">💡</span>
+                <span>Short Notes</span>
+            </button>
+        </div>
+
+        <!-- Sections -->
+        <div id="sec-papers" class="section-panel active">
+            <div class="section-heading">📄 ප්‍රශ්න පත්‍ර (Papers)</div>
+            <div id="papersList" class="cards-list"></div>
+        </div>
+
+        <div id="sec-tutorials" class="section-panel">
+            <div class="section-heading">📖 පන්ති නිබන්ධන (Tutorials)</div>
+            <div id="tutorialsList" class="cards-list"></div>
+        </div>
+
+        <div id="sec-videos" class="section-panel">
+            <div class="section-heading">🎥 පටිගත කළ වීඩියෝ (Class Videos)</div>
+            <div id="videosList" class="cards-list"></div>
+        </div>
+
+        <div id="sec-assignments" class="section-panel">
+            <div class="section-heading">📝 පැවරුම් (Assignments)</div>
+            <div id="assignmentsList" class="cards-list"></div>
+        </div>
+
+        <div id="sec-notes" class="section-panel">
+            <div class="section-heading">💡 කෙටි සටහන් (Short Notes)</div>
+            <div id="notesList" class="cards-list"></div>
         </div>
     </div>
 
-    <!-- Auto-Selected Grade Filter -->
-    <div class="filter-card">
-        <span class="filter-label">🎓 ශ්‍රේණිය (Auto Selected):</span>
-        <div class="filter-row" id="gradeFilterRow">
-            <button type="button" class="chip active" data-grade="AUTO" onclick="setGradeFilter('AUTO', this)">මගේ ශ්‍රේණිය</button>
-            <button type="button" class="chip" data-grade="Grade 06" onclick="setGradeFilter('Grade 06', this)">Grade 06</button>
-            <button type="button" class="chip" data-grade="Grade 07" onclick="setGradeFilter('Grade 07', this)">Grade 07</button>
-            <button type="button" class="chip" data-grade="Grade 08" onclick="setGradeFilter('Grade 08', this)">Grade 08</button>
-            <button type="button" class="chip" data-grade="Grade 09" onclick="setGradeFilter('Grade 09', this)">Grade 09</button>
-            <button type="button" class="chip" data-grade="Grade 10" onclick="setGradeFilter('Grade 10', this)">Grade 10</button>
-            <button type="button" class="chip" data-grade="Grade 11" onclick="setGradeFilter('Grade 11', this)">Grade 11</button>
-            <button type="button" class="chip" data-grade="ALL" onclick="setGradeFilter('ALL', this)">සියල්ල</button>
-        </div>
-    </div>
+    <!-- Bottom Navigation -->
+    <nav id="bottomNavBar" class="bottom-nav">
+        <button type="button" id="nav-papers" class="nav-item active" onclick="openSection('papers')">
+            <span>📄</span>
+            <span>Papers</span>
+        </button>
+        <button type="button" id="nav-tutorials" class="nav-item" onclick="openSection('tutorials')">
+            <span>📖</span>
+            <span>Tutes</span>
+        </button>
+        <button type="button" id="nav-videos" class="nav-item" onclick="openSection('videos')">
+            <span>🎥</span>
+            <span>Videos</span>
+        </button>
+        <button type="button" id="nav-assignments" class="nav-item" onclick="openSection('assignments')">
+            <span>📝</span>
+            <span>Tasks</span>
+        </button>
+        <button type="button" id="nav-notes" class="nav-item" onclick="openSection('notes')">
+            <span>💡</span>
+            <span>Notes</span>
+        </button>
+    </nav>
 
-    <!-- 1. Papers -->
-    <section id="papersPanel" class="panel active">
-        <div class="panel-head">
-            <div class="panel-title">📄 ප්‍රශ්න පත්‍ර (Papers)</div>
-            <span class="active-grade-pill" id="pillPapers">Grade</span>
-        </div>
-        <div class="grid-cards" id="papersList"></div>
-    </section>
-
-    <!-- 2. Notes -->
-    <section id="notesPanel" class="panel">
-        <div class="panel-head">
-            <div class="panel-title">📝 කෙටි සටහන් (Notes - Tap කර පිළිතුර බලන්න)</div>
-            <span class="active-grade-pill" id="pillNotes">Grade</span>
-        </div>
-        <div class="grid-cards" id="notesList"></div>
-    </section>
-
-    <!-- 3. Tutes -->
-    <section id="tutesPanel" class="panel">
-        <div class="panel-head">
-            <div class="panel-title">📖 නිබන්ධන (Tutorials)</div>
-            <span class="active-grade-pill" id="pillTutes">Grade</span>
-        </div>
-        <div class="grid-cards" id="tutesList"></div>
-    </section>
-
-    <!-- 4. Class Videos -->
-    <section id="videosPanel" class="panel">
-        <div class="panel-head">
-            <div class="panel-title">🎥 පන්ති වීඩියෝ (Class Videos)</div>
-            <span class="active-grade-pill" id="pillVideos">Grade</span>
-        </div>
-        <div class="grid-cards" id="videosList"></div>
-    </section>
-
-    <!-- 5. Assignments -->
-    <section id="assignPanel" class="panel">
-        <div class="panel-head">
-            <div class="panel-title">✍️ පැවරුම් (Assignments)</div>
-            <span class="active-grade-pill" id="pillAssign">Grade</span>
-        </div>
-        <div class="grid-cards" id="assignList"></div>
-    </section>
-</div>
-
-<!-- Mobile Bottom Navigation Bar -->
-<nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="mob-btn active" data-tab="papersPanel" onclick="openTab('papersPanel')">
-        <span class="ico">📄</span><span>පේපර්</span>
-    </button>
-    <button type="button" class="mob-btn" data-tab="notesPanel" onclick="openTab('notesPanel')">
-        <span class="ico">📝</span><span>නෝට්</span>
-    </button>
-    <button type="button" class="mob-btn" data-tab="tutesPanel" onclick="openTab('tutesPanel')">
-        <span class="ico">📖</span><span>ටියුට්</span>
-    </button>
-    <button type="button" class="mob-btn" data-tab="videosPanel" onclick="openTab('videosPanel')">
-        <span class="ico">🎥</span><span>Video</span>
-    </button>
-    <button type="button" class="mob-btn" data-tab="assignPanel" onclick="openTab('assignPanel')">
-        <span class="ico">✍️</span><span>Tasks</span>
-    </button>
-</nav>
-
-<!-- Video / Tute Modal -->
-<div class="modal" id="viewerModal">
-    <div class="modal-card">
-        <div class="modal-head">
-            <h3 id="modalTitle" style="font-size:0.98rem;">Viewer</h3>
-            <button type="button" class="close-btn" onclick="closeModal()">✕ Close</button>
-        </div>
-        <div id="modalBody"></div>
-    </div>
-</div>
-
-<script>
-    const firebaseConfig = {
-        databaseURL: "https://ctech-counter-default-rtdb.firebaseio.com/"
-    };
-
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-    }
-    const db = firebase.database();
-
-    let sessionStudent = null;
-    try {
-        sessionStudent = JSON.parse(sessionStorage.getItem('ctech_logged_student') || 'null');
-    } catch (e) {}
-
-    if (!sessionStudent || !sessionStudent.studentId) {
-        sessionStudent = {
-            studentId: 'DEMO-01',
-            name: 'දරුවාගේ නම',
-            grade: 'Grade 10',
-            photo: 'logo.png',
-            note: 'සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.',
-            last_marks: '--',
-            attendance: '100%',
-            fee_status: 'ගෙවා ඇත ✅'
+    <script>
+        const firebaseConfig = {
+            databaseURL: "https://ctech-counter-default-rtdb.firebaseio.com/"
         };
-    }
 
-    let autoStudentGrade = sessionStudent.grade || 'Grade 10';
-    let filterMode = 'AUTO';
-
-    let papers = [];
-    let notes = [
-        { grade: 'Grade 10', title: 'CPU කොටස් මොනවාද?', ans: 'ALU (Arithmetic & Logic Unit), CU (Control Unit) සහ Memory Registers.' },
-        { grade: 'Grade 08', title: 'AND Gate Output = 1 වන්නේ කවදාද?', ans: 'Inputs දෙකම 1 වූ විට පමණි.' }
-    ];
-    let tutes = [];
-    let videos = [];
-    let assignments = [];
-
-    function esc(str) {
-        return String(str ?? '').replace(/[&<>"']/g, m => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
-    }
-
-    function safeLink(url) {
-        const u = String(url ?? '').trim();
-        if (!u || u === '#') return '';
-        try {
-            const p = new URL(u, window.location.href);
-            return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : '';
-        } catch (e) { return ''; }
-    }
-
-    function toList(val) {
-        if (Array.isArray(val)) return val.filter(Boolean);
-        if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
-        return [];
-    }
-
-    function syncGradeChipsWithAutoGrade() {
-        if (filterMode !== 'AUTO') return;
-        const myChip = document.querySelector('#gradeFilterRow .chip[data-grade="AUTO"]');
-        if (myChip) {
-            myChip.textContent = `මගේ ශ්‍රේණිය (${autoStudentGrade})`;
-        }
-    }
-
-    function applyStudentData(data) {
-        const name = (data && data.name) ? data.name : sessionStudent.name;
-        const dbGrade = (data && data.grade) ? String(data.grade).trim() : '';
-        if (dbGrade) {
-            autoStudentGrade = dbGrade;
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
         }
 
-        const greeting = (data && (data.note || data.welcome_note))
-            ? (data.note || data.welcome_note)
-            : (sessionStudent.note || 'සාදරයෙන් පිළිගනිමු! අදත් අලුත් දෙයක් ඉගෙන ගමු.');
+        const db = firebase.database();
+        let latestClassroomData = {};
 
-        const photo = (data && data.photo) ? data.photo : (sessionStudent.photo || 'logo.png');
-        const marksVal = (data && (data.last_marks ?? data.marks)) ?? sessionStudent.last_marks;
-        const attVal = (data && (data.attendance ?? data.attendance_pct)) ?? sessionStudent.attendance;
-        const feeVal = (data && data.fee_status) ? data.fee_status : (sessionStudent.fee_status || '--');
+        function getSessionFromIndex() {
+            let obj = null;
+            try {
+                obj = JSON.parse(sessionStorage.getItem("ctech_logged_student") || "null");
+            } catch (e) {}
 
-        document.getElementById('studentName').textContent = `ආයුබෝවන්, ${name}!`;
-        document.getElementById('studentGrade').textContent = autoStudentGrade;
-        document.getElementById('studentFees').textContent = `ගාස්තු: ${feeVal}`;
-        document.getElementById('welcomeGreeting').textContent = greeting;
+            if (obj && typeof obj === "object") {
+                const id = String(obj.studentId || obj.id || obj.index || "").trim().toUpperCase();
+                if (id) return { ...obj, index: id };
+            }
 
-        document.getElementById('statMarks').textContent =
-            (marksVal !== undefined && marksVal !== null && String(marksVal).trim() !== '') ? String(marksVal) : '--';
-        document.getElementById('statAttendance').textContent =
-            (attVal !== undefined && attVal !== null && String(attVal).trim() !== '') ? String(attVal) : '--%';
+            const sid = String(sessionStorage.getItem("ctech_logged_student_id") || "").trim().toUpperCase();
+            if (sid) return { index: sid };
 
-        const img = document.getElementById('studentPhoto');
-        img.onerror = () => { img.onerror = null; img.src = 'logo.png'; };
-        img.src = safeLink(photo) || photo || 'logo.png';
-
-        syncGradeChipsWithAutoGrade();
-    }
-
-    function applyLiveClass(res) {
-        const banner = document.getElementById('liveBanner');
-        const joinBtn = document.getElementById('liveJoinBtn');
-        const link = safeLink(res && res.live_link);
-        const isActive = Boolean(res && res.live_active === true);
-
-        if (isActive && link) {
-            banner.classList.add('show');
-            joinBtn.href = link;
-            document.getElementById('liveTitle').textContent = res.live_title || 'ICT Online Live Class';
-            document.getElementById('liveMeta').textContent = res.live_time || 'පන්තිය දැන් සජීවීව පැවැත්වේ';
-        } else {
-            banner.classList.remove('show');
-            joinBtn.href = '#';
+            return null;
         }
 
-        const noticeStrip = document.getElementById('noticeStrip');
-        if (res && res.broadcast_message && String(res.broadcast_message).trim()) {
-            document.getElementById('noticeText').textContent = res.broadcast_message;
-            noticeStrip.classList.add('show');
-        } else {
-            noticeStrip.classList.remove('show');
+        let activeStudent = getSessionFromIndex();
+
+        if (!activeStudent || !activeStudent.index) {
+            window.location.replace("index.html");
         }
-    }
 
-    function matchGrade(itemGrade) {
-        const target = filterMode === 'AUTO' ? autoStudentGrade : filterMode;
-        if (target === 'ALL' || !itemGrade) return true;
-        return String(itemGrade).toLowerCase().trim() === String(target).toLowerCase().trim() ||
-               String(itemGrade).toLowerCase().includes(String(target).toLowerCase());
-    }
-
-    function renderAll() {
-        const activeLabel = filterMode === 'AUTO' ? autoStudentGrade : filterMode;
-        ['pillPapers', 'pillNotes', 'pillTutes', 'pillVideos', 'pillAssign'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = activeLabel;
-        });
-
-        // 1. Papers
-        const pBox = document.getElementById('papersList');
-        const pItems = papers.filter(x => matchGrade(x.grade));
-        pBox.innerHTML = pItems.length ? pItems.map(x => {
-            const href = safeLink(x.downloadUrl || x.url);
-            const btn = href
-                ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="action-btn green">📥 Download Paper</a>`
-                : `<button type="button" class="action-btn green" onclick="alert('Download link තවම එක් කර නැත.')">📥 Download Paper</button>`;
-            return `
-                <div class="item-card">
-                    <div>
-                        <span class="tag">${esc(x.grade || '')} • ${esc(x.tag || 'Paper')}</span>
-                        <h3>${esc(x.title)}</h3>
-                        <p>${esc(x.desc || '')}</p>
-                    </div>
-                    ${btn}
-                </div>`;
-        }).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා පේපර් නොමැත.</p>`;
-
-        // 2. Notes
-        const nBox = document.getElementById('notesList');
-        const nItems = notes.filter(x => matchGrade(x.grade));
-        nBox.innerHTML = nItems.length ? nItems.map(x => `
-            <div class="note-card" onclick="this.classList.toggle('open')">
-                <span class="tag">${esc(x.grade || '')} • Note</span>
-                <h3>${esc(x.title)}</h3>
-                <div class="note-ans">${esc(x.ans)}</div>
-            </div>
-        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා නෝට් නොමැත.</p>`;
-
-        // 3. Tutes
-        const tBox = document.getElementById('tutesList');
-        const tItems = tutes.filter(x => matchGrade(x.grade));
-        tBox.innerHTML = tItems.length ? tItems.map((x, idx) => `
-            <div class="item-card">
-                <div>
-                    <span class="tag">${esc(x.grade || '')} • View Only</span>
-                    <h3>${esc(x.title)}</h3>
-                    <p>${esc(x.desc || '')}</p>
-                </div>
-                <button type="button" class="action-btn" onclick="openTute(${idx})">📖 නිබන්ධනය බලන්න</button>
-            </div>
-        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා නිබන්ධන නොමැත.</p>`;
-        window._tutes = tItems;
-
-        // 4. Videos
-        const vBox = document.getElementById('videosList');
-        const vItems = videos.filter(x => matchGrade(x.grade));
-        vBox.innerHTML = vItems.length ? vItems.map((x, idx) => `
-            <div class="item-card">
-                <div>
-                    <span class="tag">${esc(x.grade || '')} • ${esc(x.duration || 'Video')}</span>
-                    <h3>${esc(x.title)}</h3>
-                </div>
-                <button type="button" class="action-btn" onclick="openVideo(${idx})">▶️ Watch Video</button>
-            </div>
-        `).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා වීඩියෝ නොමැත.</p>`;
-        window._videos = vItems;
-
-        // 5. Assignments
-        const aBox = document.getElementById('assignList');
-        const aItems = assignments.filter(x => matchGrade(x.grade));
-        aBox.innerHTML = aItems.length ? aItems.map(x => {
-            const href = safeLink(x.link || x.url);
-            const btn = href
-                ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="action-btn orange">✍️ Assignment විවෘත කරන්න</a>`
-                : `<button type="button" class="action-btn orange" onclick="alert('Assignment link තවම එක් කර නැත.')">✍️ Assignment විවෘත කරන්න</button>`;
-            return `
-                <div class="item-card">
-                    <div>
-                        <span class="tag">${esc(x.grade || '')} • Due: ${esc(x.deadline || '-')}</span>
-                        <h3>${esc(x.title)}</h3>
-                    </div>
-                    ${btn}
-                </div>`;
-        }).join('') : `<p class="empty-msg">${esc(activeLabel)} සඳහා පැවරුම් නොමැත.</p>`;
-    }
-
-    window.setGradeFilter = function (mode, btn) {
-        filterMode = mode;
-        document.querySelectorAll('#gradeFilterRow .chip').forEach(c => c.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        syncGradeChipsWithAutoGrade();
-        renderAll();
-    };
-
-    window.openTab = function (panelId) {
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.d-nav-btn, .mob-btn').forEach(b => b.classList.remove('active'));
-
-        const target = document.getElementById(panelId);
-        if (target) target.classList.add('active');
-        document.querySelectorAll(`[data-tab="${panelId}"]`).forEach(el => el.classList.add('active'));
-    };
-
-    window.openVideo = function (idx) {
-        const v = (window._videos || [])[idx];
-        if (!v) return;
-        const raw = String(v.youtubeId || '').trim();
-        const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-        const id = (match ? match[1] : raw).replace(/[^a-zA-Z0-9_-]/g, '');
-
-        document.getElementById('modalTitle').textContent = v.title || 'Class Video';
-        document.getElementById('modalBody').innerHTML = id
-            ? `<div class="video-box"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1" allowfullscreen></iframe></div>`
-            : `<p class="empty-msg">Video ID එක සොයාගත නොහැක.</p>`;
-        document.getElementById('viewerModal').classList.add('open');
-    };
-
-    window.openTute = function (idx) {
-        const t = (window._tutes || [])[idx];
-        if (!t) return;
-        document.getElementById('modalTitle').textContent = t.title || 'Tutorial';
-        const pdf = safeLink(t.pdfUrl);
-        if (pdf) {
-            document.getElementById('modalBody').innerHTML = `<div class="video-box" style="padding-bottom:75%;"><iframe src="${esc(pdf)}#toolbar=0"></iframe></div>`;
-        } else {
-            const div = document.createElement('div');
-            div.className = 'tute-reader';
-            div.textContent = t.content ? String(t.content).replace(/<[^>]*>/g, ' ') : (t.desc || 'නිබන්ධන සටහන');
-            document.getElementById('modalBody').innerHTML = '';
-            document.getElementById('modalBody').appendChild(div);
+        function dismissWelcomeCard() {
+            const card = document.getElementById("ictWelcomeCard");
+            if (card) card.style.display = "none";
         }
-        document.getElementById('viewerModal').classList.add('open');
-    };
 
-    window.closeModal = function () {
-        document.getElementById('modalBody').innerHTML = '';
-        document.getElementById('viewerModal').classList.remove('open');
-    };
+        function renderIctWelcomeNote(student) {
+            const card = document.getElementById("ictWelcomeCard");
+            const titleEl = document.getElementById("ictWelcomeTitle");
+            const textEl = document.getElementById("ictWelcomeText");
+            if (!card || !titleEl || !textEl || !student) return;
 
-    window.logoutStudent = function () {
-        sessionStorage.removeItem('ctech_logged_student');
-        window.location.href = 'index.html';
-    };
+            const studentName = student.name || student.index;
+            const grade = student.grade || "ICT";
 
-    // Initial Render
-    applyStudentData(sessionStudent);
-    renderAll();
+            // "ආයුබෝවන් (දරුවගේ නම)" ආකෘතිය
+            titleEl.innerText = `ආයුබෝවන් ${studentName}!`;
+            textEl.innerHTML = `C-TECH Smart ICT පන්තියේ <strong>${grade}</strong> Digital Portal එකට ඔබව සාදරයෙන් පිළිගනිමු. ඔබගේ ශ්‍රේණියට අදාළ Papers, Tutorials, Videos, Assignments සහ Short Notes මෙතැනින් පහසුවෙන් ලබා ගන්න.`;
+        }
 
-    // 1. Sync Student Grade, Name, Photo, Marks, Attendance & Note from Firebase
-    if (/^[^.#$[\]/]+$/.test(String(sessionStudent.studentId))) {
-        db.ref('students/' + String(sessionStudent.studentId).toUpperCase()).on('value', snap => {
-            const d = snap.val();
-            if (!d) return;
-            if (d.status === 'blocked') {
-                logoutStudent();
+        function toArraySafe(val) {
+            if (Array.isArray(val)) return val.filter(Boolean);
+            if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+            return [];
+        }
+
+        function getInitials(name) {
+            const clean = String(name || "ST").trim();
+            const parts = clean.split(/\s+/);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return clean.slice(0, 2).toUpperCase();
+        }
+
+        function safeLink(url) {
+            if (!url) return "";
+            const trimmed = String(url).trim();
+            if (/^(https?:\/\/|\/|\.\/|[A-Za-z0-9_-]+\/)/i.test(trimmed)) {
+                return trimmed;
+            }
+            return "";
+        }
+
+        function extractYouTubeId(input) {
+            if (!input) return "";
+            const str = String(input).trim();
+            const match = str.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (match && match[1]) return match[1];
+            if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+            return "";
+        }
+
+        function renderAvatar(student) {
+            const box = document.getElementById("studentAvatarBox");
+            if (!box) return;
+            const photoVal = (student && student.photo) ? String(student.photo).trim() : "";
+
+            const isDataOrSafeUrl = photoVal.startsWith("data:image/") || /^https?:\/\//i.test(photoVal);
+            if (isDataOrSafeUrl) {
+                box.innerHTML = `<img src="${photoVal}" alt="Student Avatar" onerror="this.parentElement.innerText='${getInitials(student.name)}'">`;
+            } else {
+                box.innerText = getInitials(student && student.name);
+            }
+        }
+
+        function renderBirthdayWish(student) {
+            const box = document.getElementById("birthdayWishBox");
+            if (!box || !student) return;
+
+            const dobStr = String(student.dob || "").trim();
+            if (!dobStr || !dobStr.includes("-")) {
+                box.style.display = "none";
                 return;
             }
-            applyStudentData(d);
-            renderAll();
-        });
-    }
 
-    // 2. Sync All Classroom Resources & Live Class from Admin Panel
-    db.ref('classroom_resources').on('value', snap => {
-        const r = snap.val();
-        if (!r) return;
-        applyLiveClass(r);
-        if (r.papers !== undefined) papers = toList(r.papers);
-        if (r.notes !== undefined) notes = toList(r.notes);
-        if (r.tutorials !== undefined) tutes = toList(r.tutorials);
-        if (r.videos !== undefined) videos = toList(r.videos);
-        if (r.assignments !== undefined) assignments = toList(r.assignments);
-        renderAll();
-    });
-</script>
+            const parts = dobStr.split("-");
+            if (parts.length < 3) {
+                box.style.display = "none";
+                return;
+            }
+
+            const dobMonthDay = `${parts[1].padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
+            const now = new Date();
+            const todayMonthDay = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+            if (dobMonthDay === todayMonthDay) {
+                const msg = student.wish || "C-TECH SMART ICT පන්තියෙන් ඔබට සුබ උපන්දිනයක් වේවා! 🎉";
+                box.innerHTML = `🎂 <strong>Happy Birthday!</strong> — ${msg}`;
+                box.style.display = "block";
+            } else {
+                box.style.display = "none";
+            }
+        }
+
+        function showDashboard() {
+            if (!activeStudent) return;
+
+            const studentName = activeStudent.name || activeStudent.index;
+            const lockedGrade = activeStudent.grade || "Grade 10";
+
+            document.getElementById("lockedGradeBadge").innerText = `🔒 Locked Grade: ${lockedGrade}`;
+            document.getElementById("studentNameDisplay").innerText = `ආයුබෝවන් ${studentName}!`;
+            document.getElementById("studentIdDisplay").innerText = `ID: ${activeStudent.index}`;
+            document.getElementById("statGrade").innerText = lockedGrade;
+            document.getElementById("statAttendance").innerText = activeStudent.attendance || "100%";
+            document.getElementById("statMarks").innerText = activeStudent.last_marks || "N/A";
+            document.getElementById("statFees").innerText = activeStudent.fee_status || "-";
+            document.getElementById("studentNoteBox").innerText = activeStudent.note ? `📢 ${activeStudent.note}` : "";
+
+            renderIctWelcomeNote(activeStudent);
+            renderAvatar(activeStudent);
+            renderBirthdayWish(activeStudent);
+            renderAllGradeResources();
+        }
+
+        function listenToStudentAndClassroom() {
+            if (!activeStudent || !activeStudent.index) return;
+
+            if (/^[^.#$[\]/]+$/.test(activeStudent.index)) {
+                db.ref("students/" + activeStudent.index).on("value", (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.val() || {};
+                        if (d.status === "blocked") {
+                            logoutStudent();
+                            return;
+                        }
+                        activeStudent = { ...activeStudent, ...d, index: d.index || activeStudent.index };
+                        try {
+                            sessionStorage.setItem("ctech_logged_student", JSON.stringify(activeStudent));
+                        } catch (e) {}
+                        showDashboard();
+                    }
+                });
+            }
+
+            db.ref("classroom_resources").on("value", (snap) => {
+                latestClassroomData = snap.val() || {};
+                renderBroadcastAndLive(latestClassroomData);
+                renderAllGradeResources();
+            });
+        }
+
+        function renderBroadcastAndLive(data) {
+            const banner = document.getElementById("broadcastBanner");
+            if (data.broadcast_message) {
+                banner.style.display = "block";
+                banner.innerText = "📢 " + data.broadcast_message;
+            } else {
+                banner.style.display = "none";
+            }
+
+            const liveSec = document.getElementById("liveClassSection");
+            if (data.live_active === true && data.live_link) {
+                liveSec.style.display = "block";
+                document.getElementById("liveTitleText").innerText = data.live_title || "Live Class";
+                document.getElementById("liveTimeText").innerText = data.live_time || "LIVE NOW";
+                const safeUrl = safeLink(data.live_link);
+                document.getElementById("liveActionArea").innerHTML = safeUrl
+                    ? `<a class="action-link-btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">🔴 Live Class එකට Join වන්න</a>`
+                    : "";
+            } else {
+                liveSec.style.display = "none";
+            }
+        }
+
+        function matchesStudentGrade(itemGrade) {
+            if (!activeStudent || !activeStudent.grade) return true;
+            return String(itemGrade || "").trim().toLowerCase() === String(activeStudent.grade).trim().toLowerCase();
+        }
+
+        function renderAllGradeResources() {
+            if (!activeStudent) return;
+            const data = latestClassroomData || {};
+
+            // 1. Papers
+            const papers = toArraySafe(data.papers).filter(p => matchesStudentGrade(p.grade));
+            const papersEl = document.getElementById("papersList");
+            papersEl.innerHTML = papers.length ? papers.map(p => {
+                const rawUrl = (p.downloadUrl || "").trim();
+                const href = safeLink(rawUrl);
+                const isLocalRelative = rawUrl && !/^https?:\/\//i.test(rawUrl);
+                return `
+                    <div class="item-card">
+                        <div>
+                            <div class="item-meta">${p.grade || ""} • ${p.tag || "Paper"}</div>
+                            <div class="item-title" style="margin-top:4px;">${p.title || "Paper"}</div>
+                            <div class="item-meta" style="margin-top:6px;">${p.desc || ""}</div>
+                        </div>
+                        ${href
+                            ? `<a class="action-link-btn" href="${href}" ${isLocalRelative ? "download" : 'target="_blank" rel="noopener noreferrer"'}>⬇️ Download / Open</a>`
+                            : `<span class="empty-msg">Link නොමැත</span>`}
+                    </div>`;
+            }).join("") : `<p class="empty-msg">ඔබගේ ශ්‍රේණියට තවම Papers එකතු කර නැත.</p>`;
+
+            // 2. Tutorials
+            const tutes = toArraySafe(data.tutorials).filter(t => matchesStudentGrade(t.grade));
+            const tutesEl = document.getElementById("tutorialsList");
+            tutesEl.innerHTML = tutes.length ? tutes.map(t => {
+                const href = safeLink(t.pdfUrl);
+                return `
+                    <div class="item-card">
+                        <div>
+                            <div class="item-meta">${t.unit || t.grade || "Tutorial"}</div>
+                            <div class="item-title" style="margin-top:4px;">${t.title || "Tutorial"}</div>
+                            <div class="item-meta" style="margin-top:6px;">${t.desc || ""}</div>
+                            ${t.content ? `<div style="margin-top:8px; font-size:0.84rem; color:#e2e8f0; white-space:pre-line;">${t.content}</div>` : ""}
+                        </div>
+                        ${href ? `<a class="action-link-btn" href="${href}" target="_blank" rel="noopener noreferrer">📖 නිබන්ධනය බලන්න</a>` : ""}
+                    </div>`;
+            }).join("") : `<p class="empty-msg">ඔබගේ ශ්‍රේණියට තවම Tutorials එකතු කර නැත.</p>`;
+
+            // 3. Videos
+            const vids = toArraySafe(data.videos).filter(v => matchesStudentGrade(v.grade));
+            const vidsEl = document.getElementById("videosList");
+            vidsEl.innerHTML = vids.length ? vids.map(v => {
+                const ytId = extractYouTubeId(v.youtubeId);
+                const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : safeLink(v.youtubeId);
+                return `
+                    <div class="item-card">
+                        <div>
+                            <div class="item-meta">${v.unit || v.grade || "Video"} • ${v.duration || ""}</div>
+                            <div class="item-title" style="margin-top:4px;">${v.title || "Class Video"}</div>
+                        </div>
+                        ${watchUrl ? `<a class="action-link-btn" href="${watchUrl}" target="_blank" rel="noopener noreferrer">▶️ Video බලන්න</a>` : `<span class="empty-msg">Link නොමැත</span>`}
+                    </div>`;
+            }).join("") : `<p class="empty-msg">ඔබගේ ශ්‍රේණියට තවම Videos එකතු කර නැත.</p>`;
+
+            // 4. Assignments
+            const asgs = toArraySafe(data.assignments).filter(a => matchesStudentGrade(a.grade));
+            const asgsEl = document.getElementById("assignmentsList");
+            asgsEl.innerHTML = asgs.length ? asgs.map(a => {
+                const href = safeLink(a.link);
+                return `
+                    <div class="item-card">
+                        <div>
+                            <div class="item-meta">${a.tag || a.grade || "Task"} • Due: ${a.deadline || "-"}</div>
+                            <div class="item-title" style="margin-top:4px;">${a.title || "Assignment"}</div>
+                        </div>
+                        ${href ? `<a class="action-link-btn" href="${href}" target="_blank" rel="noopener noreferrer">📝 Assignment විවෘත කරන්න</a>` : `<span class="empty-msg">Link නොමැත</span>`}
+                    </div>`;
+            }).join("") : `<p class="empty-msg">ඔබගේ ශ්‍රේණියට තවම Assignments එකතු කර නැත.</p>`;
+
+            // 5. Short Notes
+            const notes = toArraySafe(data.notes).filter(n => matchesStudentGrade(n.grade));
+            const notesEl = document.getElementById("notesList");
+            notesEl.innerHTML = notes.length ? notes.map(n => `
+                <div class="item-card">
+                    <div class="item-meta">${n.grade || ""}</div>
+                    <div class="item-title">${n.title || "Note"}</div>
+                    <div class="note-answer">${n.ans || ""}</div>
+                </div>
+            `).join("") : `<p class="empty-msg">ඔබගේ ශ්‍රේණියට තවම Notes එකතු කර නැත.</p>`;
+        }
+
+        function openSection(secKey) {
+            const keys = ["papers", "tutorials", "videos", "assignments", "notes"];
+            keys.forEach(k => {
+                const panel = document.getElementById("sec-" + k);
+                const bigBtn = document.getElementById("bigBtn-" + k);
+                const navBtn = document.getElementById("nav-" + k);
+                if (panel) panel.classList.toggle("active", k === secKey);
+                if (bigBtn) bigBtn.classList.toggle("active-tab", k === secKey);
+                if (navBtn) navBtn.classList.toggle("active", k === secKey);
+            });
+        }
+
+        function logoutStudent() {
+            sessionStorage.removeItem("ctech_logged_student");
+            sessionStorage.removeItem("ctech_logged_student_id");
+            window.location.replace("index.html");
+        }
+
+        async function compressImageUnder1MB(file, maxSizeBytes = 1024 * 1024) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith("image/")) {
+                    reject(new Error("කරුණාකර වලංගු image file එකක් තෝරන්න."));
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+                        const maxDim = 560;
+
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        const ctx = canvas.getContext("2d");
+                        let quality = 0.78;
+                        let dataUrl = "";
+
+                        for (let i = 0; i < 6; i++) {
+                            canvas.width = width;
+                            canvas.height = height;
+                            ctx.clearRect(0, 0, width, height);
+                            ctx.drawImage(img, 0, 0, width, height);
+                            dataUrl = canvas.toDataURL("image/jpeg", quality);
+
+                            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+                            if (approxBytes <= maxSizeBytes) {
+                                resolve({ dataUrl, approxBytes });
+                                return;
+                            }
+
+                            quality -= 0.12;
+                            width = Math.round(width * 0.85);
+                            height = Math.round(height * 0.85);
+                        }
+
+                        const finalBytes = Math.round((dataUrl.length * 3) / 4);
+                        if (finalBytes <= maxSizeBytes) {
+                            resolve({ dataUrl, approxBytes: finalBytes });
+                        } else {
+                            reject(new Error("Photo එක 1MB වලට අඩු කරගැනීමට නොහැකි වුණා."));
+                        }
+                    };
+                    img.onerror = () => reject(new Error("Photo එක කියවීමට නොහැකි වුණා."));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error("File load කිරීමේ ගැටලුවක්."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleStudentPhotoUpload(inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file || !activeStudent || !activeStudent.index) return;
+
+            const statusEl = document.getElementById("photoUploadStatus");
+            if (statusEl) statusEl.innerText = "⏳ Size අඩු කරමින් පවතී...";
+
+            try {
+                const { dataUrl, approxBytes } = await compressImageUnder1MB(file, 1024 * 1024);
+                const kb = (approxBytes / 1024).toFixed(1);
+
+                if (statusEl) statusEl.innerText = `☁️ Save වෙමින් පවතී (${kb} KB)...`;
+
+                await db.ref("students/" + activeStudent.index).update({
+                    photo: dataUrl
+                });
+
+                activeStudent.photo = dataUrl;
+                try {
+                    sessionStorage.setItem("ctech_logged_student", JSON.stringify(activeStudent));
+                } catch (e) {}
+                renderAvatar(activeStudent);
+                if (statusEl) statusEl.innerText = `✅ Save වුණා! (${kb} KB < 1MB)`;
+            } catch (err) {
+                if (statusEl) statusEl.innerText = "❌ " + err.message;
+            } finally {
+                inputEl.value = "";
+            }
+        }
+
+        if (activeStudent && activeStudent.index) {
+            showDashboard();
+            listenToStudentAndClassroom();
+        }
+    </script>
 </body>
 </html>
