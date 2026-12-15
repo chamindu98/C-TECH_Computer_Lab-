@@ -281,8 +281,8 @@ header h3{position:relative;z-index:2;color:var(--muted);font-size:clamp(.95rem,
     color:#03101a;
 }
 
-.main-content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:0}
-.grades-section{padding:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.main-content{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,.95fr);gap:0}
+.grades-section{padding:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
 .grades-section>a{display:block;perspective:1000px}
 .grade-card{
     position:relative;min-height:135px;padding:28px 18px;
@@ -298,13 +298,185 @@ header h3{position:relative;z-index:2;color:var(--muted);font-size:clamp(.95rem,
 .grade-card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);border-color:rgba(66,232,255,.55);box-shadow:0 24px 55px rgba(0,0,0,.38),0 0 30px rgba(66,232,255,.12)}
 
 .sidebar{border-left:1px solid var(--line);background:rgba(3,8,20,.35)}
-.sidebar-box{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.sidebar-box{padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .sidebar-box.top{border-bottom:1px solid var(--line)}
-.sidebar-box h3{margin-bottom:10px;color:#fff;font-size:1.08rem}
+.sidebar-box h3{margin-bottom:10px;color:#fff;font-size:1.1rem}
 .sidebar-box p{color:var(--muted);line-height:1.7;font-size:.9rem}
-.sidebar-split-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
-.news-section,.birthday-section{display:flex;flex-direction:column;align-items:center;width:100%}
-.news-banner{width:100%;max-width:220px;margin-top:12px;border-radius:15px;border:1px solid rgba(66,232,255,.2);box-shadow:0 15px 35px rgba(0,0,0,.25)}
+
+/* =====================================================
+   MARKETING NEWS & MEDIA FEED STYLES
+   ===================================================== */
+.marketing-feed-header{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+.marketing-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:1px;
+    color:var(--cyan);
+    background:rgba(66,232,255,.1);
+    border:1px solid rgba(66,232,255,.28);
+}
+.feed-filter-bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+}
+.feed-filter-btn{
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid rgba(66,232,255,.2);
+    background:rgba(10,18,40,.75);
+    color:#b8c7e2;
+    font-family:inherit;
+    font-size:.76rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s ease;
+}
+.feed-filter-btn:hover{border-color:var(--cyan);color:#fff}
+.feed-filter-btn.active{
+    background:linear-gradient(135deg,var(--cyan),#7af2ff);
+    color:#03101a;
+    border-color:transparent;
+}
+
+.marketing-feed-list{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    text-align:left;
+}
+.marketing-card{
+    position:relative;
+    padding:16px;
+    border-radius:20px;
+    border:1px solid rgba(66,232,255,.18);
+    background:linear-gradient(155deg,rgba(14,26,56,.88),rgba(7,13,30,.92));
+    box-shadow:0 14px 35px rgba(0,0,0,.28);
+    transition:.3s ease;
+}
+.marketing-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(66,232,255,.45);
+    box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 24px rgba(66,232,255,.1);
+}
+.marketing-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+}
+.m-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:.72rem;
+    font-weight:800;
+    background:rgba(255,138,61,.14);
+    color:var(--orange);
+    border:1px solid rgba(255,138,61,.35);
+}
+.m-type-tag{
+    font-size:.7rem;
+    font-weight:800;
+    padding:3px 9px;
+    border-radius:999px;
+    background:rgba(155,92,255,.18);
+    color:#e2c9ff;
+    border:1px solid rgba(155,92,255,.35);
+}
+.marketing-title{
+    font-size:1rem;
+    font-weight:900;
+    color:#fff;
+    line-height:1.45;
+    margin-bottom:6px;
+}
+.marketing-desc{
+    font-size:.84rem;
+    color:#b9c7e3;
+    line-height:1.65;
+    margin-bottom:12px;
+    white-space:pre-line;
+}
+.marketing-photo{
+    width:100%;
+    max-height:240px;
+    object-fit:cover;
+    border-radius:14px;
+    border:1px solid rgba(66,232,255,.22);
+    margin-bottom:10px;
+    display:block;
+}
+.short-player-frame{
+    position:relative;
+    width:100%;
+    max-width:290px;
+    margin:0 auto 10px;
+    padding-bottom:155%;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(66,232,255,.28);
+    background:#02050d;
+    box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+.short-player-frame iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+.marketing-cta-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:6px;
+}
+.marketing-cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:9px 15px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:.78rem;
+    font-weight:800;
+    color:#03101a;
+    background:linear-gradient(135deg,#25d366,#4ade80);
+    box-shadow:0 6px 18px rgba(37,211,102,.25);
+    transition:.25s ease;
+}
+.marketing-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.4)}
+.marketing-ext-link{
+    font-size:.75rem;
+    font-weight:700;
+    color:var(--cyan);
+    text-decoration:none;
+}
+.marketing-ext-link:hover{text-decoration:underline}
+
+.birthday-section{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .birthday-grid{display:grid;grid-template-columns:1fr;gap:12px;width:100%;margin-top:10px}
 .bday-card{position:relative;padding:16px;border:1px solid rgba(255,78,205,.22);border-radius:20px;background:linear-gradient(145deg,rgba(48,18,55,.62),rgba(11,20,45,.72));box-shadow:0 15px 35px rgba(0,0,0,.25);animation:bdayFloat 4s ease-in-out infinite alternate}
 @keyframes bdayFloat{to{transform:translateY(-4px)}}
@@ -315,6 +487,110 @@ header h3{position:relative;z-index:2;color:var(--muted);font-size:clamp(.95rem,
 .wish-btn{border:0;padding:9px 15px;border-radius:999px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ff3c9d,#ff7a45);box-shadow:0 8px 25px rgba(255,78,205,.2);transition:.25s ease}
 .wish-btn:hover{transform:translateY(-2px) scale(1.03)}
 .wish-count-tag{margin-top:8px;color:var(--cyan);font-size:.72rem;font-weight:700}
+
+/* =====================================================
+   PROFESSIONAL CONTACT SECTION STYLES
+   ===================================================== */
+.contact-pro-card{
+    width:100%;
+    padding:20px;
+    border-radius:22px;
+    border:1px solid rgba(66,232,255,.24);
+    background:linear-gradient(150deg,rgba(13,26,56,.9),rgba(6,12,28,.95));
+    box-shadow:0 18px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);
+    text-align:left;
+}
+.contact-pro-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(66,232,255,.14);
+}
+.contact-pro-header h3{
+    margin:0;
+    font-size:1.05rem;
+    font-weight:900;
+    color:#fff;
+}
+.contact-live-pill{
+    font-size:.7rem;
+    font-weight:800;
+    padding:4px 10px;
+    border-radius:999px;
+    color:var(--green);
+    background:rgba(85,242,164,.12);
+    border:1px solid rgba(85,242,164,.3);
+}
+.contact-info-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:16px;
+}
+.contact-info-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:10px 12px;
+    border-radius:14px;
+    background:rgba(4,9,22,.68);
+    border:1px solid rgba(255,255,255,.06);
+}
+.contact-icon-box{
+    width:36px;
+    height:36px;
+    flex-shrink:0;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.05rem;
+    background:rgba(66,232,255,.12);
+    border:1px solid rgba(66,232,255,.25);
+}
+.contact-row-label{
+    font-size:.72rem;
+    color:var(--muted);
+    font-weight:700;
+}
+.contact-row-value{
+    font-size:.88rem;
+    color:#fff;
+    font-weight:800;
+    margin-top:2px;
+}
+.contact-action-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.contact-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:11px 12px;
+    border-radius:13px;
+    text-decoration:none;
+    font-size:.8rem;
+    font-weight:800;
+    transition:.25s ease;
+    text-align:center;
+}
+.contact-btn-call{
+    background:linear-gradient(135deg,var(--cyan),#38bdf8);
+    color:#03101a;
+    box-shadow:0 8px 20px rgba(66,232,255,.2);
+}
+.contact-btn-wa{
+    background:linear-gradient(135deg,#25d366,#16a34a);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(37,211,102,.2);
+}
+.contact-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 
 .bday-modal-overlay, .login-modal-overlay{
     position:fixed;
@@ -406,9 +682,6 @@ footer p{font-size:.8rem}
 footer a{color:#536079 !important;transition:.25s}
 footer a:hover{color:var(--cyan) !important}
 
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.revealed{opacity:1;transform:none}
-
 .mouse-glow{position:fixed;width:260px;height:260px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9990;background:radial-gradient(circle,rgba(66,232,255,.10),transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
 
 @media(max-width:900px){
@@ -428,8 +701,8 @@ footer a:hover{color:var(--cyan) !important}
     .main-tab-bar{position:relative;top:auto;width:calc(100% - 18px)}
     .grades-section{padding:18px;gap:12px}
     .grade-card{min-height:112px;padding:22px 15px;font-size:1.05rem}
-    .sidebar-split-container{grid-template-columns:1fr}
-    .sidebar-box{padding:20px 16px}
+    .sidebar-box{padding:20px 14px}
+    .contact-action-grid{grid-template-columns:1fr}
     .counter-box{margin:18px !important}
 }
     </style>
@@ -507,31 +780,91 @@ footer a:hover{color:var(--cyan) !important}
                 <a href="Advancelevel.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Advanced Level</div></a>
                 <a href="spoken_english.html" style="text-decoration: none; color: inherit; display: block;"><div class="grade-card">Spoken English</div></a>
             </div>
+
             <div class="sidebar">
+                <!-- Marketing News, Photo Posts, YouTube Shorts & TikTok Feed -->
                 <div class="sidebar-box top">
-                    <div class="sidebar-split-container">
-                        <div class="news-section">
-                            <h3>📢 ප්‍රවෘත්ති / නිවේදන</h3>
-                            <p>හෙට සිට 5 න් 6 ට එන පොඩ්ඩෝ වෙනුවෙන් අලුත් වැඩක්...</p>
-                            <img src="grade06_2027.png" alt="camera workshop banner" class="news-banner">
-                        </div>
-                        <div class="birthday-section">
-                            <h3>🎉 දවසේ උපන්දින සුබපැතුම</h3>
-                            <div id="birthday-cards-wrapper" class="birthday-grid"></div>
+                    <div class="marketing-feed-header">
+                        <span class="marketing-pill">🚀 SMART MARKETING &amp; NEWS FEED</span>
+                        <h3>📢 නවතම නිවේදන, Posts &amp; Short Videos</h3>
+                        <div class="feed-filter-bar" id="feedFilterBar">
+                            <button type="button" class="feed-filter-btn active" onclick="filterMarketingFeed('all', this)">සියල්ල</button>
+                            <button type="button" class="feed-filter-btn" onclick="filterMarketingFeed('post', this)">🖼️ Posts</button>
+                            <button type="button" class="feed-filter-btn" onclick="filterMarketingFeed('yshort', this)">▶️ YT Shorts</button>
+                            <button type="button" class="feed-filter-btn" onclick="filterMarketingFeed('tiktok', this)">🎵 TikTok</button>
                         </div>
                     </div>
+
+                    <div id="marketing-feed-container" class="marketing-feed-list">
+                        <div class="marketing-card">
+                            <div class="marketing-card-top">
+                                <span class="m-badge">✨ Featured</span>
+                                <span class="m-type-tag">Photo Post</span>
+                            </div>
+                            <div class="marketing-title">හෙට සිට 5 න් 6 ට එන පොඩ්ඩෝ වෙනුවෙන් අලුත් වැඩක්...</div>
+                            <div class="marketing-desc">සම්ප්‍රදායෙන් ඔබ්බට යමින් Smart විදියට ICT ඉගෙන ගන්න C-TECH සමඟ එක්වන්න.</div>
+                            <img src="grade06_2027.png" alt="C-TECH Marketing Banner" class="marketing-photo" onerror="this.src='logo.png'">
+                            <div class="marketing-cta-row">
+                                <a href="https://wa.me/94712675988?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A!%20%E0%B6%B8%E0%B6%B8%20Grade%2006%20Smart%20ICT%20%E0%B6%B4%E0%B6%B1%E0%B7%8A%E0%B6%AD%E0%B7%92%E0%B6%BA%20%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F%20%E0%B6%BD%E0%B7%92%E0%B6%BA%E0%B7%8F%E0%B6%B4%E0%B6%AF%E0%B7%92%E0%B6%82%E0%B6%A0%E0%B7%92%20%E0%B7%80%E0%B7%93%E0%B6%B8%E0%B6%A7%20%E0%B6%9A%E0%B7%90%E0%B6%B8%E0%B6%AD%E0%B7%92%E0%B6%BA%E0%B7%92." target="_blank" rel="noopener noreferrer" class="marketing-cta-btn">💬 WhatsApp හරහා ලියාපදිංචි වන්න ➔</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="birthday-section">
+                        <h3>🎉 දවසේ උපන්දින සුබපැතුම</h3>
+                        <div id="birthday-cards-wrapper" class="birthday-grid"></div>
+                    </div>
                 </div>
+
                 <div id="birthday-popup-modal" class="bday-modal-overlay">
                     <div class="bday-modal-content">
                         <button class="bday-modal-close" onclick="closeBirthdayPopup()">&times;</button>
                         <div id="popup-card-container"></div>
                     </div>
                 </div>
+
+                <!-- Professional Contact Section -->
                 <div class="sidebar-box">
-                    <h3>අප හා සම්බන්ධ වන්න</h3>
-                    <p>📞 දුරකථන: 071-2675988<br>📍 ස්ථානය: C-TECH Computer Lab - වැලිපැන්න</p>
+                    <div class="contact-pro-card">
+                        <div class="contact-pro-header">
+                            <h3>📞 අප හා සම්බන්ධ වන්න</h3>
+                            <span class="contact-live-pill">● Smart ICT Desk</span>
+                        </div>
+
+                        <div class="contact-info-list">
+                            <div class="contact-info-row">
+                                <div class="contact-icon-box">📱</div>
+                                <div>
+                                    <div class="contact-row-label">දුරකථන / WhatsApp</div>
+                                    <div class="contact-row-value">071-2675988</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-row">
+                                <div class="contact-icon-box">📍</div>
+                                <div>
+                                    <div class="contact-row-label">ස්ථානය (Computer Lab &amp; Institute)</div>
+                                    <div class="contact-row-value">C-TECH Computer Lab - වැලිපැන්න</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-row">
+                                <div class="contact-icon-box">🎓</div>
+                                <div>
+                                    <div class="contact-row-label">උපදේශනය &amp; පන්ති විමසීම්</div>
+                                    <div class="contact-row-value">SMART ICT • Grades 06–11, A/L &amp; Courses</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-action-grid">
+                            <a href="tel:0712675988" class="contact-btn contact-btn-call">📞 දැන්ම අමතන්න</a>
+                            <a href="https://wa.me/94712675988?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A!%20C-TECH%20Smart%20ICT%20%E0%B6%B4%E0%B6%B1%E0%B7%8A%E0%B6%AD%E0%B7%92%20%E0%B7%80%E0%B7%92%E0%B7%83%E0%B7%8A%E0%B6%AD%E0%B6%BB%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%9A%E0%B7%90%E0%B6%B8%E0%B6%AD%E0%B7%92%E0%B6%BA%E0%B7%92." target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-wa">💬 WhatsApp</a>
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="counter-box" style="text-align: center;">
                 <h4 style="color: #fff; margin-bottom: 5px;">🌍 මුළු පැමිණීම් සංඛ්‍යාව (Total Visitors)</h4>
                 <span id="total-visitors" style="font-size: 2rem; font-weight: bold; color: var(--cyan);">Loading...</span>
@@ -602,6 +935,152 @@ footer a:hover{color:var(--cyan) !important}
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
     const visitorRef = database.ref('visitor_count');
+    const marketingFeedRef = database.ref('marketing_feed');
+    const CTECH_WA_NUMBER = '94712675988';
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function extractYouTubeShortId(input) {
+        if (!input) return '';
+        const match = String(input).trim().match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        if (match && match[1]) return match[1];
+        if (/^[A-Za-z0-9_-]{11}$/.test(String(input).trim())) return String(input).trim();
+        return '';
+    }
+
+    function extractTikTokId(input) {
+        if (!input) return '';
+        const match = String(input).trim().match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+        return match && match[1] ? match[1] : '';
+    }
+
+    function getDefaultWhatsAppUrl(label) {
+        const subject = (label || '').trim() || 'C-TECH Smart ICT පන්ති';
+        const msg = `ආයුබෝවන්! මම "${subject}" සඳහා ලියාපදිංචි වීමට සහ වැඩි විස්තර දැනගැනීමට කැමතියි.`;
+        return `https://wa.me/${CTECH_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    /* =====================================================
+       MARKETING NEWS & MEDIA FEED RENDERER
+       ===================================================== */
+    let allMarketingItems = [];
+    let currentMarketingFilter = 'all';
+
+    function filterMarketingFeed(type, btnEl) {
+        currentMarketingFilter = type;
+        document.querySelectorAll('.feed-filter-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        renderMarketingFeed();
+    }
+
+    function renderMarketingFeed() {
+        const container = document.getElementById('marketing-feed-container');
+        if (!container) return;
+
+        const filtered = currentMarketingFilter === 'all'
+            ? allMarketingItems
+            : allMarketingItems.filter(item => item.type === currentMarketingFilter);
+
+        if (!filtered.length) {
+            container.innerHTML = `
+                <div class="marketing-card">
+                    <div class="marketing-card-top">
+                        <span class="m-badge">📢 News</span>
+                        <span class="m-type-tag">Update</span>
+                    </div>
+                    <div class="marketing-title">මෙම කාණ්ඩය යටතේ දැනට නව නිවේදන නොමැත.</div>
+                    <div class="marketing-desc">අනෙකුත් Posts හෝ Short Videos බැලීමට ඉහත Filter buttons භාවිත කරන්න.</div>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(item => {
+            const type = item.type || 'post';
+            const badgeText = item.badge || 'Smart ICT';
+            const titleText = item.title || '';
+            const descText = item.desc || '';
+            const ctaText = item.cta || '💬 WhatsApp හරහා ලියාපදිංචි වන්න';
+            const enrollActionUrl = item.enrollUrl || getDefaultWhatsAppUrl(item.className || titleText);
+
+            let typeLabel = '🖼️ Photo Post';
+            let mediaBlock = '';
+            let sourceVideoUrl = item.videoUrl || '';
+
+            if (type === 'post') {
+                typeLabel = '🖼️ Photo Post';
+                if (item.photo) {
+                    mediaBlock = `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(titleText)}" class="marketing-photo" onerror="this.src='logo.png'">`;
+                }
+            } else if (type === 'yshort') {
+                typeLabel = '▶️ YouTube Short';
+                const ytId = item.youtubeId || extractYouTubeShortId(item.videoUrl);
+                if (ytId) {
+                    sourceVideoUrl = item.videoUrl || `https://youtube.com/shorts/${ytId}`;
+                    mediaBlock = `
+                        <div class="short-player-frame">
+                            <iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(titleText)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    `;
+                } else if (item.videoUrl) {
+                    mediaBlock = `<a href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener noreferrer" class="marketing-ext-link">▶️ YouTube Short නරඹන්න ↗</a>`;
+                }
+            } else if (type === 'tiktok') {
+                typeLabel = '🎵 TikTok Video';
+                const ttId = item.tiktokId || extractTikTokId(item.videoUrl);
+                if (ttId) {
+                    sourceVideoUrl = item.videoUrl || `https://www.tiktok.com/video/${ttId}`;
+                    mediaBlock = `
+                        <div class="short-player-frame">
+                            <iframe src="https://www.tiktok.com/embed/v2/${escapeHtml(ttId)}" title="${escapeHtml(titleText)}" allowfullscreen></iframe>
+                        </div>
+                    `;
+                } else if (item.videoUrl) {
+                    mediaBlock = `
+                        <div style="margin-bottom:10px;padding:12px;border-radius:14px;background:rgba(4,9,22,.75);border:1px solid rgba(255,78,205,.25);">
+                            <div style="font-size:.78rem;color:#f3b8e8;margin-bottom:6px;">🎵 TikTok වීඩියෝව නැරඹීමට:</div>
+                            <a href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener noreferrer" class="marketing-ext-link">🎵 TikTok වීඩියෝව Play කරන්න ↗</a>
+                        </div>
+                    `;
+                }
+            }
+
+            const watchVideoLink = sourceVideoUrl
+                ? `<a href="${escapeHtml(sourceVideoUrl)}" target="_blank" rel="noopener noreferrer" class="marketing-ext-link">Watch Video ↗</a>`
+                : '';
+
+            return `
+                <div class="marketing-card">
+                    <div class="marketing-card-top">
+                        <span class="m-badge">✨ ${escapeHtml(badgeText)}</span>
+                        <span class="m-type-tag">${typeLabel}</span>
+                    </div>
+                    <div class="marketing-title">${escapeHtml(titleText)}</div>
+                    <div class="marketing-desc">${escapeHtml(descText)}</div>
+                    ${mediaBlock}
+                    <div class="marketing-cta-row">
+                        <a href="${escapeHtml(enrollActionUrl)}" target="_blank" rel="noopener noreferrer" class="marketing-cta-btn">${escapeHtml(ctaText)} ➔</a>
+                        ${watchVideoLink}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    marketingFeedRef.on('value', (snap) => {
+        if (!snap.exists()) return;
+        const raw = snap.val() || {};
+        allMarketingItems = Object.keys(raw)
+            .map(k => ({ id: k, ...raw[k] }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderMarketingFeed();
+    });
 
     /* =====================================================
        STUDENT LOGIN LOGIC (Reads from 'students/{studentId}')
@@ -752,7 +1231,6 @@ footer a:hover{color:var(--cyan) !important}
         const popupContainer = document.getElementById('popup-card-container');
         const popupModal = document.getElementById('birthday-popup-modal');
         const bdaySection = document.querySelector('.birthday-section');
-        const splitContainer = document.querySelector('.sidebar-split-container');
         if (!mainContainer) return;
 
         const todayMMDD = getTodayMonthDay();
@@ -762,7 +1240,6 @@ footer a:hover{color:var(--cyan) !important}
             const studentsData = snapshot.val();
             if (!studentsData) {
                 if (bdaySection) bdaySection.style.display = 'none';
-                if (splitContainer) splitContainer.style.gridTemplateColumns = '1fr';
                 return;
             }
             let todaysBirthdays = [];
@@ -777,7 +1254,6 @@ footer a:hover{color:var(--cyan) !important}
             });
             if (todaysBirthdays.length === 0) {
                 if (bdaySection) bdaySection.style.display = 'none';
-                if (splitContainer) splitContainer.style.gridTemplateColumns = '1fr';
                 return;
             }
             todaysBirthdays.forEach(s => {
