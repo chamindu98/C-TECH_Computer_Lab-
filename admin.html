@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C-TECH Admin Panel - Student & Classroom Management</title>
+    <title>C-TECH Admin Panel - Student, Classroom & Marketing Management</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -68,7 +68,7 @@
 
         .tab-btn {
             flex: 1;
-            min-width: 155px;
+            min-width: 150px;
             padding: 11px 10px;
             background: rgba(15, 23, 42, 0.7);
             border: 1px solid #334155;
@@ -163,6 +163,30 @@
             color: #94a3b8;
         }
 
+        .inline-input-action {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .inline-input-action input {
+            flex: 1;
+        }
+
+        .mini-wa-btn {
+            padding: 11px 13px;
+            background: #25d366;
+            color: #052e16;
+            border: none;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .mini-wa-btn:hover { background: #4ade80; }
+
         .btn-group-row {
             display: flex;
             gap: 10px;
@@ -208,6 +232,22 @@
             transition: 0.25s;
         }
         .clear-btn:hover { background: #475569; color: #fff; }
+
+        .edit-mode-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(255, 165, 2, 0.15);
+            border: 1px solid #ffa502;
+            color: #ffd166;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
 
         #statusMessage {
             position: sticky;
@@ -354,6 +394,15 @@
             border: 0;
         }
 
+        .feed-thumb {
+            width: 68px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+        }
+
         .action-cell { display: flex; gap: 6px; flex-wrap: wrap; }
 
         .btn-edit {
@@ -416,7 +465,7 @@
     <div class="admin-wrapper">
         <div class="admin-card">
             <h2>🎓 C-TECH Admin Panel</h2>
-            <div class="admin-subtitle">Student Profile, Exam Results, Passwords, Classroom Resources & Live Class</div>
+            <div class="admin-subtitle">Student Profile, Exam Results, Passwords, Classroom Resources, Live Class & Marketing Feed</div>
 
             <div class="tabs-header">
                 <button type="button" id="btn-birthdayTab" class="tab-btn active" onclick="switchTab('birthdayTab')">🎉 Birthday Wish</button>
@@ -424,6 +473,7 @@
                 <button type="button" id="btn-passwordTab" class="tab-btn" onclick="switchTab('passwordTab')">🔑 Login Password</button>
                 <button type="button" id="btn-resourcesTab" class="tab-btn" onclick="switchTab('resourcesTab')">📚 Resources</button>
                 <button type="button" id="btn-liveTab" class="tab-btn" onclick="switchTab('liveTab')">🔴 Live Class</button>
+                <button type="button" id="btn-marketingTab" class="tab-btn" onclick="switchTab('marketingTab')">📣 Marketing Feed</button>
             </div>
 
             <!-- TAB 1: Birthday Wish -->
@@ -872,14 +922,116 @@
                 </div>
             </div>
 
+            <!-- TAB 6: Marketing Feed (Posts, TikTok & YouTube Shorts + Edit + WhatsApp Auto-Fill) -->
+            <div id="marketingTab" class="tab-content">
+                <div class="info-banner">
+                    📣 <code>index.html</code> හි <strong>Marketing News &amp; Media Feed</strong> කොටසට අලුත් <strong>Post Photo</strong>, <strong>TikTok Video</strong>, <strong>YouTube Short</strong> එකතු කිරීමට, පවතින ඒවා <strong>Edit</strong> කිරීමට සහ <strong>WhatsApp Enrollment Link</strong> ස්වයංක්‍රීයව සෑදීමට මෙම කොටස භාවිත කරන්න.
+                </div>
+
+                <div class="sub-box">
+                    <div class="sub-box-title">
+                        <span id="mfFormHeading">✨ නව Marketing Post / Short / TikTok එකතු කරන්න</span>
+                    </div>
+
+                    <div id="mfEditBanner" class="edit-mode-banner">
+                        <span>✏️ ඔබ දැනට Edit කරමින් සිටින්නේ: <strong id="mfEditingTitleLabel">-</strong></span>
+                        <button type="button" class="clear-btn" style="padding:6px 12px;font-size:12px;" onclick="resetMarketingForm()">✖ Cancel Edit</button>
+                    </div>
+
+                    <form id="marketingFeedForm" onsubmit="saveMarketingFeedItem(event)">
+                        <input type="hidden" id="mf_edit_key" value="">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="mf_type">Media වර්ගය *</label>
+                                <select id="mf_type" required onchange="updateMarketingPreview()">
+                                    <option value="post">🖼️ Photo Post (පෝස්ට් ඡායාරූපය)</option>
+                                    <option value="yshort">▶️ YouTube Short (යූටියුබ් ෂෝට් වීඩියෝව)</option>
+                                    <option value="tiktok">🎵 TikTok Video (ටික් ටොක් වීඩියෝව)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_badge">Marketing Tag / Badge</label>
+                                <input type="text" id="mf_badge" placeholder="උදා: New Batch / Promo / Lab Highlight" oninput="updateMarketingPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_class_name">පන්තියේ නම / ශ්‍රේණිය (WhatsApp Auto-Fill සඳහා)</label>
+                                <input type="text" id="mf_class_name" placeholder="උදා: 2027 Grade 06 Smart ICT" oninput="autoFillWhatsAppEnrollment(false)">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_title">මාතෘකාව (Headline) *</label>
+                                <input type="text" id="mf_title" placeholder="උදා: 2027 Grade 06 Smart ICT නව පන්ති ආරම්භය" required oninput="autoFillWhatsAppEnrollment(false); updateMarketingPreview();">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_photo">Post Photo URL / File Name (Photo Post සඳහා අනිවාර්යයි)</label>
+                                <input type="text" id="mf_photo" placeholder="උදා: grade06_2027.png හෝ https://..." oninput="updateMarketingPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_video_url">YouTube Short / TikTok Video Link</label>
+                                <input type="text" id="mf_video_url" placeholder="https://youtube.com/shorts/... හෝ https://www.tiktok.com/@.../video/..." oninput="updateMarketingPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_cta">Action Button Text</label>
+                                <input type="text" id="mf_cta" value="💬 WhatsApp හරහා ලියාපදිංචි වන්න" placeholder="උදා: 💬 WhatsApp හරහා ලියාපදිංචි වන්න" oninput="updateMarketingPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf_enroll_url">Enrollment / Action Link (WhatsApp Auto-Fill)</label>
+                                <div class="inline-input-action">
+                                    <input type="text" id="mf_enroll_url" placeholder="https://wa.me/94712675988?text=..." oninput="updateMarketingPreview()">
+                                    <button type="button" class="mini-wa-btn" onclick="autoFillWhatsAppEnrollment(true)" title="පන්තියේ නම අනුව WhatsApp Link සාදන්න">💬 Auto-Fill</button>
+                                </div>
+                                <small class="field-hint">පන්තියේ නම හෝ මාතෘකාව ලියූ විට WhatsApp ලියාපදිංචි Link එක ස්වයංක්‍රීයව සෑදේ.</small>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="mf_desc">Marketing විස්තරය (Description) *</label>
+                                <textarea id="mf_desc" rows="3" placeholder="පන්තියේ විශේෂාංග, දින/වේලාවන් හෝ දීමනා පිළිබඳ ආකර්ෂණීය විස්තරයක් ලියන්න..." required oninput="updateMarketingPreview()"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="btn-group-row">
+                            <button type="submit" id="mfSubmitBtn" class="save-btn btn-green">🚀 News Feed එකට Publish කරන්න</button>
+                            <button type="button" id="mfClearBtn" class="clear-btn" onclick="resetMarketingForm()">🔄 Clear</button>
+                        </div>
+                    </form>
+
+                    <div class="live-preview-box">
+                        <div style="font-size:13px;font-weight:700;color:#00d2d3;margin-bottom:8px;">👁️ Live Marketing Card Preview</div>
+                        <div id="marketingLivePreview" style="color:#94a3b8;font-size:12.5px;">
+                            දත්ත ඇතුළත් කළ විට Preview මෙහි දිස්වේ.
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <div class="table-title" style="margin-bottom: 12px;">📋 Published Marketing Feed Items (Edit / Delete)</div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Media</th>
+                                    <th>Type</th>
+                                    <th>Tag</th>
+                                    <th>මාතෘකාව &amp; විස්තරය</th>
+                                    <th>Action Link</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marketingFeedTableBody">
+                                <tr><td colspan="6" style="text-align:center;color:#94a3b8;">දත්ත Load වෙමින් පවතී... ⏳</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <div id="statusMessage"></div>
             <a href="index.html" class="back-link">← ආපසු Main Web Site එකට</a>
         </div>
     </div>
 
     <script>
-        // GitHub repo එකේ files තියෙන folder එක (root එකේම නම් "" ලෙස තබන්න)
         const GITHUB_RESOURCE_FOLDER = "papers";
+        const CTECH_WHATSAPP_NUMBER = "94712675988";
 
         // 1. Session-based Admin Passcode Check
         if (sessionStorage.getItem("ctech_admin_auth") !== "ok") {
@@ -903,6 +1055,7 @@
 
         const db = firebase.database();
         const classroomRef = db.ref('classroom_resources');
+        const marketingRef = db.ref('marketing_feed');
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -919,7 +1072,7 @@
             statusMsg.style.color = color || '#2ed573';
             statusMsg.innerText = text;
             clearTimeout(window._statusTimer);
-            window._statusTimer = setTimeout(() => { statusMsg.innerText = ""; }, 4000);
+            window._statusTimer = setTimeout(() => { statusMsg.innerText = ""; }, 4500);
         }
 
         function toArraySafe(val) {
@@ -928,7 +1081,14 @@
             return [];
         }
 
-        // File name එකක් දැම්මම GitHub repo path එකට හරවන function එක
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function buildGithubDownloadPath(rawInput, folderName) {
             const cleaned = (rawInput || "").trim().replace(/^\/+/, "");
             if (!cleaned) return "";
@@ -1068,11 +1228,11 @@
                     const id = st.index || key;
                     tbody.innerHTML += `
                         <tr>
-                            <td><strong>${id}</strong></td>
-                            <td>${st.name || '-'}</td>
-                            <td>${st.dob || '-'}</td>
-                            <td>${st.password ? `<span class="badge-pass">${st.password}</span>` : `<span class="badge-none">No Password</span>`}</td>
-                            <td style="font-size:12px; color:#cbd5e1;">${st.wish || '-'}</td>
+                            <td><strong>${escapeHtml(id)}</strong></td>
+                            <td>${escapeHtml(st.name || '-')}</td>
+                            <td>${escapeHtml(st.dob || '-')}</td>
+                            <td>${st.password ? `<span class="badge-pass">${escapeHtml(st.password)}</span>` : `<span class="badge-none">No Password</span>`}</td>
+                            <td style="font-size:12px; color:#cbd5e1;">${escapeHtml(st.wish || '-')}</td>
                             <td><button type="button" class="btn-delete" onclick="deleteBirthday('${id}')">Delete</button></td>
                         </tr>`;
                 });
@@ -1103,11 +1263,11 @@
                 }
                 tbody.innerHTML += `
                     <tr>
-                        <td><strong style="color:#00d2d3;">${id}</strong></td>
-                        <td>${st.name || '-'}</td>
-                        <td>${st.dob || '-'}</td>
-                        <td>${hasPass ? `<span class="badge-pass">${st.password}</span>` : `<span class="badge-none">-</span>`}</td>
-                        <td>${st.grade || '-'} / ${st.fee_status || '-'}</td>
+                        <td><strong style="color:#00d2d3;">${escapeHtml(id)}</strong></td>
+                        <td>${escapeHtml(st.name || '-')}</td>
+                        <td>${escapeHtml(st.dob || '-')}</td>
+                        <td>${hasPass ? `<span class="badge-pass">${escapeHtml(st.password)}</span>` : `<span class="badge-none">-</span>`}</td>
+                        <td>${escapeHtml(st.grade || '-')} / ${escapeHtml(st.fee_status || '-')}</td>
                         <td>${statusHtml}</td>
                         <td>
                             <div class="action-cell">
@@ -1177,12 +1337,12 @@
                     const totalVal = st.total !== undefined ? st.total : (Number(st.paper1 || 0) + Number(st.paper2 || 0));
                     tbody.innerHTML += `
                         <tr>
-                            <td><strong>${st.index || key}</strong></td>
-                            <td>${st.name || '-'}</td>
-                            <td>${st.paper1 !== undefined ? st.paper1 : '-'}</td>
-                            <td>${st.paper2 !== undefined ? st.paper2 : '-'}</td>
-                            <td><span class="badge-total">${totalVal}</span></td>
-                            <td style="color:#94a3b8; font-size:11px;">${historyStr}</td>
+                            <td><strong>${escapeHtml(st.index || key)}</strong></td>
+                            <td>${escapeHtml(st.name || '-')}</td>
+                            <td>${st.paper1 !== undefined ? escapeHtml(st.paper1) : '-'}</td>
+                            <td>${st.paper2 !== undefined ? escapeHtml(st.paper2) : '-'}</td>
+                            <td><span class="badge-total">${escapeHtml(totalVal)}</span></td>
+                            <td style="color:#94a3b8; font-size:11px;">${escapeHtml(historyStr)}</td>
                             <td><button type="button" class="btn-delete" onclick="deleteExam('${st.index || key}')">Delete</button></td>
                         </tr>`;
                 }
@@ -1219,6 +1379,12 @@
             if (match && match[1]) return match[1];
             if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
             return "";
+        }
+
+        function extractTikTokVideoId(input) {
+            if (!input) return "";
+            const match = String(input).trim().match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+            return match && match[1] ? match[1] : "";
         }
 
         classroomRef.on('value', (snap) => {
@@ -1385,9 +1551,9 @@
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-pass">Paper</span></td>
-                        <td><span class="badge-grade">${p.grade || '-'}</span></td>
-                        <td><strong>${p.title}</strong></td>
-                        <td><a href="${url}" download="${fileName}" target="_blank" class="res-link">⬇️ ${url}</a></td>
+                        <td><span class="badge-grade">${escapeHtml(p.grade || '-')}</span></td>
+                        <td><strong>${escapeHtml(p.title)}</strong></td>
+                        <td><a href="${escapeHtml(url)}" download="${escapeHtml(fileName)}" target="_blank" class="res-link">⬇️ ${escapeHtml(url)}</a></td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('papers', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1397,9 +1563,9 @@
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-grade">Tutorial</span></td>
-                        <td><span class="badge-grade">${t.grade || '-'}</span></td>
-                        <td><strong>${t.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">${t.pdfUrl || 'Text/HTML Note'}</td>
+                        <td><span class="badge-grade">${escapeHtml(t.grade || '-')}</span></td>
+                        <td><strong>${escapeHtml(t.title)}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${escapeHtml(t.pdfUrl || 'Text/HTML Note')}</td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('tutorials', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1409,9 +1575,9 @@
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-total">Video</span></td>
-                        <td><span class="badge-grade">${v.grade || '-'}</span></td>
-                        <td><strong>${v.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">ID: ${v.youtubeId || '-'}</td>
+                        <td><span class="badge-grade">${escapeHtml(v.grade || '-')}</span></td>
+                        <td><strong>${escapeHtml(v.title)}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">ID: ${escapeHtml(v.youtubeId || '-')}</td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('videos', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1421,9 +1587,9 @@
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-pass" style="color:#ffa502;background:rgba(255,165,2,0.15);">Assignment</span></td>
-                        <td><span class="badge-grade">${a.grade || '-'}</span></td>
-                        <td><strong>${a.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">${a.link || '-'} (Due: ${a.deadline || '-'})</td>
+                        <td><span class="badge-grade">${escapeHtml(a.grade || '-')}</span></td>
+                        <td><strong>${escapeHtml(a.title)}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${escapeHtml(a.link || '-')} (Due: ${escapeHtml(a.deadline || '-')})</td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('assignments', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1433,9 +1599,9 @@
                 tbody.innerHTML += `
                     <tr>
                         <td><span class="badge-grade">Note</span></td>
-                        <td><span class="badge-grade">${n.grade || '-'}</span></td>
-                        <td><strong>${n.title}</strong></td>
-                        <td style="font-size:12px;color:#94a3b8;">${n.ans || '-'}</td>
+                        <td><span class="badge-grade">${escapeHtml(n.grade || '-')}</span></td>
+                        <td><strong>${escapeHtml(n.title)}</strong></td>
+                        <td style="font-size:12px;color:#94a3b8;">${escapeHtml(n.ans || '-')}</td>
                         <td><button type="button" class="btn-delete" onclick="deleteResourceItem('notes', ${idx})">Delete</button></td>
                     </tr>`;
             });
@@ -1483,7 +1649,7 @@
                         <iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen></iframe>
                     </div>`;
             } else if (urlVal) {
-                previewBox.innerHTML = `🔗 Live Link: <a href="${urlVal}" target="_blank" style="color:#00d2d3;">${urlVal}</a>`;
+                previewBox.innerHTML = `🔗 Live Link: <a href="${escapeHtml(urlVal)}" target="_blank" style="color:#00d2d3;">${escapeHtml(urlVal)}</a>`;
             } else {
                 previewBox.innerHTML = `YouTube URL එකක් ඇතුළත් කළ විට Video Preview මෙහි දිස්වේ.`;
             }
@@ -1501,7 +1667,256 @@
             });
         }
 
+        /* =====================================================
+           MARKETING FEED LOGIC (Posts, TikTok, Shorts + Edit + WhatsApp Auto-Fill)
+           ===================================================== */
+        let cachedMarketingMap = {};
+        let enrollUrlManuallyEdited = false;
+
+        document.getElementById('mf_enroll_url').addEventListener('input', () => {
+            enrollUrlManuallyEdited = true;
+        });
+
+        function buildWhatsAppEnrollUrl(classOrTitle) {
+            const subject = (classOrTitle || '').trim() || 'C-TECH Smart ICT පන්ති';
+            const message = `ආයුබෝවන්! මම "${subject}" සඳහා ලියාපදිංචි වීමට සහ වැඩි විස්තර දැනගැනීමට කැමතියි.`;
+            return `https://wa.me/${CTECH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        function autoFillWhatsAppEnrollment(forceOverwrite) {
+            const enrollInput = document.getElementById('mf_enroll_url');
+            if (!enrollInput) return;
+
+            if (!forceOverwrite && enrollUrlManuallyEdited && enrollInput.value.trim() !== '') {
+                return;
+            }
+
+            const className = document.getElementById('mf_class_name')?.value.trim();
+            const title = document.getElementById('mf_title')?.value.trim();
+            const targetText = className || title;
+
+            if (!targetText && !forceOverwrite) return;
+
+            enrollInput.value = buildWhatsAppEnrollUrl(targetText);
+            if (forceOverwrite) {
+                enrollUrlManuallyEdited = false;
+                showStatus("💬 WhatsApp Enrollment Link එක Auto-Fill වුණා!", "#2ed573");
+            }
+            updateMarketingPreview();
+        }
+
+        function updateMarketingPreview() {
+            const type = document.getElementById('mf_type')?.value || 'post';
+            const badge = document.getElementById('mf_badge')?.value.trim() || 'Marketing';
+            const title = document.getElementById('mf_title')?.value.trim() || 'මාතෘකාව මෙහි දිස්වේ';
+            const photo = document.getElementById('mf_photo')?.value.trim() || '';
+            const videoUrl = document.getElementById('mf_video_url')?.value.trim() || '';
+            const cta = document.getElementById('mf_cta')?.value.trim() || '💬 WhatsApp හරහා ලියාපදිංචි වන්න';
+            const enrollUrl = document.getElementById('mf_enroll_url')?.value.trim() || '';
+            const desc = document.getElementById('mf_desc')?.value.trim() || 'විස්තරය මෙහි දිස්වේ...';
+            const box = document.getElementById('marketingLivePreview');
+            if (!box) return;
+
+            let mediaHtml = '';
+            if (type === 'post') {
+                mediaHtml = photo
+                    ? `<img src="${escapeHtml(photo)}" alt="preview" style="max-height:190px;width:100%;object-fit:cover;border-radius:8px;margin-top:8px;">`
+                    : `<div style="padding:18px;background:#1e293b;border-radius:8px;margin-top:8px;">🖼️ Post Photo URL / File Name ඇතුළත් කරන්න</div>`;
+            } else if (type === 'yshort') {
+                const ytId = extractYouTubeId(videoUrl);
+                mediaHtml = ytId
+                    ? `<div style="max-width:240px;margin:8px auto 0;"><div class="live-embed-wrap" style="padding-bottom:177.77%;"><iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen></iframe></div></div>`
+                    : `<div style="padding:14px;background:#1e293b;border-radius:8px;margin-top:8px;">▶️ YouTube Short Link එක ඇතුළත් කළ විට Short Player පෙනේ.</div>`;
+            } else if (type === 'tiktok') {
+                const ttId = extractTikTokVideoId(videoUrl);
+                mediaHtml = ttId
+                    ? `<div style="max-width:240px;margin:8px auto 0;"><div class="live-embed-wrap" style="padding-bottom:177.77%;"><iframe src="https://www.tiktok.com/embed/v2/${ttId}" allowfullscreen></iframe></div></div>`
+                    : `<div style="padding:14px;background:#1e293b;border-radius:8px;margin-top:8px;">🎵 TikTok Link: <span style="color:#00d2d3;">${escapeHtml(videoUrl || 'ඇතුළත් කර නැත')}</span></div>`;
+            }
+
+            const ctaPreview = enrollUrl
+                ? `<div style="margin-top:10px;"><a href="${escapeHtml(enrollUrl)}" target="_blank" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#25d366;color:#052e16;font-size:12px;font-weight:700;text-decoration:none;">${escapeHtml(cta)} ➔</a></div>`
+                : '';
+
+            box.innerHTML = `
+                <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;">
+                    <span class="badge-total">${escapeHtml(badge)}</span>
+                    <div style="color:#fff;font-weight:700;font-size:14px;margin-top:6px;">${escapeHtml(title)}</div>
+                    <div style="color:#cbd5e1;font-size:12.5px;margin-top:4px;line-height:1.5;">${escapeHtml(desc)}</div>
+                    ${mediaHtml}
+                    ${ctaPreview}
+                </div>
+            `;
+        }
+
+        function saveMarketingFeedItem(e) {
+            e.preventDefault();
+            const editKey = document.getElementById('mf_edit_key').value.trim();
+            const type = document.getElementById('mf_type').value;
+            const badge = document.getElementById('mf_badge').value.trim() || (type === 'yshort' ? 'YouTube Short' : type === 'tiktok' ? 'TikTok' : 'New Post');
+            const className = document.getElementById('mf_class_name').value.trim();
+            const title = document.getElementById('mf_title').value.trim();
+            const cta = document.getElementById('mf_cta').value.trim() || '💬 WhatsApp හරහා ලියාපදිංචි වන්න';
+            const photo = document.getElementById('mf_photo').value.trim();
+            const videoUrl = document.getElementById('mf_video_url').value.trim();
+            const desc = document.getElementById('mf_desc').value.trim();
+
+            let enrollUrl = document.getElementById('mf_enroll_url').value.trim();
+            if (!enrollUrl) {
+                enrollUrl = buildWhatsAppEnrollUrl(className || title);
+            }
+
+            if (type === 'post' && !photo) {
+                showStatus("❌ Photo Post එකක් සඳහා Photo Link / File Name අවශ්‍යයි!", "#ff4757");
+                return;
+            }
+            if ((type === 'yshort' || type === 'tiktok') && !videoUrl) {
+                showStatus("❌ YouTube Short / TikTok වීඩියෝව සඳහා Video Link එක අවශ්‍යයි!", "#ff4757");
+                return;
+            }
+
+            const payload = {
+                type: type,
+                badge: badge,
+                className: className,
+                title: title,
+                cta: cta,
+                enrollUrl: enrollUrl,
+                photo: photo,
+                videoUrl: videoUrl,
+                youtubeId: extractYouTubeId(videoUrl),
+                tiktokId: extractTikTokVideoId(videoUrl),
+                desc: desc
+            };
+
+            if (editKey) {
+                const existing = cachedMarketingMap[editKey] || {};
+                payload.createdAt = existing.createdAt || Date.now();
+                payload.updatedAt = Date.now();
+
+                marketingRef.child(editKey).update(payload, (err) => {
+                    if (err) {
+                        showStatus("❌ Update කිරීම අසාර්ථකයි: " + err.message, "#ff4757");
+                    } else {
+                        showStatus("✅ Marketing Feed Item එක සාර්ථකව Update වුණා!", "#2ed573");
+                        resetMarketingForm();
+                    }
+                });
+            } else {
+                payload.createdAt = Date.now();
+                marketingRef.push(payload, (err) => {
+                    if (err) {
+                        showStatus("❌ Publish කිරීම අසාර්ථකයි: " + err.message, "#ff4757");
+                    } else {
+                        showStatus("📣 Marketing Feed එකට සාර්ථකව Publish වුණා!", "#2ed573");
+                        resetMarketingForm();
+                    }
+                });
+            }
+        }
+
+        function editMarketingItem(key) {
+            const item = cachedMarketingMap[key];
+            if (!item) return;
+
+            document.getElementById('mf_edit_key').value = key;
+            document.getElementById('mf_type').value = item.type || 'post';
+            document.getElementById('mf_badge').value = item.badge || '';
+            document.getElementById('mf_class_name').value = item.className || '';
+            document.getElementById('mf_title').value = item.title || '';
+            document.getElementById('mf_photo').value = item.photo || '';
+            document.getElementById('mf_video_url').value = item.videoUrl || '';
+            document.getElementById('mf_cta').value = item.cta || '💬 WhatsApp හරහා ලියාපදිංචි වන්න';
+            document.getElementById('mf_enroll_url').value = item.enrollUrl || buildWhatsAppEnrollUrl(item.className || item.title);
+            document.getElementById('mf_desc').value = item.desc || '';
+
+            enrollUrlManuallyEdited = Boolean(item.enrollUrl);
+
+            document.getElementById('mfFormHeading').innerText = "✏️ Marketing Post / Video Edit කරන්න";
+            document.getElementById('mfEditingTitleLabel').innerText = item.title || key;
+            document.getElementById('mfEditBanner').style.display = "flex";
+            document.getElementById('mfSubmitBtn').innerText = "💾 Marketing Item Update කරන්න";
+            document.getElementById('mfSubmitBtn').className = "save-btn btn-cyan";
+
+            updateMarketingPreview();
+            document.getElementById('marketingTab').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetMarketingForm() {
+            const form = document.getElementById('marketingFeedForm');
+            if (form) form.reset();
+            document.getElementById('mf_edit_key').value = "";
+            document.getElementById('mf_cta').value = "💬 WhatsApp හරහා ලියාපදිංචි වන්න";
+            enrollUrlManuallyEdited = false;
+
+            document.getElementById('mfFormHeading').innerText = "✨ නව Marketing Post / Short / TikTok එකතු කරන්න";
+            document.getElementById('mfEditBanner').style.display = "none";
+            document.getElementById('mfSubmitBtn').innerText = "🚀 News Feed එකට Publish කරන්න";
+            document.getElementById('mfSubmitBtn').className = "save-btn btn-green";
+            updateMarketingPreview();
+        }
+
+        function deleteMarketingItem(key) {
+            if (!confirm("මෙම Marketing Feed item එක ඉවත් කිරීමට අවශ්‍යද?")) return;
+            if (document.getElementById('mf_edit_key').value === key) {
+                resetMarketingForm();
+            }
+            marketingRef.child(key).remove((err) => {
+                if (err) showStatus("❌ Delete error: " + err.message, "#ff4757");
+                else showStatus("🗑️ Marketing item එක ඉවත් කරන ලදී.", "#ffa502");
+            });
+        }
+
+        marketingRef.on('value', (snap) => {
+            const tbody = document.getElementById('marketingFeedTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (!snap.exists()) {
+                cachedMarketingMap = {};
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;">තවම Marketing Feed items එකතු කර නැත.</td></tr>`;
+                return;
+            }
+
+            const raw = snap.val() || {};
+            cachedMarketingMap = raw;
+
+            const list = Object.keys(raw).map(k => ({ key: k, ...raw[k] }))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            list.forEach(item => {
+                let typeBadge = `<span class="badge-total">Photo Post</span>`;
+                if (item.type === 'yshort') typeBadge = `<span class="badge-pass">YouTube Short</span>`;
+                if (item.type === 'tiktok') typeBadge = `<span class="badge-grade">TikTok Video</span>`;
+
+                const thumbSrc = item.photo || (item.youtubeId ? `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg` : 'logo.png');
+                const actionLink = item.enrollUrl || item.videoUrl || item.photo || '#';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><img src="${escapeHtml(thumbSrc)}" class="feed-thumb" onerror="this.src='logo.png'"></td>
+                        <td>${typeBadge}</td>
+                        <td><span class="badge-grade">${escapeHtml(item.badge || '-')}</span></td>
+                        <td>
+                            <div style="font-weight:700;color:#fff;">${escapeHtml(item.title)}</div>
+                            <div style="font-size:12px;color:#94a3b8;max-width:320px;">${escapeHtml(item.desc)}</div>
+                        </td>
+                        <td style="font-size:12px;max-width:170px;word-break:break-all;">
+                            <a href="${escapeHtml(actionLink)}" target="_blank" class="res-link">${escapeHtml(item.cta || 'Open Link')} ↗</a>
+                        </td>
+                        <td>
+                            <div class="action-cell">
+                                <button type="button" class="btn-edit" onclick="editMarketingItem('${item.key}')">✏️ Edit</button>
+                                <button type="button" class="btn-delete" onclick="deleteMarketingItem('${item.key}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+
         updatePaperPathPreview();
+        updateMarketingPreview();
     </script>
 </body>
 </html>
