@@ -1026,9 +1026,63 @@
             }
         }
 
+        let presenceHeartbeatTimer = null;
+
+        function startStudentOnlinePresence(student) {
+            if (!student || !student.index) return;
+
+            const studentId = String(student.index).trim().toUpperCase();
+            if (!/^[^.#$[\]/]+$/.test(studentId)) return;
+
+            const presenceRef = db.ref("online_students/" + studentId);
+            const connectedRef = db.ref(".info/connected");
+
+            connectedRef.on("value", (snap) => {
+                if (snap.val() === true) {
+                    presenceRef.onDisconnect().remove().then(() => {
+                        presenceRef.set({
+                            studentId: studentId,
+                            name: student.name || studentId,
+                            grade: student.grade || "-",
+                            page: window.location.pathname.split("/").pop() || "student-dashboard.html",
+                            onlineSince: firebase.database.ServerValue.TIMESTAMP,
+                            lastActive: firebase.database.ServerValue.TIMESTAMP
+                        });
+                    }).catch(() => {});
+                }
+            });
+
+            if (presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
+            presenceHeartbeatTimer = setInterval(() => {
+                presenceRef.update({
+                    grade: (activeStudent && activeStudent.grade) || student.grade || "-",
+                    lastActive: firebase.database.ServerValue.TIMESTAMP
+                }).catch(() => {});
+            }, 30000);
+
+            window.addEventListener("beforeunload", () => {
+                presenceRef.remove().catch(() => {});
+            });
+        }
+
+        const originalLogoutStudent = logoutStudent;
+        logoutStudent = function () {
+            if (presenceHeartbeatTimer) {
+                clearInterval(presenceHeartbeatTimer);
+                presenceHeartbeatTimer = null;
+            }
+            if (activeStudent && activeStudent.index) {
+                db.ref("online_students/" + String(activeStudent.index).trim().toUpperCase())
+                    .remove()
+                    .catch(() => {});
+            }
+            originalLogoutStudent();
+        };
+
         if (activeStudent && activeStudent.index) {
             showDashboard();
             listenToStudentAndClassroom();
+            startStudentOnlinePresence(activeStudent);
         }
     </script>
 </body>
