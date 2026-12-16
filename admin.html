@@ -467,6 +467,17 @@
             <h2>🎓 C-TECH Admin Panel</h2>
             <div class="admin-subtitle">Student Profile, Exam Results, Passwords, Classroom Resources, Live Class & Marketing Feed</div>
 
+            <!-- Online Students Box (admin.html) -->
+<div class="sub-box" id="onlineStudentsBox">
+    <div class="sub-box-title">
+        <span>🟢 දැනට Online සිටින සිසුන් (<span id="onlineStudentsCount">0</span>)</span>
+        <span style="font-size:12px;color:#94a3b8;font-weight:500;">Real-time Firebase Presence</span>
+    </div>
+    <div id="onlineStudentsList" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span style="color:#94a3b8;font-size:13px;">දැනට online සිසුන් නොමැත.</span>
+    </div>
+</div>
+
             <div class="tabs-header">
                 <button type="button" id="btn-birthdayTab" class="tab-btn active" onclick="switchTab('birthdayTab')">🎉 Birthday Wish</button>
                 <button type="button" id="btn-examTab" class="tab-btn" onclick="switchTab('examTab')">📊 Exam Results</button>
@@ -1914,6 +1925,44 @@
                 `;
             });
         });
+
+        // Online Students Real-time Listener (admin.html)
+db.ref('online_students').on('value', (snap) => {
+    const listEl = document.getElementById('onlineStudentsList');
+    const countEl = document.getElementById('onlineStudentsCount');
+    if (!listEl || !countEl) return;
+
+    if (!snap.exists()) {
+        countEl.innerText = '0';
+        listEl.innerHTML = `<span style="color:#94a3b8;font-size:13px;">දැනට online සිසුන් නොමැත.</span>`;
+        return;
+    }
+
+    const raw = snap.val() || {};
+    const onlineArr = Object.keys(raw).map(k => ({ id: k, ...raw[k] }));
+    countEl.innerText = onlineArr.length;
+
+    if (onlineArr.length === 0) {
+        listEl.innerHTML = `<span style="color:#94a3b8;font-size:13px;">දැනට online සිසුන් නොමැත.</span>`;
+        return;
+    }
+
+    listEl.innerHTML = onlineArr.map(st => {
+        const timeStr = st.lastActive
+            ? new Date(st.lastActive).toLocaleTimeString('si-LK', { hour: '2-digit', minute: '2-digit' })
+            : '';
+        return `
+            <div style="background:#0f172a;border:1px solid #2ed573;border-radius:10px;padding:8px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px;">
+                <span style="color:#2ed573;font-weight:700;">●</span>
+                <div>
+                    <strong style="color:#fff;">${escapeHtml(st.name || st.studentId)}</strong>
+                    <span style="color:#00d2d3;font-size:11.5px;">(${escapeHtml(st.studentId)})</span>
+                    <div style="color:#94a3b8;font-size:11px;">${escapeHtml(st.grade || '-')} ${timeStr ? '• ' + timeStr : ''}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+});
 
         updatePaperPathPreview();
         updateMarketingPreview();
