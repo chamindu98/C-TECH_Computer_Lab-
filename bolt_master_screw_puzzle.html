@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>බෝල්ට් මාස්ටර් — Screw &amp; Plate Puzzle</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Sinhala', 'Inter', system-ui, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        linear-gradient(180deg, #0b1120 0%, #111827 60%, #090d16 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .btn-press {
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn-press:active {
+      transform: scale(0.95);
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3 sm:py-5 flex flex-col min-h-screen gap-3">
+
+    <!-- Header -->
+    <header class="glass rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center text-xl font-extrabold shadow-lg shrink-0">
+          🔩
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-white truncate leading-tight">බෝල්ට් මාස්ටර්</h1>
+          <p class="text-[11px] text-slate-400 font-semibold truncate">තහඩු ගැලවීමේ තර්කන ප්‍රහේලිකාව</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="bg-amber-500/15 border border-amber-400/35 text-amber-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+          ⭐ <span id="totalStarsText">0 / 18</span>
+        </div>
+        <button id="soundBtn" type="button" class="btn-press w-9 h-9 rounded-xl bg-slate-800 border border-slate-600 hover:bg-slate-700 flex items-center justify-center text-base" aria-label="ශබ්දය">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Level & Stats Bar -->
+    <div class="glass rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold">
+        <span id="levelBadge" class="bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2.5 py-1 rounded-full">මට්ටම 1</span>
+        <span class="text-slate-300">පියවර: <strong id="movesText" class="text-white">0</strong></span>
+        <span class="text-slate-300">තහඩු: <strong id="platesLeftText" class="text-amber-300">0</strong></span>
+      </div>
+      <div id="levelSelector" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Main Canvas Board -->
+    <div class="glass rounded-3xl p-2 sm:p-3 shadow-2xl flex-1 flex flex-col">
+      <div class="relative w-full aspect-[4/4.2] max-h-[560px] mx-auto rounded-2xl overflow-hidden bg-[#1e293b] border border-slate-600/50">
+        <canvas id="gameCanvas"></canvas>
+        <div id="statusPill" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 bg-slate-950/80 backdrop-blur border border-slate-600/60 text-slate-100 text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap max-w-[92%] truncate">
+          බෝල්ට් එකක් තෝරා හිස් සිදුරකට මාරු කරන්න.
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3 pb-1">
+        <button id="undoBtn" type="button" class="btn-press px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-extrabold text-xs sm:text-sm">
+          ↩ ආපසු
+        </button>
+        <button id="extraHoleBtn" type="button" class="btn-press px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-extrabold text-xs sm:text-sm">
+          ➕ අමතර සිදුර (<span id="boosterLeftText">1</span>)
+        </button>
+        <button id="resetBtn" type="button" class="btn-press px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-extrabold text-xs sm:text-sm">
+          ↺ නැවත අරඹන්න
+        </button>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] sm:text-xs text-slate-400 font-semibold">
+      ඉඟිය: බෝල්ට් ඇණ පහළින් දැමූ විට තහඩු ඒවායේ වැදී නවතින නිසා ඇණ තබන තැන හොඳින් හිතලා තෝරන්න!
+    </p>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="winModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass border-amber-400/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="text-5xl mb-2">🎉</div>
+      <h2 class="text-2xl font-extrabold text-white mb-1">විශිෂ්ටයි!</h2>
+      <p id="winMsg" class="text-sm font-semibold text-slate-300 mb-3"></p>
+      <div id="winStars" class="text-4xl tracking-widest mb-5">⭐⭐⭐</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="winReplayBtn" type="button" class="btn-press py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-extrabold text-sm">
+          ↺ නැවත කරන්න
+        </button>
+        <button id="winNextBtn" type="button" class="btn-press py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-extrabold text-sm">
+          ඊළඟ මට්ටම →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // AUDIO (Web Audio API synthesized mechanical clicks & clanks)
+    // =========================================================================
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      pick: () => { tone(480, 0.06, 'triangle', 0.08); tone(660, 0.05, 'sine', 0.06, 0.04); },
+      place: () => { tone(300, 0.08, 'triangle', 0.09); tone(210, 0.07, 'square', 0.04, 0.03); },
+      drop: () => { tone(240, 0.14, 'sawtooth', 0.06); tone(140, 0.18, 'triangle', 0.08, 0.06); },
+      err: () => { tone(180, 0.12, 'sawtooth', 0.06); tone(140, 0.15, 'sawtooth', 0.05, 0.08); },
+      drill: () => { tone(520, 0.1, 'sawtooth', 0.05); tone(760, 0.12, 'sawtooth', 0.05, 0.07); },
+      clink: () => { tone(980, 0.045, 'triangle', 0.05); tone(1420, 0.035, 'sine', 0.03, 0.015); },
+      win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 'triangle', 0.09, i * 0.09))
+    };
+
+    // =========================================================================
+    // STORAGE
+    // =========================================================================
+    const STORE_KEY = 'bolt_master_progress_v1';
+    let bestStars = {};
+    try {
+      bestStars = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    } catch (e) { bestStars = {}; }
+
+    function saveStars(lvl, stars) {
+      if ((bestStars[lvl] || 0) < stars) {
+        bestStars[lvl] = stars;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(bestStars)); } catch (e) {}
+      }
+      updateHeader();
+    }
+
+    // =========================================================================
+    // LEVELS (Virtual board coordinate space: 500 x 520)
+    // Every plate is defined by (x1, y1) -> (x2, y2), width, material, and
+    // initial bolt indices referencing holes[].
+    // =========================================================================
+    const VW = 500, VH = 520;
+    const HOLE_R = 16;
+    const BOLT_R = 15;
+
+    const LEVELS = [
+      // Level 1: Warm-up — 2 crossed bars, plenty of empty holes
+      {
+        par: 4,
+        holes: [
+          { x: 150, y: 170 }, { x: 350, y: 170 },
+          { x: 150, y: 310 }, { x: 350, y: 310 },
+          { x: 250, y: 420 }, { x: 120, y: 420 }, { x: 380, y: 420 }
+        ],
+        bolts: [0, 1, 2, 3], // hole indices that start occupied
+        plates: [
+          { h: [0, 1], w: 46, mat: 'wood',  z: 1 },
+          { h: [2, 3], w: 46, mat: 'steel', z: 2 }
+        ]
+      },
+      // Level 2: X-cross overlap — 2 diagonal bars + horizontal bar
+      {
+        par: 6,
+        holes: [
+          { x: 140, y: 150 }, { x: 360, y: 150 },
+          { x: 250, y: 260 },
+          { x: 140, y: 370 }, { x: 360, y: 370 },
+          { x: 100, y: 260 }, { x: 400, y: 260 },
+          { x: 250, y: 455 }
+        ],
+        bolts: [0, 1, 2, 3, 4],
+        plates: [
+          { h: [0, 2, 4], w: 42, mat: 'wood',   z: 1 },
+          { h: [1, 2, 3], w: 42, mat: 'copper', z: 2 }
+        ]
+      },
+      // Level 3: Triangle frame
+      {
+        par: 7,
+        holes: [
+          { x: 250, y: 120 },
+          { x: 130, y: 330 }, { x: 370, y: 330 },
+          { x: 190, y: 225 }, { x: 310, y: 225 },
+          { x: 250, y: 330 },
+          { x: 120, y: 440 }, { x: 250, y: 440 }, { x: 380, y: 440 }
+        ],
+        bolts: [0, 1, 2, 3, 4, 5],
+        plates: [
+          { h: [0, 3, 1], w: 40, mat: 'steel',  z: 1 },
+          { h: [0, 4, 2], w: 40, mat: 'wood',   z: 2 },
+          { h: [1, 5, 2], w: 42, mat: 'copper', z: 3 }
+        ]
+      },
+      // Level 4: Stacked Window Frame (4 plates, limited open holes!)
+      {
+        par: 8,
+        holes: [
+          { x: 130, y: 130 }, { x: 370, y: 130 },
+          { x: 130, y: 350 }, { x: 370, y: 350 },
+          { x: 250, y: 130 }, { x: 250, y: 350 },
+          { x: 130, y: 240 }, { x: 370, y: 240 },
+          { x: 160, y: 450 }, { x: 250, y: 450 }, { x: 340, y: 450 }
+        ],
+        bolts: [0, 1, 2, 3, 4, 5, 6, 7],
+        plates: [
+          { h: [0, 4, 1], w: 40, mat: 'wood',   z: 1 },
+          { h: [2, 5, 3], w: 40, mat: 'wood',   z: 1 },
+          { h: [0, 6, 2], w: 40, mat: 'steel',  z: 2 },
+          { h: [1, 7, 3], w: 40, mat: 'glass',  z: 3 }
+        ]
+      },
+      // Level 5: Double Bridge (tight strategy)
+      {
+        par: 8,
+        holes: [
+          { x: 110, y: 140 }, { x: 250, y: 140 }, { x: 390, y: 140 },
+          { x: 110, y: 280 }, { x: 250, y: 280 }, { x: 390, y: 280 },
+          { x: 180, y: 400 }, { x: 320, y: 400 },
+          { x: 90,  y: 455 }, { x: 410, y: 455 }
+        ],
+        bolts: [0, 1, 2, 3, 4, 5, 6, 7],
+        plates: [
+          { h: [0, 1, 2], w: 40, mat: 'copper', z: 1 },
+          { h: [3, 4, 5], w: 40, mat: 'steel',  z: 2 },
+          { h: [0, 3],    w: 38, mat: 'wood',   z: 3 },
+          { h: [2, 5],    w: 38, mat: 'wood',   z: 3 },
+          { h: [4, 6, 7], w: 38, mat: 'glass',  z: 4 }
+        ]
+      },
+      // Level 6: Master Lock (5 overlapping plates, only 2 extra holes initially!)
+      {
+        par: 10,
+        holes: [
+          { x: 120, y: 120 }, { x: 250, y: 120 }, { x: 380, y: 120 },
+          { x: 120, y: 250 }, { x: 250, y: 250 }, { x: 380, y: 250 },
+          { x: 120, y: 380 }, { x: 250, y: 380 }, { x: 380, y: 380 },
+          { x: 185, y: 465 }, { x: 315, y: 465 }
+        ],
+        bolts: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        plates: [
+          { h: [0, 4, 8], w: 38, mat: 'steel',  z: 1 },
+          { h: [2, 4, 6], w: 38, mat: 'wood',   z: 2 },
+          { h: [0, 1, 2], w: 38, mat: 'copper', z: 3 },
+          { h: [6, 7, 8], w: 38, mat: 'copper', z: 3 },
+          { h: [3, 4, 5], w: 36, mat: 'glass',  z: 4 }
+        ]
+      }
+    ];
+
+    const MATERIALS = {
+      wood:   { c1: '#d99b52', c2: '#9a6024', edge: '#5c3610', rivet: '#fde68a' },
+      steel:  { c1: '#94a3b8', c2: '#475569', edge: '#1e293b', rivet: '#e2e8f0' },
+      copper: { c1: '#f59e0b', c2: '#b45309', edge: '#78350f', rivet: '#fef3c7' },
+      glass:  { c1: 'rgba(56,189,248,0.72)', c2: 'rgba(14,116,144,0.72)', edge: '#7dd3fc', rivet: '#e0f2fe' }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let levelIdx = 0;
+    let holes = [];
+    let bolts = [];     // array of { id, holeIdx, color }
+    let plates = [];    // array of live plate objects with physics
+    let particles = [];
+    let selectedBoltId = null;
+    let moves = 0;
+    let boostersLeft = 1;
+    let history = [];
+    let won = false;
+    let rafId = null;
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function setStatus(msg, colorClass = 'text-slate-100') {
+      const el = document.getElementById('statusPill');
+      el.textContent = msg;
+      el.className = `pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 bg-slate-950/85 backdrop-blur border border-slate-600/60 text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap max-w-[92%] truncate ${colorClass}`;
+    }
+
+    function buildPlateGeometry(pDef) {
+      // Compute plate segment between outermost holes
+      const pts = pDef.h.map(hi => holes[hi]);
+      const pFirst = pts[0];
+      const pLast = pts[pts.length - 1];
+      const dx = pLast.x - pFirst.x;
+      const dy = pLast.y - pFirst.y;
+      const len = Math.hypot(dx, dy);
+      const angle = Math.atan2(dy, dx);
+      const cx = (pFirst.x + pLast.x) / 2;
+      const cy = (pFirst.y + pLast.y) / 2;
+
+      // Local offsets along plate axis
+      const localHoles = pDef.h.map(hi => {
+        const hp = holes[hi];
+        const rx = hp.x - cx;
+        const ry = hp.y - cy;
+        const cos = Math.cos(-angle), sin = Math.sin(-angle);
+        return {
+          holeIdx: hi,
+          lx: rx * cos - ry * sin,
+          ly: rx * sin + ry * cos
+        };
+      });
+
+      return {
+        cx, cy,
+        vx: 0, vy: 0,
+        angle,
+        angVel: 0,
+        len: len + 48,
+        w: pDef.w,
+        mat: pDef.mat,
+        z: pDef.z,
+        localHoles,
+        state: 'fixed', // 'fixed' | 'swing' | 'falling' | 'gone'
+        pivotHoleIdx: null,
+        pivotLocal: null
+      };
+    }
+
+    function loadLevel(idx) {
+      levelIdx = idx;
+      const lv = LEVELS[idx];
+      holes = lv.holes.map(h => ({ x: h.x, y: h.y, extra: false }));
+      const boltColors = ['#fde047', '#38bdf8', '#fb7185', '#4ade80', '#c084fc'];
+      bolts = lv.bolts.map((hi, i) => ({
+        id: i,
+        holeIdx: hi,
+        color: boltColors[i % boltColors.length],
+        spin: 0
+      }));
+      plates = lv.plates.map(buildPlateGeometry).sort((a, b) => a.z - b.z);
+      particles = [];
+      selectedBoltId = null;
+      moves = 0;
+      boostersLeft = 1;
+      history = [];
+      won = false;
+
+      document.getElementById('levelBadge').textContent = `මට්ටම ${idx + 1}`;
+      document.getElementById('boosterLeftText').textContent = boostersLeft;
+      document.getElementById('winModal').classList.add('hidden');
+      setStatus('බෝල්ට් එකක් තෝරා හිස් සිදුරකට මාරු කරන්න.');
+      renderLevelSelector();
+      updateCounters();
+      resizeCanvas();
+    }
+
+    function saveHistory() {
+      history.push({
+        holes: holes.map(h => ({ ...h })),
+        bolts: bolts.map(b => ({ ...b })),
+        plates: plates.map(p => ({
+          ...p,
+          localHoles: p.localHoles.map(lh => ({ ...lh })),
+          pivotLocal: p.pivotLocal ? { ...p.pivotLocal } : null
+        })),
+        moves,
+        boostersLeft
+      });
+    }
+
+    function undo() {
+      if (won || !history.length) {
+        setStatus('ආපසු යාමට පියවර නැත.', 'text-amber-300');
+        return;
+      }
+      sfx.pick();
+      const snap = history.pop();
+      holes = snap.holes;
+      bolts = snap.bolts;
+      plates = snap.plates;
+      moves = snap.moves;
+      boostersLeft = snap.boostersLeft;
+      selectedBoltId = null;
+      document.getElementById('boosterLeftText').textContent = boostersLeft;
+      updateCounters();
+      setStatus('අවසාන පියවර ආපසු ගත්තා.');
+    }
+
+    function addExtraHole() {
+      if (won) return;
+      if (boostersLeft <= 0) {
+        sfx.err();
+        setStatus('මෙම මට්ටමේ අමතර සිදුරු ඉවරයි!', 'text-rose-300');
+        return;
+      }
+      // Find an open bottom slot
+      const candidates = [
+        { x: 60, y: 465 }, { x: 440, y: 465 },
+        { x: 250, y: 470 }, { x: 60, y: 120 }, { x: 440, y: 120 }
+      ];
+      const spot = candidates.find(c => !holes.some(h => Math.hypot(h.x - c.x, h.y - c.y) < 38));
+      if (!spot) return;
+      saveHistory();
+      holes.push({ x: spot.x, y: spot.y, extra: true });
+      boostersLeft--;
+      sfx.drill();
+      spawnSparks(spot.x, spot.y, '#34d399', 14);
+      document.getElementById('boosterLeftText').textContent = boostersLeft;
+      setStatus('අලුත් සිදුරක් එකතු කළා! ➕', 'text-emerald-300');
+    }
+
+    function getPlateWorldHole(p, lh) {
+      const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
+      return {
+        x: p.cx + lh.lx * cos - lh.ly * sin,
+        y: p.cy + lh.lx * sin + lh.ly * cos
+      };
+    }
+
+    function isHoleOccupied(holeIdx) {
+      return bolts.some(b => b.holeIdx === holeIdx);
+    }
+
+    // Distance from a world point (px, py) to a plate's rounded-bar capsule body.
+    // Returns { hit, nx, ny, dist, cx, cy } where (nx, ny) points FROM bolt TO plate.
+    function plateCapsuleCollision(px, py, p, radius = BOLT_R) {
+      const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
+      const halfSeg = Math.max(0, (p.len - p.w) / 2);
+      const ax = p.cx - cos * halfSeg, ay = p.cy - sin * halfSeg;
+      const bx = p.cx + cos * halfSeg, by = p.cy + sin * halfSeg;
+
+      const abx = bx - ax, aby = by - ay;
+      const abLenSq = abx * abx + aby * aby;
+      let t = abLenSq > 0 ? ((px - ax) * abx + (py - ay) * aby) / abLenSq : 0.5;
+      t = Math.max(0, Math.min(1, t));
+
+      const closestX = ax + t * abx;
+      const closestY = ay + t * aby;
+      const dx = closestX - px;
+      const dy = closestY - py;
+      const dist = Math.hypot(dx, dy);
+      const minDist = p.w / 2 + radius;
+
+      if (dist < minDist) {
+        const nx = dist > 0.0001 ? dx / dist : 0;
+        const ny = dist > 0.0001 ? dy / dist : -1;
+        return { hit: true, nx, ny, pen: minDist - dist, contactX: px + nx * radius, contactY: py + ny * radius };
+      }
+      return { hit: false, nx: 0, ny: 0, pen: 0, contactX: px, contactY: py };
+    }
+
+    // Is an empty hole blocked by the solid body of a plate (not aligned with any cut-out hole)?
+    function isHoleBlockedByPlate(holeIdx) {
+      const h = holes[holeIdx];
+      for (const p of plates) {
+        if (p.state === 'gone' || p.state === 'falling') continue;
+        // If aligned with one of this plate's own cut-out holes, it's usable!
+        const aligned = p.localHoles.some(lh => {
+          const wp = getPlateWorldHole(p, lh);
+          return Math.hypot(wp.x - h.x, wp.y - h.y) < 12;
+        });
+        if (aligned) continue;
+        // Otherwise check if the solid plate body covers this hole
+        const col = plateCapsuleCollision(h.x, h.y, p, HOLE_R * 0.65);
+        if (col.hit) return true;
+      }
+      return false;
+    }
+
+    let lastClinkTime = 0;
+    function maybeClink(x, y) {
+      const now = performance.now();
+      if (now - lastClinkTime > 120) {
+        sfx.clink();
+        spawnSparks(x, y, '#fde68a', 4);
+        lastClinkTime = now;
+      }
+    }
+
+    // Recompute which plates are fixed, swinging (1 bolt), or falling (0 bolts)
+    function updatePlateStates() {
+      let droppedAny = false;
+      plates.forEach(p => {
+        if (p.state === 'falling' || p.state === 'gone') return;
+
+        // Which bolts currently pass through this plate's holes?
+        const holding = [];
+        p.localHoles.forEach(lh => {
+          const wp = getPlateWorldHole(p, lh);
+          const nearBolt = bolts.find(b => {
+            const bh = holes[b.holeIdx];
+            return Math.hypot(bh.x - wp.x, bh.y - wp.y) < 12;
+          });
+          if (nearBolt) holding.push({ bolt: nearBolt, lh });
+        });
+
+        if (holding.length >= 2) {
+          p.state = 'fixed';
+          p.angVel = 0;
+          p.pivotHoleIdx = null;
+          p.pivotLocal = null;
+        } else if (holding.length === 1) {
+          if (p.state !== 'swing') {
+            p.state = 'swing';
+            p.pivotHoleIdx = holding[0].bolt.holeIdx;
+            p.pivotLocal = holding[0].lh;
+            // Give a gentle initial kick so gravity feels alive
+            p.angVel = (holding[0].lh.lx > 0 ? -0.025 : 0.025);
+          }
+        } else {
+          p.state = 'falling';
+          p.vy = 1.5;
+          p.vx = (Math.random() - 0.5) * 2.2;
+          p.angVel = (Math.random() - 0.5) * 0.09;
+          spawnSparks(p.cx, p.cy, '#fbbf24', 18);
+          droppedAny = true;
+        }
+      });
+
+      if (droppedAny) sfx.drop();
+      updateCounters();
+    }
+
+    function spawnSparks(x, y, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 1,
+          life: 1,
+          color,
+          r: 2 + Math.random() * 3
+        });
+      }
+    }
+
+    function updateCounters() {
+      document.getElementById('movesText').textContent = moves;
+      const left = plates.filter(p => p.state !== 'falling' && p.state !== 'gone').length;
+      document.getElementById('platesLeftText').textContent = left;
+
+      if (left === 0 && !won) {
+        won = true;
+        const par = LEVELS[levelIdx].par;
+        const stars = moves <= par ? 3 : moves <= par + 3 ? 2 : 1;
+        saveStars(levelIdx, stars);
+        sfx.win();
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+        }
+        renderLevelSelector();
+        setTimeout(() => {
+          document.getElementById('winMsg').textContent = `පියවර ${moves}කින් සියලුම තහඩු ගැලෙව්වා! (ඉලක්කය: ${par})`;
+          document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+          document.getElementById('winNextBtn').textContent = levelIdx < LEVELS.length - 1 ? 'ඊළඟ මට්ටම →' : 'මුලට යන්න';
+          document.getElementById('winModal').classList.remove('hidden');
+        }, 600);
+      }
+    }
+
+    function updateHeader() {
+      const sum = Object.values(bestStars).reduce((a, b) => a + b, 0);
+      document.getElementById('totalStarsText').textContent = `${sum} / ${LEVELS.length * 3}`;
+    }
+
+    function renderLevelSelector() {
+      const box = document.getElementById('levelSelector');
+      box.innerHTML = '';
+      LEVELS.forEach((_, i) => {
+        const s = bestStars[i] || 0;
+        const active = i === levelIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-press px-2.5 py-1 rounded-xl text-xs font-extrabold border ${
+          active
+            ? 'bg-amber-400 text-slate-950 border-amber-200'
+            : s > 0
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+              : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+        }`;
+        btn.textContent = `${i + 1}${s > 0 ? '⭐' : ''}`;
+        btn.addEventListener('click', () => { sfx.pick(); loadLevel(i); });
+        box.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // PHYSICS & RENDER LOOP
+    // =========================================================================
+    function stepPhysics() {
+      const gravity = 0.42;
+      plates.forEach(p => {
+        if (p.state === 'swing' && p.pivotLocal) {
+          const pv = holes[p.pivotHoleIdx];
+          const prevAngle = p.angle;
+          const prevCx = p.cx;
+          const prevCy = p.cy;
+
+          const rx = p.cx - pv.x;
+          const torque = rx * 0.00055;
+          p.angVel += torque;
+          p.angVel *= 0.96;
+          p.angle += p.angVel;
+
+          // Keep pivotLocal pinned strictly to the pivot bolt
+          const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
+          p.cx = pv.x - (p.pivotLocal.lx * cos - p.pivotLocal.ly * sin);
+          p.cy = pv.y - (p.pivotLocal.lx * sin + p.pivotLocal.ly * cos);
+
+          // Check collision against every OTHER bolt (cannot swing through bolts!)
+          for (const b of bolts) {
+            if (b.holeIdx === p.pivotHoleIdx) continue;
+            const bh = holes[b.holeIdx];
+            const col = plateCapsuleCollision(bh.x, bh.y, p, BOLT_R - 1);
+            if (col.hit) {
+              // Ignore if this bolt sits inside one of the plate's own cut-out holes
+              const inOwnHole = p.localHoles.some(lh => {
+                const wp = getPlateWorldHole(p, lh);
+                return Math.hypot(wp.x - bh.x, wp.y - bh.y) < 12;
+              });
+              if (inOwnHole) continue;
+
+              // Revert swing step and bounce lightly
+              p.angle = prevAngle;
+              p.cx = prevCx;
+              p.cy = prevCy;
+              if (Math.abs(p.angVel) > 0.008) maybeClink(col.contactX, col.contactY);
+              p.angVel *= -0.35;
+              break;
+            }
+          }
+        } else if (p.state === 'falling') {
+          p.vy += gravity;
+          p.vx *= 0.992;
+          p.angVel *= 0.985;
+          p.cx += p.vx;
+          p.cy += p.vy;
+          p.angle += p.angVel;
+
+          // Collide falling plate against every bolt on the board (realistic blocking!)
+          for (const b of bolts) {
+            const bh = holes[b.holeIdx];
+            const col = plateCapsuleCollision(bh.x, bh.y, p, BOLT_R - 1);
+            if (col.hit) {
+              // Push plate out along collision normal so it cannot pass through the bolt
+              p.cx += col.nx * col.pen;
+              p.cy += col.ny * col.pen;
+
+              // Normal velocity along collision direction
+              const vn = p.vx * col.nx + p.vy * col.ny;
+              if (vn < 0) {
+                const restitution = 0.28;
+                const j = -(1 + restitution) * vn;
+                p.vx += col.nx * j;
+                p.vy += col.ny * j;
+
+                // Slight torque based on lever arm from center of mass so plate tips realistically off bolts
+                const rpx = col.contactX - p.cx;
+                const rpy = col.contactY - p.cy;
+                const cross = rpx * col.ny - rpy * col.nx;
+                p.angVel += cross * 0.00055 * Math.min(8, Math.abs(j));
+
+                // Friction when sliding/resting on top of a bolt
+                const tx = -col.ny, ty = col.nx;
+                const vt = p.vx * tx + p.vy * ty;
+                p.vx -= tx * vt * 0.08;
+                p.vy -= ty * vt * 0.08;
+
+                if (Math.abs(vn) > 1.2) maybeClink(col.contactX, col.contactY);
+              }
+            }
+          }
+
+          // Keep from exiting sideways too far if bouncing off side bolts
+          if (p.cy > VH + 240) p.state = 'gone';
+        }
+      });
+
+      bolts.forEach(b => {
+        if (b.id === selectedBoltId) b.spin += 0.14;
+      });
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.14;
+        pt.life -= 0.025;
+        if (pt.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawBoard() {
+      // Scale virtual (500x520) -> actual canvas size
+      const dpr = window.devicePixelRatio || 1;
+      const cw = canvas.width / dpr;
+      const ch = canvas.height / dpr;
+      const scale = Math.min(cw / VW, ch / VH);
+      const offX = (cw - VW * scale) / 2;
+      const offY = (ch - VH * scale) / 2;
+
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Industrial workbench background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, ch);
+      bgGrad.addColorStop(0, '#1e293b');
+      bgGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.translate(offX, offY);
+      ctx.scale(scale, scale);
+
+      // Subtle board panel frame
+      drawRoundedRect(24, 58, VW - 48, VH - 78, 28);
+      ctx.fillStyle = '#253349';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.stroke();
+
+      // Background holes
+      holes.forEach((h, idx) => {
+        const occ = isHoleOccupied(idx);
+        const blocked = !occ && isHoleBlockedByPlate(idx);
+        const canTarget = selectedBoltId !== null && !occ && !blocked;
+
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, HOLE_R + (canTarget ? 4 : 0), 0, Math.PI * 2);
+        ctx.fillStyle = canTarget
+          ? 'rgba(52, 211, 153, 0.26)'
+          : (selectedBoltId !== null && blocked)
+            ? 'rgba(244, 63, 94, 0.16)'
+            : 'rgba(15, 23, 42, 0.3)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, HOLE_R - 1, 0, Math.PI * 2);
+        ctx.fillStyle = '#090f1d';
+        ctx.fill();
+        ctx.lineWidth = canTarget ? 3 : 2;
+        ctx.strokeStyle = canTarget
+          ? '#34d399'
+          : (selectedBoltId !== null && blocked)
+            ? '#f43f5e'
+            : h.extra ? '#10b981' : '#475569';
+        ctx.stroke();
+      });
+
+      // Plates
+      plates.forEach(p => {
+        if (p.state === 'gone') return;
+        const m = MATERIALS[p.mat];
+        ctx.save();
+        ctx.translate(p.cx, p.cy);
+        ctx.rotate(p.angle);
+
+        // Drop shadow
+        ctx.save();
+        ctx.translate(0, 7);
+        drawRoundedRect(-p.len / 2, -p.w / 2, p.len, p.w, p.w / 2);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+        ctx.fill();
+        ctx.restore();
+
+        // Plate body gradient
+        const grad = ctx.createLinearGradient(0, -p.w / 2, 0, p.w / 2);
+        grad.addColorStop(0, m.c1);
+        grad.addColorStop(1, m.c2);
+        drawRoundedRect(-p.len / 2, -p.w / 2, p.len, p.w, p.w / 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = m.edge;
+        ctx.stroke();
+
+        // Subtle brushed sheen line
+        ctx.beginPath();
+        ctx.moveTo(-p.len / 2 + 24, -p.w / 2 + 7);
+        ctx.lineTo(p.len / 2 - 24, -p.w / 2 + 7);
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Cut-out bolt holes on plate
+        p.localHoles.forEach(lh => {
+          ctx.beginPath();
+          ctx.arc(lh.lx, lh.ly, HOLE_R - 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#090f1d';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = m.rivet;
+          ctx.stroke();
+        });
+
+        ctx.restore();
+      });
+
+      // Bolts (drawn on top so they're always tappable)
+      bolts.forEach(b => {
+        const h = holes[b.holeIdx];
+        const isSel = b.id === selectedBoltId;
+        const r = isSel ? BOLT_R + 3.5 : BOLT_R;
+
+        ctx.save();
+        ctx.translate(h.x, h.y - (isSel ? 5 : 0));
+
+        if (isSel) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r + 6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.fill();
+        }
+
+        // Bolt head outer ring
+        const bg = ctx.createRadialGradient(-4, -4, 2, 0, 0, r);
+        bg.addColorStop(0, '#ffffff');
+        bg.addColorStop(0.32, b.color);
+        bg.addColorStop(1, '#1e293b');
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = isSel ? '#38bdf8' : '#0f172a';
+        ctx.stroke();
+
+        // Cross screw slot
+        ctx.rotate(b.spin);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-7, 0); ctx.lineTo(7, 0);
+        ctx.moveTo(0, -7); ctx.lineTo(0, 7);
+        ctx.stroke();
+
+        ctx.restore();
+      });
+
+      // Particles
+      particles.forEach(pt => {
+        ctx.globalAlpha = Math.max(0, pt.life);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+    }
+
+    function loop() {
+      stepPhysics();
+      drawBoard();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, rect.width * dpr);
+      canvas.height = Math.max(1, rect.height * dpr);
+    }
+
+    function getVirtualCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const scale = Math.min(rect.width / VW, rect.height / VH);
+      const offX = (rect.width - VW * scale) / 2;
+      const offY = (rect.height - VH * scale) / 2;
+      return {
+        x: (clientX - rect.left - offX) / scale,
+        y: (clientY - rect.top - offY) / scale
+      };
+    }
+
+    function handlePointer(e) {
+      if (won) return;
+      const pt = getVirtualCoords(e.clientX, e.clientY);
+
+      // 1. Did player tap a bolt?
+      const hitBolt = bolts.find(b => {
+        const h = holes[b.holeIdx];
+        return Math.hypot(h.x - pt.x, h.y - pt.y) <= BOLT_R + 12;
+      });
+      if (hitBolt) {
+        if (selectedBoltId === hitBolt.id) {
+          selectedBoltId = null;
+          setStatus('බෝල්ට් එකක් තෝරා හිස් සිදුරකට මාරු කරන්න.');
+        } else {
+          selectedBoltId = hitBolt.id;
+          sfx.pick();
+          setStatus('දැන් කොළ පාටින් පෙන්වන හිස් සිදුරක් ඔබන්න!', 'text-emerald-300');
+        }
+        return;
+      }
+
+      // 2. Did player tap an empty hole while a bolt is selected?
+      if (selectedBoltId !== null) {
+        const holeIdx = holes.findIndex((h, idx) =>
+          !isHoleOccupied(idx) && Math.hypot(h.x - pt.x, h.y - pt.y) <= HOLE_R + 14
+        );
+        if (holeIdx !== -1) {
+          if (isHoleBlockedByPlate(holeIdx)) {
+            sfx.err();
+            setStatus('එම සිදුර තහඩුවකින් වැසී ඇත! කොළ පාට සිදුරක් තෝරන්න.', 'text-rose-300');
+            return;
+          }
+          saveHistory();
+          const b = bolts.find(x => x.id === selectedBoltId);
+          b.holeIdx = holeIdx;
+          moves++;
+          selectedBoltId = null;
+          sfx.place();
+          spawnSparks(holes[holeIdx].x, holes[holeIdx].y, '#38bdf8', 8);
+          updatePlateStates();
+          setStatus('හොඳ පියවරක්! ඉතිරි තහඩුත් ගලවන්න.');
+        } else {
+          selectedBoltId = null;
+          setStatus('හිස් සිදුරක් මත ක්ලික් කරන්න.', 'text-amber-300');
+        }
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    canvas.addEventListener('pointerdown', handlePointer);
+    window.addEventListener('resize', resizeCanvas);
+
+    document.getElementById('soundBtn').addEventListener('click', () => {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) sfx.pick();
+    });
+    document.getElementById('undoBtn').addEventListener('click', undo);
+    document.getElementById('extraHoleBtn').addEventListener('click', addExtraHole);
+    document.getElementById('resetBtn').addEventListener('click', () => { sfx.pick(); loadLevel(levelIdx); });
+    document.getElementById('winReplayBtn').addEventListener('click', () => { sfx.pick(); loadLevel(levelIdx); });
+    document.getElementById('winNextBtn').addEventListener('click', () => {
+      sfx.pick();
+      loadLevel(levelIdx < LEVELS.length - 1 ? levelIdx + 1 : 0);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeader();
+      loadLevel(0);
+      if (rafId) cancelAnimationFrame(rafId);
+      loop();
+    });
+  </script>
+</body>
+</html>
