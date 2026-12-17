@@ -365,6 +365,32 @@
             color: #04101c;
         }
         .games-fullscreen-btn:hover { filter: brightness(1.08); }
+        .game-switcher-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .game-switch-btn {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .game-switch-btn:hover {
+            border-color: #38bdf8;
+        }
+        .game-switch-btn.active {
+            background: linear-gradient(135deg, #22d3ee, #6366f1);
+            border-color: #67e8f9;
+            color: #04101c;
+            font-weight: 800;
+        }
 
         .big-res-btn span.icon {
             font-size: 1.5rem;
@@ -661,12 +687,20 @@
 
         <div id="sec-games" class="section-panel">
             <div class="games-header-row">
-                <div class="section-heading" style="margin-bottom:0;">🧠 බුද්ධි උයන PRO — තර්කන හා ප්‍රහේලිකා ක්‍රීඩා</div>
-                <a class="games-fullscreen-btn" href="buddhi_uyana_logic_games.html" target="_blank" rel="noopener noreferrer">
+                <div id="activeGameHeading" class="section-heading" style="margin-bottom:0;">🧠 බුද්ධි උයන PRO — තර්කන හා ප්‍රහේලිකා ක්‍රීඩා</div>
+                <a id="activeGameFullscreen" class="games-fullscreen-btn" href="buddhi_uyana_logic_games.html" target="_blank" rel="noopener noreferrer">
                     ↗ Full Screen
                 </a>
             </div>
-            <p class="empty-msg" style="margin-bottom:12px;">
+            <div class="game-switcher-row">
+                <button type="button" id="gameTab-buddhi" class="game-switch-btn active" onclick="switchLogicGame('buddhi')">
+                    🧠 බුද්ධි උයන PRO (ක්‍රීඩා 4ක්)
+                </button>
+                <button type="button" id="gameTab-bolt" class="game-switch-btn" onclick="switchLogicGame('bolt')">
+                    🔩 බෝල්ට් මාස්ටර් (Screw Puzzle)
+                </button>
+            </div>
+            <p id="activeGameDesc" class="empty-msg" style="margin-bottom:12px;">
                 06–11 ශ්‍රේණි සඳහා: සයිබර් රොබෝ, මායා සංඛ්‍යා කොටුව (Sudoku), ක්වොන්ටම් නළ සහ කේත/Binary ප්‍රහේලිකා.
             </p>
             <div class="games-frame-wrap">
@@ -1006,6 +1040,39 @@
                 if (frame && !frame.getAttribute("src")) {
                     frame.setAttribute("src", frame.getAttribute("data-src") || "buddhi_uyana_logic_games.html");
                 }
+            }
+        }
+
+        function switchLogicGame(gameKey) {
+            const gamesMap = {
+                buddhi: {
+                    src: "buddhi_uyana_logic_games.html",
+                    title: "🧠 බුද්ධි උයන PRO — තර්කන හා ප්‍රහේලිකා ක්‍රීඩා",
+                    desc: "06–11 ශ්‍රේණි සඳහා: සයිබර් රොබෝ, මායා සංඛ්‍යා කොටුව (Sudoku), ක්වොන්ටම් නළ සහ කේත/Binary ප්‍රහේලිකා."
+                },
+                bolt: {
+                    src: "bolt_master_screw_puzzle.html",
+                    title: "🔩 බෝල්ට් මාස්ටර් — තහඩු ගැලවීමේ ප්‍රහේලිකාව",
+                    desc: "නිවැරදි පිළිවෙළට ඇණ ගලවා තහඩු පහතට දමන්න — ඇණ හරහා තහඩු යන්නේ නැත!"
+                }
+            };
+            const selected = gamesMap[gameKey];
+            if (!selected) return;
+
+            document.getElementById("gameTab-buddhi")?.classList.toggle("active", gameKey === "buddhi");
+            document.getElementById("gameTab-bolt")?.classList.toggle("active", gameKey === "bolt");
+
+            const heading = document.getElementById("activeGameHeading");
+            const desc = document.getElementById("activeGameDesc");
+            const fullBtn = document.getElementById("activeGameFullscreen");
+            const frame = document.getElementById("buddhiGamesFrame");
+
+            if (heading) heading.innerText = selected.title;
+            if (desc) desc.innerText = selected.desc;
+            if (fullBtn) fullBtn.setAttribute("href", selected.src);
+            if (frame) {
+                frame.setAttribute("title", selected.title);
+                frame.setAttribute("src", selected.src);
             }
         }
 
