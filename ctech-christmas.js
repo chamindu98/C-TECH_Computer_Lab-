@@ -1,46 +1,11 @@
 (() => {
-    const STORAGE_KEY = "ctech_snow_enabled_2026";
+    const STORAGE_KEY = "ctech_snow_only_2026";
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isSmallScreen = window.innerWidth < 700;
 
-    // 1. Festive styles inject කිරීම
     const style = document.createElement("style");
-    style.id = "ctech-christmas-style";
+    style.id = "ctech-snow-style";
     style.textContent = `
-        .ctech-xmas-banner {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 9px 16px;
-            margin: 12px auto 0;
-            width: min(1150px, calc(100% - 28px));
-            border-radius: 999px;
-            border: 1px solid rgba(255, 215, 102, 0.38);
-            background: linear-gradient(90deg, rgba(185, 28, 28, 0.24), rgba(15, 118, 110, 0.22), rgba(185, 28, 28, 0.24));
-            color: #fff7ed;
-            font-size: 0.84rem;
-            font-weight: 700;
-            box-shadow: 0 0 24px rgba(255, 215, 102, 0.14);
-            position: relative;
-            z-index: 5;
-        }
-        .ctech-xmas-banner .xmas-close {
-            background: rgba(255, 255, 255, 0.12);
-            border: none;
-            color: #fff;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 13px;
-            line-height: 1;
-        }
-        .ctech-xmas-frame {
-            border-color: rgba(255, 215, 102, 0.4) !important;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45), 0 0 45px rgba(255, 78, 78, 0.12) !important;
-        }
         #ctech-snow-canvas {
             position: fixed;
             inset: 0;
@@ -60,9 +25,9 @@
             z-index: 9995;
             padding: 9px 14px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 215, 102, 0.48);
-            background: rgba(9, 17, 38, 0.92);
-            color: #fef3c7;
+            border: 1px solid rgba(66, 232, 255, 0.35);
+            background: rgba(9, 17, 38, 0.9);
+            color: #f0f9ff;
             font-family: inherit;
             font-size: 0.78rem;
             font-weight: 800;
@@ -76,40 +41,17 @@
             border-color: #42e8ff;
         }
         @media print {
-            #ctech-snow-canvas, .ctech-snow-toggle, .ctech-xmas-banner { display: none !important; }
+            #ctech-snow-canvas, .ctech-snow-toggle { display: none !important; }
         }
     `;
     document.head.appendChild(style);
 
-    // 2. Main container එකට festive accent එක දීම
-    const container = document.querySelector(".web-container, .admin-wrapper .admin-card, .dashboard-wrapper") || document.body;
-    if (container !== document.body) {
-        container.classList.add("ctech-xmas-frame");
-    }
-
-    // 3. Top festive strip
-    if (document.querySelector(".web-container") && !document.getElementById("ctechXmasBanner")) {
-        const banner = document.createElement("div");
-        banner.id = "ctechXmasBanner";
-        banner.className = "ctech-xmas-banner";
-        banner.innerHTML = `
-            <span>🎄 සුබ නත්තලක් &amp; සුබ 2027ක්! — C-TECH Smart ICT December Edition</span>
-            <button type="button" class="xmas-close" title="සඟවන්න" aria-label="Close banner">&times;</button>
-        `;
-        banner.querySelector(".xmas-close").addEventListener("click", () => banner.remove());
-        const webContainer = document.querySelector(".web-container");
-        const navBar = webContainer.querySelector(".main-tab-bar");
-        if (navBar) webContainer.insertBefore(banner, navBar);
-    }
-
-    // 4. Snow Canvas (තරු නැතුව හිම පමණයි)
     const canvas = document.createElement("canvas");
     canvas.id = "ctech-snow-canvas";
     document.body.appendChild(canvas);
     const ctx = canvas.getContext("2d");
 
     const snowCount = isSmallScreen ? 35 : 75;
-
     const flakes = Array.from({ length: snowCount }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
@@ -154,7 +96,6 @@
         rafId = requestAnimationFrame(drawSnow);
     }
 
-    // 5. Toggle Button
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "ctech-snow-toggle";
