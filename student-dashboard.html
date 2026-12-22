@@ -545,6 +545,25 @@
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
             transform: translateY(-2px);
         }
+        .big-btn.tile-reminders {
+    background: linear-gradient(135deg, #ff7a45, #ff4ecd);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 30px rgba(255, 78, 205, 0.22);
+}
+
+.big-btn.tile-chat {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 30px rgba(16, 185, 129, 0.22);
+}
+
+.big-btn.active-tab {
+    outline: 3px solid #ffffff;
+    box-shadow: 0 0 28px rgba(66, 232, 255, 0.55);
+    transform: translateY(-3px);
+}
 
         @media (max-width: 820px) {
             .quick-launch-grid {
@@ -657,13 +676,14 @@
                 <span class="icon">🧠</span>
                 <span>Logic Games</span>
             </button>
-            <button type="button" id="nav-reminders" class="nav-btn" onclick="openSection('reminders')">
-                 <span class="icon">⏰</span>
-                 <span>Reminders</span>
+            <button type="button" id="bigBtn-reminders" class="big-btn tile-reminders" onclick="openSection('reminders')">
+                <span class="tile-icon">⏰</span>
+                <span>Reminders</span>
             </button>
-            <button type="button" id="nav-chat" class="nav-btn" onclick="openSection('chat')">
-                <span class="icon">💬 </span>
-                <span> Grade Chat</span>
+
+            <button type="button" id="bigBtn-chat" class="big-btn tile-chat" onclick="openSection('chat')">
+                <span class="tile-icon">💬</span>
+                <span>Grade Chat</span>
             </button>
         </div>
 
