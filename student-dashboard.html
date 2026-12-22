@@ -657,6 +657,8 @@
                 <span class="icon">🧠</span>
                 <span>Logic Games</span>
             </button>
+            <button type="button" id="nav-reminders" class="nav-btn" onclick="openSection('reminders')">⏰ Reminders</button>
+            <button type="button" id="nav-chat" class="nav-btn" onclick="openSection('chat')">💬 Grade Chat</button>
         </div>
 
         <!-- Sections -->
@@ -708,6 +710,43 @@
             </div>
         </div>
     </div>
+    <!-- Reminders Section -->
+<section id="sec-reminders" class="dashboard-section">
+    <div class="item-card">
+        <div class="item-title">⏰ මගේ Reminders</div>
+        <div class="item-meta" style="margin-top:4px;">පන්ති වැඩ, assignments සහ revision මතක් කිරීම්</div>
+
+        <form id="reminderForm" onsubmit="addStudentReminder(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <input type="text" id="remTextInput" placeholder="උදා: Logic Gates past paper එක කරන්න" required style="flex:2;min-width:190px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;">
+            <input type="datetime-local" id="remTimeInput" style="flex:1;min-width:170px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;">
+            <button type="submit" class="action-link-btn">➕ Add</button>
+        </form>
+
+        <div id="remindersList" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+</section>
+
+<!-- Grade Chat Section -->
+<section id="sec-chat" class="dashboard-section">
+    <div class="item-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+                <div class="item-title">💬 <span id="chatGradeTitle">ශ්‍රේණියේ Chat Room</span></div>
+                <div class="item-meta">ඔබගේ ශ්‍රේණියේ යාළුවන් සමඟ පමණක් සජීවීව කතා කරන්න</div>
+            </div>
+            <span id="chatRoomBadge" class="item-meta" style="padding:4px 10px;border-radius:999px;background:rgba(66,232,255,.12);color:#42e8ff;">Live</span>
+        </div>
+
+        <div id="gradeChatMessages" style="margin-top:12px;height:300px;overflow-y:auto;padding:12px;border-radius:14px;background:rgba(4,9,22,.78);border:1px solid rgba(66,232,255,.18);display:flex;flex-direction:column;gap:8px;">
+            <p class="empty-msg">Messages load වෙමින් පවතී...</p>
+        </div>
+
+        <form id="gradeChatForm" onsubmit="sendGradeChatMessage(event)" style="display:flex;gap:8px;margin-top:10px;">
+            <input type="text" id="chatMessageInput" maxlength="300" placeholder="පණිවිඩයක් ලියන්න..." required style="flex:1;padding:11px 13px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;">
+            <button type="submit" class="action-link-btn">Send ➔</button>
+        </form>
+    </div>
+</section>
 
     <!-- Bottom Navigation -->
     <nav id="bottomNavBar" class="bottom-nav">
@@ -1228,10 +1267,176 @@
             originalLogoutStudent();
         };
 
+
+        let remindersRef = null;
+        let chatRef = null;
+        let lastChatGradeKey = "";
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getGradeChatKey(grade) {
+            return String(grade || "General")
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_|_$/g, "") || "general";
+        }
+
+        // ---------------- PERSONAL REMINDERS ----------------
+        function listenStudentReminders() {
+            if (!activeStudent || !activeStudent.index) return;
+            const sid = String(activeStudent.index).trim().toUpperCase();
+            if (remindersRef) remindersRef.off();
+
+            remindersRef = db.ref("student_reminders/" + sid);
+            remindersRef.on("value", (snap) => {
+                const box = document.getElementById("remindersList");
+                if (!box) return;
+
+                if (!snap.exists()) {
+                    box.innerHTML = `<p class="empty-msg">තවම reminders එකතු කර නැත.</p>`;
+                    return;
+                }
+
+                const raw = snap.val() || {};
+                const items = Object.keys(raw)
+                    .map(key => ({ id: key, ...raw[key] }))
+                    .sort((a, b) => Number(a.done) - Number(b.done) || (b.createdAt || 0) - (a.createdAt || 0));
+
+                box.innerHTML = items.map(item => {
+                    const dueText = item.dueAt
+                        ? new Date(item.dueAt).toLocaleString("si-LK", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                        : "";
+                    return `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.85);border:1px solid #334155;">
+                            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
+                                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleReminderDone('${escapeHtml(item.id)}', this.checked)">
+                                <div>
+                                    <div style="font-size:.9rem;font-weight:700;${item.done ? "text-decoration:line-through;color:#64748b;" : "color:#fff;"}">${escapeHtml(item.text)}</div>
+                                    ${dueText ? `<div style="font-size:.75rem;color:#42e8ff;">⏰ ${escapeHtml(dueText)}</div>` : ""}
+                                </div>
+                            </label>
+                            <button type="button" onclick="deleteStudentReminder('${escapeHtml(item.id)}')" style="background:rgba(255,71,87,.16);color:#ff6b81;border:1px solid #ff4757;padding:5px 9px;border-radius:8px;cursor:pointer;font-size:.78rem;">Delete</button>
+                        </div>
+                    `;
+                }).join("");
+            });
+        }
+
+        function addStudentReminder(e) {
+            e.preventDefault();
+            if (!activeStudent || !activeStudent.index) return;
+
+            const textInput = document.getElementById("remTextInput");
+            const timeInput = document.getElementById("remTimeInput");
+            const text = (textInput.value || "").trim();
+            if (!text) return;
+
+            const sid = String(activeStudent.index).trim().toUpperCase();
+            db.ref("student_reminders/" + sid).push({
+                text: text,
+                dueAt: timeInput.value || "",
+                done: false,
+                createdAt: firebase.database.ServerValue.TIMESTAMP
+            }).then(() => {
+                textInput.value = "";
+                timeInput.value = "";
+            });
+        }
+
+        function toggleReminderDone(remId, done) {
+            if (!activeStudent || !activeStudent.index) return;
+            const sid = String(activeStudent.index).trim().toUpperCase();
+            db.ref("student_reminders/" + sid + "/" + remId).update({ done: Boolean(done) });
+        }
+
+        function deleteStudentReminder(remId) {
+            if (!activeStudent || !activeStudent.index) return;
+            const sid = String(activeStudent.index).trim().toUpperCase();
+            db.ref("student_reminders/" + sid + "/" + remId).remove();
+        }
+
+        // ---------------- GRADE CHAT ROOM ----------------
+        function listenGradeChat() {
+            if (!activeStudent) return;
+            const gradeLabel = activeStudent.grade || "General";
+            const gradeKey = getGradeChatKey(gradeLabel);
+
+            const titleEl = document.getElementById("chatGradeTitle");
+            const badgeEl = document.getElementById("chatRoomBadge");
+            if (titleEl) titleEl.innerText = `${gradeLabel} Chat Room`;
+            if (badgeEl) badgeEl.innerText = gradeKey.toUpperCase();
+
+            if (gradeKey === lastChatGradeKey && chatRef) return;
+            if (chatRef) chatRef.off();
+            lastChatGradeKey = gradeKey;
+
+            chatRef = db.ref("grade_chats/" + gradeKey).limitToLast(60);
+            chatRef.on("value", (snap) => {
+                const box = document.getElementById("gradeChatMessages");
+                if (!box) return;
+
+                if (!snap.exists()) {
+                    box.innerHTML = `<p class="empty-msg">මෙම ශ්‍රේණියේ තවම පණිවිඩ නැත. පළමු පණිවිඩය ඔබ යවන්න!</p>`;
+                    return;
+                }
+
+                const raw = snap.val() || {};
+                const msgs = Object.keys(raw).map(k => ({ id: k, ...raw[k] }));
+                const myId = String(activeStudent.index || "").toUpperCase();
+
+                box.innerHTML = msgs.map(m => {
+                    const isMine = String(m.senderId || "").toUpperCase() === myId;
+                    const timeStr = m.createdAt
+                        ? new Date(m.createdAt).toLocaleTimeString("si-LK", { hour: "2-digit", minute: "2-digit" })
+                        : "";
+                    return `
+                        <div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:78%;padding:9px 12px;border-radius:14px;background:${isMine ? "rgba(66,232,255,.18)" : "rgba(30,41,59,.9)"};border:1px solid ${isMine ? "rgba(66,232,255,.45)" : "#334155"};">
+                            <div style="font-size:.72rem;color:#94a3b8;margin-bottom:2px;">
+                                <strong style="color:${isMine ? "#42e8ff" : "#e2e8f0"};">${escapeHtml(m.senderName || m.senderId || "Student")}</strong>
+                                ${timeStr ? ` • ${escapeHtml(timeStr)}` : ""}
+                            </div>
+                            <div style="font-size:.88rem;color:#fff;word-break:break-word;">${escapeHtml(m.text || "")}</div>
+                        </div>
+                    `;
+                }).join("");
+
+                box.scrollTop = box.scrollHeight;
+            });
+        }
+
+        function sendGradeChatMessage(e) {
+            e.preventDefault();
+            if (!activeStudent || !activeStudent.index) return;
+
+            const input = document.getElementById("chatMessageInput");
+            const text = (input.value || "").trim();
+            if (!text) return;
+
+            const gradeKey = getGradeChatKey(activeStudent.grade || "General");
+            db.ref("grade_chats/" + gradeKey).push({
+                senderId: String(activeStudent.index).trim().toUpperCase(),
+                senderName: activeStudent.name || activeStudent.index,
+                grade: activeStudent.grade || "General",
+                text: text,
+                createdAt: firebase.database.ServerValue.TIMESTAMP
+            }).then(() => {
+                input.value = "";
+            });
+        }
+
         if (activeStudent && activeStudent.index) {
             showDashboard();
             listenToStudentAndClassroom();
             startStudentOnlinePresence(activeStudent);
+            listenStudentReminders();
+            listenGradeChat();
         }
     </script>
     <script src="ctech-christmas.js" defer></script>
