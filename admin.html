@@ -485,6 +485,7 @@
                 <button type="button" id="btn-resourcesTab" class="tab-btn" onclick="switchTab('resourcesTab')">📚 Resources</button>
                 <button type="button" id="btn-liveTab" class="tab-btn" onclick="switchTab('liveTab')">🔴 Live Class</button>
                 <button type="button" id="btn-marketingTab" class="tab-btn" onclick="switchTab('marketingTab')">📣 Marketing Feed</button>
+                <button type="button" id="btn-chatModTab" class="tab-btn" onclick="switchTab('chatModTab')">💬 Chat Moderation</button>
             </div>
 
             <!-- TAB 1: Birthday Wish -->
@@ -1034,6 +1035,50 @@
                     </div>
                 </div>
             </div>
+            <!-- TAB 7: Grade Chat Moderation -->
+<div id="chatModTab" class="tab-content">
+    <div class="info-banner">
+        💬 සිසුන්ගේ <strong>Grade Chat Rooms</strong> වල පණිවිඩ සජීවීව බලාගැනීමට සහ අනවශ්‍ය පණිවිඩ ඉවත් කිරීමට මෙම කොටස භාවිත කරන්න.
+    </div>
+
+    <div class="sub-box">
+        <div class="sub-box-title">
+            <span>🛡️ Grade Chat Room Moderation</span>
+            <select id="adminChatGradeSelect" onchange="listenAdminChatRoom()" style="padding:8px 12px;border-radius:8px;background:#0f172a;color:#00d2d3;border:1px solid #334155;font-weight:700;">
+                <option value="grade_06">Grade 06</option>
+                <option value="grade_07">Grade 07</option>
+                <option value="grade_08">Grade 08</option>
+                <option value="grade_09">Grade 09</option>
+                <option value="grade_10" selected>Grade 10</option>
+                <option value="grade_11">Grade 11</option>
+                <option value="basic_electronic_course">Basic Electronic Course</option>
+                <option value="advanced_electronic_course">Advanced Electronic Course</option>
+                <option value="advanced_level">Advanced Level</option>
+                <option value="spoken_english">Spoken English</option>
+            </select>
+        </div>
+
+        <div class="btn-group-row" style="margin-bottom:14px;">
+            <button type="button" class="btn-delete" onclick="clearCurrentAdminChatRoom()">🗑️ මෙම Room එකේ සියලු Messages මකන්න</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Message</th>
+                        <th>Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminChatModTableBody">
+                    <tr><td colspan="4" style="text-align:center;color:#94a3b8;">දත්ත Load වෙමින් පවතී... ⏳</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
             <div id="statusMessage"></div>
             <a href="index.html" class="back-link">← ආපසු Main Web Site එකට</a>
@@ -1966,6 +2011,72 @@ db.ref('online_students').on('value', (snap) => {
 
         updatePaperPathPreview();
         updateMarketingPreview();
+
+        /* =====================================================
+           GRADE CHAT MODERATION
+           ===================================================== */
+        let adminChatRef = null;
+        let currentAdminChatKey = "grade_10";
+
+        function listenAdminChatRoom() {
+            const selectEl = document.getElementById("adminChatGradeSelect");
+            const tbody = document.getElementById("adminChatModTableBody");
+            if (!selectEl || !tbody) return;
+
+            currentAdminChatKey = selectEl.value || "grade_10";
+            if (adminChatRef) adminChatRef.off();
+
+            adminChatRef = db.ref("grade_chats/" + currentAdminChatKey).limitToLast(100);
+            adminChatRef.on("value", (snap) => {
+                tbody.innerHTML = "";
+                if (!snap.exists()) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;">මෙම Grade Chat Room එකේ පණිවිඩ නොමැත.</td></tr>`;
+                    return;
+                }
+
+                const raw = snap.val() || {};
+                const msgs = Object.keys(raw)
+                    .map(k => ({ key: k, ...raw[k] }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                msgs.forEach(m => {
+                    const timeStr = m.createdAt
+                        ? new Date(m.createdAt).toLocaleString("si-LK", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                        : "-";
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>
+                                <strong style="color:#00d2d3;">${escapeHtml(m.senderName || m.senderId || "Student")}</strong>
+                                <div style="font-size:11px;color:#94a3b8;">${escapeHtml(m.senderId || "")}</div>
+                            </td>
+                            <td style="max-width:380px;word-break:break-word;">${escapeHtml(m.text || "")}</td>
+                            <td style="font-size:12px;color:#cbd5e1;white-space:nowrap;">${escapeHtml(timeStr)}</td>
+                            <td>
+                                <button type="button" class="btn-delete" onclick="deleteAdminChatMessage('${escapeHtml(m.key)}')">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            });
+        }
+
+        function deleteAdminChatMessage(msgKey) {
+            if (!confirm("මෙම පණිවිඩය Chat Room එකෙන් ඉවත් කිරීමට අවශ්‍යද?")) return;
+            db.ref(`grade_chats/${currentAdminChatKey}/${msgKey}`).remove((err) => {
+                if (err) showStatus("❌ Delete error: " + err.message, "#ff4757");
+                else showStatus("🗑️ Chat පණිවිඩය ඉවත් කරන ලදී.", "#ffa502");
+            });
+        }
+
+        function clearCurrentAdminChatRoom() {
+            if (!confirm(`'${currentAdminChatKey}' chat room එකේ සියලුම පණිවිඩ ස්ථිරවම මකන්නද?`)) return;
+            db.ref("grade_chats/" + currentAdminChatKey).remove((err) => {
+                if (err) showStatus("❌ Clear error: " + err.message, "#ff4757");
+                else showStatus("🧹 Chat Room එක සම්පූර්ණයෙන්ම clear කරන ලදී.", "#2ed573");
+            });
+        }
+
+        listenAdminChatRoom();
     </script>
 </body>
 </html>
